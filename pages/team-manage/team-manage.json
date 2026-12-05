@@ -1,0 +1,10 @@
+{
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "小队管理",
+  "backgroundColor": "#FCFAF5",
+  "backgroundTextStyle": "dark",
+  "usingComponents": {
+    "nav-bar": "/components/nav-bar/index",
+    "member-avatar": "/components/member-avatar/index"
+  }
+}

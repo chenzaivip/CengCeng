@@ -1,0 +1,323 @@
+/* pages/login/login.wxss */
+.login-page {
+  min-height: 100vh;
+  background:
+    linear-gradient(180deg,
+      #A8D2F8 0rpx,
+      #BBDFFE 120rpx,
+      #D9EBFD 205rpx,
+      #EDF4FA 268rpx,
+      rgba(252, 250, 245, 0) 340rpx),
+    #FCFAF5;
+  padding: 0 48rpx 60rpx;
+  box-sizing: border-box;
+}
+
+/* ===== 品牌区 ===== */
+.brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 56rpx 0 48rpx;
+}
+
+.brand__mascot {
+  position: relative;
+  width: 168rpx;
+  height: 168rpx;
+  border-radius: 50%;
+  background: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 12rpx 28rpx rgba(90,145,225, 0.22);
+}
+
+.brand__seagull {
+  font-size: 96rpx;
+  line-height: 1;
+}
+
+.brand__mascot-img {
+  width: 140rpx;
+  height: 140rpx;
+}
+
+.brand__bubble {
+  position: absolute;
+  right: 12rpx;
+  top: 18rpx;
+  font-size: 28rpx;
+  color: #5B9BFF;
+}
+
+.brand__name {
+  margin-top: 28rpx;
+  font-size: 48rpx;
+  font-weight: 800;
+  color: #3D4A60;
+  letter-spacing: 2rpx;
+}
+
+.brand__slogan {
+  margin-top: 12rpx;
+  font-size: 26rpx;
+  color: #7A88A0;
+}
+
+/* ===== 操作面板 ===== */
+.panel {
+  background: #FFFFFF;
+  border-radius: 32rpx;
+  padding: 40rpx 36rpx 48rpx;
+  box-shadow: 0 10rpx 22rpx rgba(91, 155, 255, 0.10);
+}
+
+.mode-tabs {
+  display: flex;
+  background: #FFF1E0;
+  border-radius: 48rpx;
+  padding: 8rpx;
+  margin-bottom: 40rpx;
+}
+
+.mode-tabs__item {
+  flex: 1;
+  height: 72rpx;
+  line-height: 72rpx;
+  text-align: center;
+  font-size: 27rpx;
+  color: #7A88A0;
+  border-radius: 48rpx;
+  transition: all 0.2s ease;
+}
+
+.mode-tabs__item--active {
+  background: linear-gradient(135deg, #7FC4FF, #5B9BFF);
+  color: #FFFFFF;
+  font-weight: 700;
+  box-shadow: 0 6rpx 14rpx rgba(91, 155, 255, 0.25);
+}
+
+/* 微信登录 */
+.wx-login__tip {
+  text-align: center;
+  font-size: 26rpx;
+  color: #7A88A0;
+  margin-bottom: 40rpx;
+}
+
+.wx-login__btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 96rpx;
+  line-height: 1;
+  padding: 0;
+  font-size: 32rpx;
+}
+
+/* 账号表单 */
+.field {
+  margin-bottom: 28rpx;
+}
+
+.field__label {
+  display: block;
+  font-size: 26rpx;
+  color: #3D4A60;
+  font-weight: 600;
+  margin-bottom: 14rpx;
+}
+
+.field__input {
+  height: 88rpx;
+  background: #F5F9FF;
+  border: 2rpx solid #E4EDF8;
+  border-radius: 20rpx;
+  padding: 0 24rpx;
+  font-size: 28rpx;
+  color: #3D4A60;
+  box-sizing: border-box;
+}
+
+.field__ph {
+  color: #B5C0D0;
+}
+
+/* ===== 注册：手机号快速验证组件 ===== */
+.phone-auth__btn {
+  height: 88rpx;
+}
+
+.phone-auth__hint {
+  margin-top: 12rpx;
+  font-size: 22rpx;
+  color: #A3AEBF;
+}
+
+/* 已验证手机号展示行（与输入框同高同圆角，绿色调区分） */
+.phone-auth {
+  display: flex;
+  align-items: center;
+  height: 88rpx;
+  border-radius: 20rpx;
+  padding: 0 24rpx;
+  box-sizing: border-box;
+}
+
+.phone-auth--verified {
+  background: #F0F8F4;
+  border: 2rpx solid #CDEBDD;
+}
+
+.phone-auth__prefix {
+  font-size: 26rpx;
+  color: #7A88A0;
+  margin-right: 16rpx;
+  padding-right: 16rpx;
+  border-right: 2rpx solid #C4D8CC;
+}
+
+.phone-auth__number {
+  flex: 1;
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #2F5D50;
+  letter-spacing: 2rpx;
+}
+
+.phone-auth__tag {
+  flex-shrink: 0;
+  font-size: 22rpx;
+  color: #2FA86F;
+  background: #E3F6EC;
+  border-radius: 999rpx;
+  padding: 6rpx 16rpx;
+}
+
+/* 「更换手机号」：纯文本小按钮（open-type=getPhoneNumber 必须是 button） */
+.phone-auth__change {
+  display: block;
+  width: auto;
+  margin: 12rpx 0 0;
+  padding: 0;
+  background: transparent;
+  font-size: 24rpx;
+  line-height: 1.6;
+  color: #5B9BFF;
+  text-align: left;
+}
+
+.phone-auth__change::after {
+  border: none;
+}
+
+.account-form__submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 16rpx;
+  height: 96rpx;
+  line-height: 1;
+  padding: 0;
+}
+
+.account-form__switch {
+  margin-top: 28rpx;
+  text-align: center;
+  font-size: 26rpx;
+  color: #5B9BFF;
+}
+
+/* 注册性别选择 */
+.gender-group {
+  display: flex;
+}
+
+.gender-option {
+  flex: 1;
+  height: 88rpx;
+  border-radius: 20rpx;
+  background: #F5F9FF;
+  border: 2rpx solid #E4EDF8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 24rpx;
+}
+
+.gender-option:last-child {
+  margin-right: 0;
+}
+
+.gender-option__icon {
+  font-size: 36rpx;
+  margin-right: 12rpx;
+}
+
+.gender-option__label {
+  font-size: 28rpx;
+  color: #7A88A0;
+  font-weight: 600;
+}
+
+.gender-option--active {
+  background: linear-gradient(135deg, #7FC4FF, #5B9BFF);
+  border-color: transparent;
+  box-shadow: 0 6rpx 12rpx rgba(91, 155, 255, 0.25);
+}
+
+.gender-option--active .gender-option__label {
+  color: #FFFFFF;
+}
+
+/* 协议勾选区 */
+.agreement {
+  margin-top: 36rpx;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 0 8rpx;
+}
+
+.agreement__check {
+  flex-shrink: 0;
+  width: 32rpx;
+  height: 32rpx;
+  margin-right: 14rpx;
+  margin-top: 4rpx;
+  border-radius: 6rpx;
+  border: 2rpx solid #C4D0E2;
+  background: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+}
+
+.agreement__check--on {
+  background: linear-gradient(135deg, #7FC4FF, #5B9BFF);
+  border-color: transparent;
+}
+
+.agreement__check-ico {
+  font-size: 22rpx;
+  color: #FFFFFF;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.agreement__text {
+  font-size: 22rpx;
+  color: #9AA8B8;
+  line-height: 1.6;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+}
+
+.agreement__link {
+  color: #5B9BFF;
+  text-decoration: none;
+}

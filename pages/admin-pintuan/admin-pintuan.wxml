@@ -1,0 +1,192 @@
+<view class="ap">
+  <!-- 顶部开关 -->
+  <view class="ap-switch">
+    <view class="ap-switch__label">
+      <view class="ap-switch__title">拼团板块总开关</view>
+      <view class="ap-switch__desc">关闭时底部导航栏只显示 3 项（首页/消息/我的）</view>
+    </view>
+    <switch checked="{{enabled}}" bindchange="onToggleEnabled" color="#FF8C69"/>
+  </view>
+
+  <view wx:if="{{loading}}" class="ap-loading">加载中…</view>
+  <block wx:else>
+
+    <!-- ============ Banner ============ -->
+    <view class="ap-card">
+      <view class="ap-card__head" bindtap="onToggleBanner">
+        <text class="ap-card__title">① Banner 大图</text>
+        <text class="ap-card__arrow">{{bannerOpen ? '▼' : '▶'}}</text>
+      </view>
+      <block wx:if="{{bannerOpen}}">
+        <view class="ap-field">
+          <text class="ap-field__label">图片（每张独立跳转，最多 10 张）</text>
+          <view class="ap-field__body">
+            <view class="ap-banner-list">
+              <block wx:for="{{banners}}" wx:for-index="idx" wx:key="image">
+                <view class="ap-banner-card">
+                  <view class="ap-banner-thumb">
+                    <image class="ap-banner-img" src="{{item.image}}" mode="aspectFill"/>
+                    <view class="ap-banner-index">#{{idx+1}}</view>
+                  </view>
+                  <view class="ap-banner-actions">
+                    <text class="ap-banner-btn" data-idx="{{idx}}" bindtap="onMoveBannerUp">↑</text>
+                    <text class="ap-banner-btn" data-idx="{{idx}}" bindtap="onMoveBannerDown">↓</text>
+                    <text class="ap-banner-btn ap-banner-btn--danger" data-idx="{{idx}}" bindtap="onRemoveBanner">删</text>
+                  </view>
+                  <view class="ap-banner-link">
+                    <text class="ap-sub-label">跳转</text>
+                    <radio-group class="ap-radio-row" data-idx="{{idx}}" bindchange="onBannerLinkType">
+                      <label class="ap-radio"><radio value="none" checked="{{item.linkType==='none'}}"/>无</label>
+                      <label class="ap-radio"><radio value="page" checked="{{item.linkType==='page'}}"/>本页</label>
+                      <label class="ap-radio"><radio value="miniProgram" checked="{{item.linkType==='miniProgram'}}"/>小程序路径</label>
+                      <label class="ap-radio"><radio value="shortLink" checked="{{item.linkType==='shortLink'}}"/>小程序链接</label>
+                    </radio-group>
+                    <input wx:if="{{item.linkType==='miniProgram'}}" class="ap-input-mini" value="{{item.linkAppId}}" data-idx="{{idx}}" bindinput="onBannerLinkAppId" placeholder="目标小程序 AppId（必填）"/>
+                    <input wx:if="{{item.linkType==='page' || item.linkType==='miniProgram'}}" class="ap-input-mini" value="{{item.linkPath}}" data-idx="{{idx}}" bindinput="onBannerLinkPath" placeholder="路径：pages/xxx/xxx?a=1（可空）"/>
+                    <input wx:if="{{item.linkType==='shortLink'}}" class="ap-input-mini" value="{{item.linkShortLink}}" data-idx="{{idx}}" bindinput="onBannerLinkShortLink" placeholder="粘贴小程序短链，如：#小程序://xxx/AbCd123"/>
+                    <view wx:if="{{item.linkType==='miniProgram'}}" class="ap-mini-tip">💡 小程序路径方式：需填 AppId + 可选内部页面路径，目标小程序需在本小程序后台「跳转小程序白名单」关联</view>
+                    <view wx:if="{{item.linkType==='shortLink'}}" class="ap-mini-tip">💡 小程序链接方式：粘贴完整短链即可（形如 #小程序://xxx/AbCd123），无需 AppId，由短链内部决定落地页</view>
+                  </view>
+                </view>
+              </block>
+              <view wx:if="{{banners.length < 10}}" class="ap-banner-add" bindtap="onUploadBanner">
+                <text class="ap-banner-add__plus">+</text>
+                <text class="ap-banner-add__tip">上传（{{banners.length}}/10）</text>
+              </view>
+            </view>
+          </view>
+        </view>
+      </block>
+    </view>
+
+    <!-- ============ Icons ============ -->
+    <view class="ap-card">
+      <view class="ap-card__head" bindtap="onToggleIcons">
+        <text class="ap-card__title">② 图标列表（{{icons.length}}/20）</text>
+        <text class="ap-card__arrow">{{iconsOpen ? '▼' : '▶'}}</text>
+      </view>
+      <block wx:if="{{iconsOpen}}">
+        <view class="ap-add-row">
+          <button class="ap-btn-add" bindtap="onAddIcon">+ 新增图标</button>
+        </view>
+        <block wx:for="{{icons}}" wx:for-index="idx" wx:key="id">
+          <view class="ap-item">
+            <view class="ap-item__header">
+              <text class="ap-item__idx">#{{idx+1}}</text>
+              <text class="ap-item__del" data-idx="{{idx}}" bindtap="onRemoveIcon">删除</text>
+            </view>
+            <view class="ap-item__row">
+              <view class="ap-thumb-wrap">
+                <image wx:if="{{item.icon}}" class="ap-thumb-img" src="{{item.icon}}" mode="aspectFill"/>
+                <view wx:else class="ap-empty-upload ap-empty-upload--sm" data-idx="{{idx}}" bindtap="onUploadIcon">+</view>
+                <view wx:if="{{item.icon}}" class="ap-thumb-actions">
+                  <button class="ap-btn-mini" data-idx="{{idx}}" bindtap="onUploadIcon">换</button>
+                  <button class="ap-btn-mini ap-btn-mini--danger" data-idx="{{idx}}" bindtap="onClearIcon">清</button>
+                </view>
+              </view>
+              <view class="ap-item__right">
+                <input class="ap-input ap-input--sm" value="{{item.text}}" data-idx="{{idx}}" data-key="text" bindinput="onIconField" placeholder="文字"/>
+                <view class="ap-switch-inline">
+                  <text>启用</text>
+                  <switch checked="{{item.enabled}}" data-idx="{{idx}}" data-key="enabled" bindchange="onIconField" color="#FF8C69"/>
+                </view>
+              </view>
+            </view>
+            <view class="ap-field ap-field--row">
+              <text class="ap-field__label">跳转</text>
+              <view class="ap-field__body">
+                <radio-group data-idx="{{idx}}" bindchange="onIconLinkType">
+                  <label class="ap-radio"><radio value="none" checked="{{item.linkType==='none'}}"/>无</label>
+                  <label class="ap-radio"><radio value="page" checked="{{item.linkType==='page'}}"/>本页</label>
+                  <label class="ap-radio"><radio value="miniProgram" checked="{{item.linkType==='miniProgram'}}"/>小程序路径</label>
+                  <label class="ap-radio"><radio value="shortLink" checked="{{item.linkType==='shortLink'}}"/>小程序链接</label>
+                </radio-group>
+              </view>
+            </view>
+            <view wx:if="{{item.linkType==='miniProgram'}}" class="ap-field ap-field--row">
+              <text class="ap-field__label">AppId</text>
+              <input class="ap-input" value="{{item.linkAppId}}" data-idx="{{idx}}" data-key="linkAppId" bindinput="onIconField" placeholder="wx..."/>
+            </view>
+            <view wx:if="{{item.linkType==='page' || item.linkType==='miniProgram'}}" class="ap-field ap-field--row">
+              <text class="ap-field__label">路径</text>
+              <input class="ap-input" value="{{item.linkPath}}" data-idx="{{idx}}" data-key="linkPath" bindinput="onIconField" placeholder="pages/xxx/xxx"/>
+            </view>
+            <view wx:if="{{item.linkType==='shortLink'}}" class="ap-field ap-field--row">
+              <text class="ap-field__label">短链</text>
+              <input class="ap-input" value="{{item.linkShortLink}}" data-idx="{{idx}}" data-key="linkShortLink" bindinput="onIconField" placeholder="#小程序://xxx/AbCd123"/>
+            </view>
+            <view wx:if="{{item.linkType==='miniProgram'}}" class="ap-mini-tip">💡 小程序路径方式：需填 AppId，目标小程序需在本小程序后台「跳转小程序白名单」关联</view>
+            <view wx:if="{{item.linkType==='shortLink'}}" class="ap-mini-tip">💡 小程序链接方式：粘贴完整短链即可，无需 AppId</view>
+          </view>
+        </block>
+      </block>
+    </view>
+
+    <!-- ============ Buttons ============ -->
+    <view class="ap-card">
+      <view class="ap-card__head" bindtap="onToggleButtons">
+        <text class="ap-card__title">③ 底部按钮（{{buttons.length}}/10）</text>
+        <text class="ap-card__arrow">{{buttonsOpen ? '▼' : '▶'}}</text>
+      </view>
+      <block wx:if="{{buttonsOpen}}">
+        <view class="ap-add-row">
+          <button class="ap-btn-add" bindtap="onAddButton">+ 新增按钮</button>
+        </view>
+        <block wx:for="{{buttons}}" wx:for-index="idx" wx:key="id">
+          <view class="ap-item">
+            <view class="ap-item__header">
+              <text class="ap-item__idx">#{{idx+1}}</text>
+              <text class="ap-item__del" data-idx="{{idx}}" bindtap="onRemoveButton">删除</text>
+            </view>
+            <view class="ap-item__row">
+              <view class="ap-thumb-wrap">
+                <image wx:if="{{item.icon}}" class="ap-thumb-img" src="{{item.icon}}" mode="aspectFill"/>
+                <view wx:else class="ap-empty-upload ap-empty-upload--sm" data-idx="{{idx}}" bindtap="onUploadButton">+</view>
+                <view wx:if="{{item.icon}}" class="ap-thumb-actions">
+                  <button class="ap-btn-mini" data-idx="{{idx}}" bindtap="onUploadButton">换</button>
+                  <button class="ap-btn-mini ap-btn-mini--danger" data-idx="{{idx}}" bindtap="onClearButton">清</button>
+                </view>
+              </view>
+              <view class="ap-item__right">
+                <input class="ap-input ap-input--sm" value="{{item.text}}" data-idx="{{idx}}" data-key="text" bindinput="onButtonField" placeholder="文字"/>
+                <view class="ap-switch-inline">
+                  <text>启用</text>
+                  <switch checked="{{item.enabled}}" data-idx="{{idx}}" data-key="enabled" bindchange="onButtonField" color="#FF8C69"/>
+                </view>
+              </view>
+            </view>
+            <view class="ap-field ap-field--row">
+              <text class="ap-field__label">跳转</text>
+              <view class="ap-field__body">
+                <radio-group data-idx="{{idx}}" bindchange="onButtonLinkType">
+                  <label class="ap-radio"><radio value="none" checked="{{item.linkType==='none'}}"/>无</label>
+                  <label class="ap-radio"><radio value="page" checked="{{item.linkType==='page'}}"/>本页</label>
+                  <label class="ap-radio"><radio value="miniProgram" checked="{{item.linkType==='miniProgram'}}"/>小程序路径</label>
+                  <label class="ap-radio"><radio value="shortLink" checked="{{item.linkType==='shortLink'}}"/>小程序链接</label>
+                </radio-group>
+              </view>
+            </view>
+            <view wx:if="{{item.linkType==='miniProgram'}}" class="ap-field ap-field--row">
+              <text class="ap-field__label">AppId</text>
+              <input class="ap-input" value="{{item.linkAppId}}" data-idx="{{idx}}" data-key="linkAppId" bindinput="onButtonField" placeholder="wx..."/>
+            </view>
+            <view wx:if="{{item.linkType==='page' || item.linkType==='miniProgram'}}" class="ap-field ap-field--row">
+              <text class="ap-field__label">路径</text>
+              <input class="ap-input" value="{{item.linkPath}}" data-idx="{{idx}}" data-key="linkPath" bindinput="onButtonField" placeholder="pages/xxx/xxx"/>
+            </view>
+            <view wx:if="{{item.linkType==='shortLink'}}" class="ap-field ap-field--row">
+              <text class="ap-field__label">短链</text>
+              <input class="ap-input" value="{{item.linkShortLink}}" data-idx="{{idx}}" data-key="linkShortLink" bindinput="onButtonField" placeholder="#小程序://xxx/AbCd123"/>
+            </view>
+            <view wx:if="{{item.linkType==='miniProgram'}}" class="ap-mini-tip">💡 小程序路径方式：需填 AppId，目标小程序需在本小程序后台「跳转小程序白名单」关联</view>
+            <view wx:if="{{item.linkType==='shortLink'}}" class="ap-mini-tip">💡 小程序链接方式：粘贴完整短链即可，无需 AppId</view>
+          </view>
+        </block>
+      </block>
+    </view>
+
+    <view class="ap-actions">
+      <button class="ap-btn-save" bindtap="onSave" disabled="{{saving}}">{{saving ? '保存中…' : '保存'}}</button>
+    </view>
+  </block>
+</view>

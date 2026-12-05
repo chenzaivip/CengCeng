@@ -1,0 +1,76 @@
+<view class="bn-page">
+  <nav-bar title="Banner 管理"></nav-bar>
+  <view class="bn-head">
+    <text class="bn-title">首页 Banner 管理</text>
+    <view class="bn-create" bindtap="onCreate">＋ 新建</view>
+  </view>
+
+  <empty-state
+    wx:if="{{loaded && list.length === 0}}"
+    icon="🖼️"
+    title="暂无 Banner"
+    desc="点击右上角新建首页 Banner"
+  ></empty-state>
+
+  <view wx:for="{{list}}" wx:key="id" class="bn-item card">
+    <image wx:if="{{item.image}}" class="bn-item__img" src="{{item.image}}" mode="aspectFill" />
+    <view class="bn-item__body">
+      <view class="bn-item__title">{{item.title || '（无标题）'}}</view>
+      <view class="bn-item__meta">
+        跳转：{{item.linkType === 'page' ? item.linkPath : '不跳转'}}
+      </view>
+      <view class="bn-item__status {{item.enabled ? 'bn-item__status--on' : ''}}">
+        {{item.enabled ? '已启用' : '已停用'}}
+      </view>
+    </view>
+    <view class="bn-item__actions">
+      <view class="bn-act" data-item="{{item}}" bindtap="onEdit">编辑</view>
+      <view class="bn-act" data-item="{{item}}" bindtap="onToggleEnabled">{{item.enabled ? '停用' : '启用'}}</view>
+      <view class="bn-act bn-act--danger" data-id="{{item.id}}" bindtap="onDelete">删除</view>
+    </view>
+  </view>
+
+  <!-- ===== 编辑弹窗 ===== -->
+  <view wx:if="{{showForm}}" class="bn-mask" bindtap="onCloseForm">
+    <view class="bn-modal" catchtap="onStopTap">
+      <view class="bn-modal__title">{{editingId ? '编辑 Banner' : '新建 Banner'}}</view>
+
+      <view class="bn-field">
+        <text class="bn-label">标题</text>
+        <input class="bn-input" placeholder="Banner 标题（可选）" value="{{title}}" bindinput="onTitleInput" />
+      </view>
+
+      <view class="bn-field">
+        <text class="bn-label">图片</text>
+        <input class="bn-input" placeholder="图片 URL 或本地路径" value="{{image}}" bindinput="onImageInput" />
+        <view class="bn-pick" bindtap="onChooseImage">从相册选择</view>
+        <image wx:if="{{image}}" class="bn-preview" src="{{image}}" mode="aspectFill" />
+      </view>
+
+      <view class="bn-field">
+        <text class="bn-label">跳转方式</text>
+        <view class="bn-linktypes">
+          <view class="bn-chip {{linkType === 'none' ? 'bn-chip--active' : ''}}" data-type="none" bindtap="onLinkTypeTap">不跳转</view>
+          <view class="bn-chip {{linkType === 'page' ? 'bn-chip--active' : ''}}" data-type="page" bindtap="onLinkTypeTap">跳转页面</view>
+        </view>
+      </view>
+
+      <view wx:if="{{linkType === 'page'}}" class="bn-field">
+        <text class="bn-label">页面路径</text>
+        <input class="bn-input" placeholder="如 /pages/blindbox/blindbox" value="{{linkPath}}" bindinput="onLinkPathInput" />
+      </view>
+
+      <view class="bn-field bn-field--row">
+        <text class="bn-label">启用</text>
+        <view class="bn-switch {{enabled ? 'bn-switch--on' : ''}}" bindtap="onEnabledToggle">
+          <view class="bn-switch__dot"></view>
+        </view>
+      </view>
+
+      <view class="bn-modal__actions">
+        <view class="bn-modal__btn bn-modal__btn--cancel" bindtap="onCloseForm">取消</view>
+        <view class="bn-modal__btn bn-modal__btn--save" bindtap="onSave">保存</view>
+      </view>
+    </view>
+  </view>
+</view>

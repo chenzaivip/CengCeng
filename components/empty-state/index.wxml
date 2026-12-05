@@ -1,0 +1,17 @@
+<view class="empty-state">
+  <image
+    wx:if="{{image}}"
+    class="empty-state__image"
+    src="{{image}}"
+    mode="aspectFit"
+  ></image>
+  <view wx:else class="empty-state__icon">{{icon}}</view>
+  <view class="empty-state__title">{{title}}</view>
+  <view wx:if="{{desc}}" class="empty-state__desc">{{desc}}</view>
+  <view
+    wx:if="{{actionText}}"
+    class="empty-state__btn"
+    hover-class="empty-state__btn--hover"
+    bindtap="onAction"
+  >{{actionText}}</view>
+</view>

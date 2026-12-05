@@ -1,0 +1,39 @@
+/* components/tag/index.wxss */
+.fb-tag {
+  display: inline-flex;
+  align-items: center;
+  height: 40rpx;
+  padding: 0 18rpx;
+  border-radius: 24rpx;
+  font-size: 22rpx;
+  line-height: 40rpx;
+  white-space: nowrap;
+  box-sizing: border-box;
+}
+
+/* 主题标签：暖橙浅底 */
+.fb-tag--theme {
+  background: #E8F1FF;
+  color: #5080C8;
+}
+
+/* 兴趣标签：浅橙描边 */
+.fb-tag--interest {
+  background: #E9F1FB;
+  color: #5B9BFF;
+  border: 2rpx solid #C3D8F0;
+}
+
+/* 强调标签：橙红浅底 */
+.fb-tag--accent {
+  background: #F0F6FF;
+  color: #5B9BFF;
+}
+
+/* 选中态：主色填充 */
+.fb-tag--selected {
+  background: linear-gradient(135deg, #7FC4FF, #5B9BFF);
+  color: #FFFFFF;
+  border-color: transparent;
+  font-weight: 600;
+}

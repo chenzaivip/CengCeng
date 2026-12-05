@@ -1,0 +1,64 @@
+/* components/empty-state/index.wxss */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 96rpx 48rpx;
+}
+
+.empty-state__icon {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 50%;
+  background: #F0F6FF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 84rpx;
+  margin-bottom: 28rpx;
+}
+
+/* 吉祥物图片：略大于 emoji 图标，带轻微上下漂浮动画 */
+.empty-state__image {
+  width: 240rpx;
+  height: 240rpx;
+  margin-bottom: 12rpx;
+  animation: empty-state-bob 2.4s ease-in-out infinite;
+}
+
+@keyframes empty-state-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12rpx); }
+}
+
+.empty-state__title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #5A6878;
+}
+
+.empty-state__desc {
+  margin-top: 12rpx;
+  font-size: 24rpx;
+  color: #8FA0B8;
+  text-align: center;
+  line-height: 1.6;
+}
+
+.empty-state__btn {
+  margin-top: 36rpx;
+  padding: 0 56rpx;
+  height: 72rpx;
+  line-height: 72rpx;
+  border-radius: 48rpx;
+  background: linear-gradient(135deg, #7FC4FF, #5B9BFF);
+  color: #FFFFFF;
+  font-size: 28rpx;
+  font-weight: 600;
+  box-shadow: 0 12rpx 22rpx rgba(91, 155, 255, 0.32);
+}
+
+.empty-state__btn--hover {
+  opacity: 0.85;
+  transform: scale(0.97);
+}

@@ -1,0 +1,3 @@
+<view class="fb-tag fb-tag--{{type}} {{selected ? 'fb-tag--selected' : ''}}">
+  <text>{{text}}</text>
+</view>

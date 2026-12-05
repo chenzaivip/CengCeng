@@ -1,0 +1,149 @@
+<view class="dp-page">
+  <nav-bar title="{{pageTitle}}"></nav-bar>
+  <!-- 加载失败 -->
+  <empty-state
+    wx:if="{{loadError}}"
+    icon="🐦"
+    title="信息加载失败"
+    desc="海鸥在报信的路上迷路了，再试一次吧～"
+    action-text="重新加载"
+    bind:action="onRetry"
+  ></empty-state>
+
+  <block wx:elif="{{!loading}}">
+    <!-- ===== 可参与的位置范围 ===== -->
+    <view class="dp-section">
+      <view class="dp-title">可参与的位置范围（至少选{{minSelect}}个）</view>
+      <view class="opt-grid">
+        <view
+          wx:for="{{locationList}}"
+          wx:key="name"
+          class="opt-box {{item.checked ? 'opt-box--on' : ''}}"
+          data-name="{{item.name}}"
+          bindtap="onTapLocation"
+          hover-class="opt-box--hover"
+        >
+          <text class="opt-box__name">{{item.name}}</text>
+          <view class="fake-check {{item.checked ? 'fake-check--on' : ''}}">
+            <text wx:if="{{item.checked}}" class="fake-check__tick">✓</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="pref-tip">📢 可按照你的倾向调整排序</view>
+      <view class="pref-tip pref-tip--sub">从左到右依次为：最想去、次想去、也能去</view>
+      <view class="pref-row">
+        <view
+          wx:for="{{orderedLocations}}"
+          wx:key="*this"
+          class="pref-chip {{activePrefIndex === index ? 'pref-chip--on' : ''}}"
+          data-index="{{index}}"
+          bindtap="onTapPref"
+        >{{item}}</view>
+      </view>
+      <view wx:if="{{activePrefIndex > -1}}" class="pref-ops">
+        <view
+          class="pref-ops__btn {{activePrefIndex === 0 ? 'pref-ops__btn--off' : ''}}"
+          data-delta="-1"
+          bindtap="onMovePref"
+        >← 前移</view>
+        <view class="pref-ops__btn pref-ops__btn--danger" bindtap="onRemovePref">移除</view>
+        <view
+          class="pref-ops__btn {{activePrefIndex === orderedLocations.length - 1 ? 'pref-ops__btn--off' : ''}}"
+          data-delta="1"
+          bindtap="onMovePref"
+        >后移 →</view>
+      </view>
+    </view>
+
+    <!-- ===== 期望人均餐费 ===== -->
+    <view class="dp-section">
+      <view class="dp-title">期望人均餐费在</view>
+      <view
+        wx:for="{{priceList}}"
+        wx:key="name"
+        class="opt-line {{item.checked ? 'opt-line--on' : ''}}"
+        data-name="{{item.name}}"
+        bindtap="onTapPrice"
+        hover-class="opt-line--hover"
+      >
+        <text class="opt-line__name">{{item.name}}</text>
+        <view class="fake-check {{item.checked ? 'fake-check--on' : ''}}">
+          <text wx:if="{{item.checked}}" class="fake-check__tick">✓</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- ===== 特殊饮食忌口 ===== -->
+    <view wx:if="{{dietaryEnabled}}" class="dp-section">
+      <view class="dp-switch-row">
+        <view class="dp-title">有特殊饮食忌口</view>
+        <view class="dp-switch {{dietaryOn ? 'dp-switch--on' : ''}}" bindtap="onToggleDietary">
+          <view class="dp-switch__dot"></view>
+        </view>
+      </view>
+
+      <block wx:if="{{dietaryOn}}">
+        <view
+          wx:for="{{dietaryList}}"
+          wx:key="name"
+          class="opt-line {{item.checked ? 'opt-line--on' : ''}}"
+          data-name="{{item.name}}"
+          bindtap="onTapDietary"
+          hover-class="opt-line--hover"
+        >
+          <text class="opt-line__name">{{item.name}}</text>
+          <view class="fake-check {{item.checked ? 'fake-check--on' : ''}}">
+            <text wx:if="{{item.checked}}" class="fake-check__tick">✓</text>
+          </view>
+        </view>
+        <view
+          class="opt-line {{otherChecked ? 'opt-line--on' : ''}}"
+          bindtap="onTapOther"
+          hover-class="opt-line--hover"
+        >
+          <text class="opt-line__name">其他</text>
+          <view class="fake-check {{otherChecked ? 'fake-check--on' : ''}}">
+            <text wx:if="{{otherChecked}}" class="fake-check__tick">✓</text>
+          </view>
+        </view>
+        <textarea
+          wx:if="{{otherChecked}}"
+          class="other-input"
+          placeholder="其他不能吃（而不是不想吃）的饮食偏好"
+          placeholder-class="other-input__ph"
+          maxlength="50"
+          value="{{otherText}}"
+          bindinput="onOtherInput"
+        ></textarea>
+      </block>
+    </view>
+
+    <!-- ===== 备注（选填） ===== -->
+    <view class="dp-section">
+      <view class="dp-title">
+        备注<text class="dp-title__optional">（选填）</text>
+      </view>
+      <textarea
+        class="remark-input"
+        placeholder="有什么想补充的（如忌口之外的饮食偏好、希望同桌的饭友类型等），不填也可以直接提交"
+        placeholder-class="remark-input__ph"
+        maxlength="100"
+        value="{{remark}}"
+        bindinput="onRemarkInput"
+      ></textarea>
+    </view>
+
+    <!-- ===== 提交 ===== -->
+    <view class="dp-footer">
+      <button class="dp-submit {{canSubmit ? 'dp-submit--on' : ''}}" bindtap="onSubmit">提交</button>
+    </view>
+  </block>
+
+  <!-- 骨架加载 -->
+  <view wx:if="{{loading}}" class="dp-loading">
+    <view class="dp-loading__bone"></view>
+    <view class="dp-loading__bone"></view>
+    <view class="dp-loading__bone"></view>
+  </view>
+</view>

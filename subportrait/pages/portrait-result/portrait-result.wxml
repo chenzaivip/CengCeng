@@ -1,0 +1,33 @@
+<view class="pr-page">
+  <nav-bar title="我的自画像"></nav-bar>
+  <block wx:if="{{hasResult}}">
+    <!-- 画像卡片 -->
+    <view class="pr-card">
+      <view class="pr-card__icon-wrap">
+        <image class="pr-card__icon" src="{{result.imgUrl}}" mode="aspectFit"></image>
+      </view>
+      <view class="pr-card__name">{{result.name}}</view>
+      <view class="pr-card__desc">{{result.desc}}</view>
+    </view>
+
+    <view class="pr-tip">该人设由系统分析，仅供娱乐</view>
+  </block>
+
+  <!-- 无结果兜底 -->
+  <view wx:else class="pr-empty">
+    <image class="pr-empty__img" src="/assets/brand/scene-no-blindbox.png" mode="aspectFit"></image>
+    <view class="pr-empty__text">还没有生成自画像</view>
+    <view class="pr-empty__btn" bindtap="goPortrait">去完成问卷</view>
+  </view>
+
+  <!-- 底部按钮 -->
+  <view wx:if="{{hasResult}}" class="pr-footer">
+    <!-- 首次完成问卷进入：知道了 + 重新填写 -->
+    <block wx:if="{{fromSubmit}}">
+      <view class="pr-footer__btn pr-footer__btn--plain" bindtap="onGotIt">知道了</view>
+      <view class="pr-footer__btn" bindtap="onRefill">重新填写</view>
+    </block>
+    <!-- 编辑资料页等入口进入：仅重新填写 -->
+    <view wx:else class="pr-footer__btn" bindtap="onRefill">重新填写</view>
+  </view>
+</view>

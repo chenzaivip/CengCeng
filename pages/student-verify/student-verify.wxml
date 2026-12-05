@@ -1,0 +1,76 @@
+<view class="sv-page">
+  <nav-bar title="学生认证"></nav-bar>
+
+  <!-- ===== 审核中 ===== -->
+  <view wx:if="{{certStatus === 'pending'}}" class="sv-body">
+    <image class="sv-mascot sv-mascot--pending" src="/assets/brand/scene-no-message.png" mode="aspectFit"></image>
+    <view class="sv-title">认证审核中</view>
+    <view class="sv-desc">学信网截图已提交，请耐心等待管理员审核</view>
+    <view class="sv-tip" wx:if="{{submitTimeText}}">提交时间：{{submitTimeText}}</view>
+    <view class="sv-tip">审核结果将在此页面与「我的」页同步展示</view>
+  </view>
+
+  <!-- ===== 审核通过 ===== -->
+  <view wx:elif="{{certStatus === 'approved'}}" class="sv-body">
+    <image class="sv-mascot" src="/assets/brand/scene-team-success.png" mode="aspectFit"></image>
+    <view class="sv-title">恭喜，认证已通过 🎉</view>
+    <view class="sv-desc">学生专属权益与优惠活动已解锁</view>
+    <view class="sv-tip">「我的」页学生认证徽章已点亮</view>
+  </view>
+
+  <!-- ===== 未提交 / 审核拒绝：上传学信网截图 ===== -->
+  <block wx:else>
+    <!-- 从盲盒报名入口进入：提示上传后即可继续报名，无需等待审核 -->
+    <view wx:if="{{fromBlindbox}}" class="sv-gate-tip">
+      🎫 报名「学生专属」活动需先上传学信网截图，上传后即可继续报名（无需等待审核结果）
+    </view>
+
+    <!-- 拒绝结果提示 -->
+    <view wx:if="{{certStatus === 'rejected'}}" class="sv-reject">
+      <view class="sv-reject__title">认证未通过</view>
+      <view class="sv-reject__reason">原因：{{rejectReason || '截图信息无法核实'}}</view>
+      <view class="sv-reject__hint">请重新上传清晰的学信网学籍截图后再次提交</view>
+    </view>
+
+    <!-- 认证步骤引导 -->
+    <view class="sv-card card">
+      <view class="sv-card__title">🎓 如何完成学生认证？</view>
+      <view class="sv-step">
+        <view class="sv-step__no">1</view>
+        <view class="sv-step__text">打开「学信网」APP 或微信小程序，进入「学籍查询」</view>
+      </view>
+      <view class="sv-step">
+        <view class="sv-step__no">2</view>
+        <view class="sv-step__text">截取包含姓名、学校与学籍状态的页面截图</view>
+      </view>
+      <view class="sv-step">
+        <view class="sv-step__no">3</view>
+        <view class="sv-step__text">在下方上传截图并提交，等待管理员审核</view>
+      </view>
+    </view>
+
+    <!-- 截图上传区 -->
+    <view class="sv-card card">
+      <view class="sv-card__title">上传学信网截图</view>
+
+      <view wx:if="{{image}}" class="sv-upload__preview-wrap">
+        <image class="sv-upload__preview" src="{{image}}" mode="aspectFit" bindtap="onPreviewImage"></image>
+        <view class="sv-upload__remove" bindtap="onRemoveImage">×</view>
+        <view class="sv-upload__hint">点击图片可预览核对</view>
+      </view>
+      <view wx:else class="sv-upload" bindtap="onChooseImage" hover-class="sv-upload--hover">
+        <text class="sv-upload__plus">＋</text>
+        <text class="sv-upload__text">选择学信网截图</text>
+        <text class="sv-upload__sub">支持相册选择或拍照</text>
+      </view>
+
+      <button
+        class="fb-btn fb-btn--primary fb-btn--block sv-submit"
+        loading="{{submitting}}"
+        disabled="{{!image}}"
+        bindtap="onSubmit"
+      >提交认证</button>
+      <view class="sv-privacy">截图仅用于学生身份核验，平台将严格保密</view>
+    </view>
+  </block>
+</view>

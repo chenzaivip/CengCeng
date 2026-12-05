@@ -1,0 +1,849 @@
+/* pages/activity-detail/activity-detail.wxss */
+.detail-page {
+  /* 组队成功时底部会出现「取消报名/我要签到」操作行，预留更高留白 */
+  padding-bottom: 260rpx;
+  min-height: 100vh;
+  box-sizing: border-box;
+  background:
+    linear-gradient(180deg,
+      #A8D2F8 0rpx,
+      #BBDFFE 120rpx,
+      #D9EBFD 205rpx,
+      #EDF4FA 268rpx,
+      rgba(252, 250, 245, 0) 340rpx),
+    #FCFAF5;
+}
+
+/* ===== 头图区 ===== */
+.hero {
+  position: relative;
+  height: 360rpx;
+  border-radius: 0 0 40rpx 40rpx;
+  overflow: hidden;
+}
+
+.hero__bg {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 头图背景已去除，emoji 直接置于页面底色之上 */
+.hero__bg--classic,
+.hero__bg--theme {
+  background: transparent;
+}
+
+.hero__emoji {
+  font-size: 150rpx;
+  opacity: 0.9;
+}
+
+/* 同频限定局：类型/月卡/状态/关键词标签较多，头图整体加高，
+   emoji 固定在头图上部，标签组随之下沉，彻底避免互相遮挡 */
+.hero--vip {
+  height: 470rpx;
+}
+
+.hero--vip .hero__bg {
+  align-items: flex-start;
+  padding-top: 24rpx;
+}
+
+.hero--vip .hero__emoji {
+  line-height: 150rpx;
+}
+
+.detail-page--vip {
+  background:
+    linear-gradient(180deg,
+      #A8D2F8 0rpx,
+      #BBDFFE 170rpx,
+      #D9EBFD 300rpx,
+      #EDF4FA 400rpx,
+      rgba(252, 250, 245, 0) 470rpx),
+    #FCFAF5;
+}
+
+/* hero 加高后不再需要内容区上提，避免首张卡片压住标签/标题 */
+.detail-page--vip .detail-body {
+  margin-top: 0;
+}
+
+.hero__content {
+  position: absolute;
+  left: 32rpx;
+  right: 32rpx;
+  bottom: 32rpx;
+}
+
+.hero__tags {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.hero__type {
+  height: 44rpx;
+  line-height: 44rpx;
+  padding: 0 20rpx;
+  border-radius: 22rpx;
+  font-size: 22rpx;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.9);
+  color: #5B9BFF;
+  margin-right: 14rpx;
+}
+
+.hero__vip {
+  height: 44rpx;
+  line-height: 44rpx;
+  padding: 0 20rpx;
+  border-radius: 22rpx;
+  font-size: 22rpx;
+  font-weight: 700;
+  background: linear-gradient(135deg, #B47BFF, #7A4DFF);
+  color: #FFFFFF;
+  margin-right: 14rpx;
+}
+.hero__student {
+  height: 44rpx;
+  line-height: 44rpx;
+  padding: 0 20rpx;
+  border-radius: 22rpx;
+  font-size: 22rpx;
+  font-weight: 700;
+  background: linear-gradient(135deg, #FFC47A, #FF8A3D);
+  color: #FFFFFF;
+  margin-right: 14rpx;
+}
+
+.hero__status {
+  height: 44rpx;
+  line-height: 44rpx;
+  padding: 0 20rpx;
+  border-radius: 22rpx;
+  font-size: 22rpx;
+  font-weight: 700;
+  margin-right: 14rpx;
+}
+
+.hero__status--open,
+.hero__status--matching {
+  background: #5B9BFF;
+  color: #FFFFFF;
+}
+
+.hero__status--grouped,
+.hero__status--ongoing {
+  background: #2EA463;
+  color: #FFFFFF;
+}
+
+.hero__status--full,
+.hero__status--closed,
+.hero__status--finished {
+  background: rgba(255, 255, 255, 0.85);
+  color: #9AA8B8;
+}
+
+.hero__status--failed,
+.hero__status--cancelled {
+  background: rgba(255, 255, 255, 0.92);
+  color: #E04A4A;
+}
+
+.hero__tags .fb-tag {
+  margin: 6rpx 12rpx 0 0;
+}
+
+.hero__title {
+  margin-top: 16rpx;
+  font-size: 40rpx;
+  font-weight: 800;
+  color: #3D4A60;
+  line-height: 1.4;
+  text-shadow: 0 2rpx 8rpx rgba(255, 255, 255, 0.6);
+}
+
+/* ===== 内容区 ===== */
+.detail-body {
+  margin-top: -24rpx;
+  position: relative;
+  padding: 0 28rpx;
+}
+
+/* ===== 待筛选提示条 ===== */
+.pending-banner {
+  background: linear-gradient(135deg, #F0F6FF 0%, #C8E0FF 100%);
+  border-radius: 20rpx;
+  padding: 24rpx 28rpx;
+  font-size: 30rpx;
+  color: #3D4A60;
+  line-height: 1.6;
+  margin-bottom: 24rpx;
+}
+
+.pending-banner__tag {
+  font-weight: 700;
+  color: #5B9BFF;
+}
+
+.pending-banner__sub {
+  font-size: 26rpx;
+  color: #7A88A0;
+  margin-top: 6rpx;
+}
+
+/* ===== 我的报名信息卡 ===== */
+.my-signup-card {
+  margin-bottom: 24rpx;
+}
+
+.my-signup-row {
+  display: flex;
+  align-items: flex-start;
+  padding: 18rpx 0;
+}
+
+.my-signup-row--last {
+  padding-bottom: 4rpx;
+}
+
+.my-signup-row__label {
+  width: 200rpx;
+  font-size: 28rpx;
+  color: #7A88A0;
+  flex-shrink: 0;
+}
+
+.my-signup-row__val {
+  flex: 1;
+  font-size: 28rpx;
+  color: #3D4A60;
+  line-height: 1.5;
+}
+
+.block-title {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #3D4A60;
+}
+
+/* 信息卡片 */
+.info-row {
+  display: flex;
+  align-items: flex-start;
+  padding: 24rpx 0;
+  border-bottom: 2rpx solid rgba(180,210,245,0.3);
+}
+
+.info-row--last {
+  border-bottom: none;
+}
+
+.info-row__ico {
+  font-size: 36rpx;
+  margin-right: 20rpx;
+  line-height: 1.4;
+}
+
+.info-row__main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.info-row__label {
+  font-size: 22rpx;
+  color: #9AA8B8;
+}
+
+.info-row__value {
+  margin-top: 8rpx;
+  font-size: 28rpx;
+  color: #3D4A60;
+  line-height: 1.5;
+}
+
+.info-row__value--fee {
+  color: #5B9BFF;
+  font-weight: 600;
+}
+
+/* 盲盒组队成功解锁后：活动地点字号比其他栏目更大、更突出 */
+.info-row__value--big {
+  margin-top: 10rpx;
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #2F6FCF;
+  line-height: 1.5;
+}
+
+/* 氛围关键词卡片 */
+.vibe-tags {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 16rpx;
+}
+
+.vibe-tags .fb-tag {
+  margin: 6rpx 12rpx 0 0;
+}
+
+/* 介绍卡片 */
+.desc-card__text {
+  margin-top: 16rpx;
+  font-size: 27rpx;
+  color: #5A6878;
+  line-height: 1.75;
+}
+
+/* 活动介绍配图 */
+.desc-card__imgs {
+  margin-top: 20rpx;
+}
+
+.desc-card__img {
+  display: block;
+  width: 100%;
+  border-radius: 16rpx;
+  margin-bottom: 16rpx;
+  background: #EDF2F8;
+}
+
+.desc-card__img:last-child {
+  margin-bottom: 0;
+}
+
+/* ===== 专项问卷 ===== */
+.survey-card__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.survey-card__progress {
+  font-size: 22rpx;
+  color: #5B9BFF;
+  font-weight: 600;
+}
+
+.question {
+  margin-top: 28rpx;
+  padding-top: 24rpx;
+  border-top: 2rpx solid rgba(180,210,245,0.3);
+}
+
+.question:first-of-type {
+  border-top: none;
+}
+
+.question__label {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #3D4A60;
+  line-height: 1.6;
+}
+
+.question__num {
+  display: inline-block;
+  font-size: 22rpx;
+  color: #FFFFFF;
+  background: #5B9BFF;
+  border-radius: 8rpx;
+  padding: 2rpx 12rpx;
+  margin-right: 12rpx;
+  font-weight: 700;
+}
+
+.question__options {
+  margin-top: 18rpx;
+}
+
+.option {
+  padding: 20rpx 24rpx;
+  border-radius: 18rpx;
+  background: rgba(255,255,255,0.55);
+  border: 2rpx solid transparent;
+  font-size: 26rpx;
+  color: #5A6878;
+  line-height: 1.5;
+  margin-bottom: 14rpx;
+  transition: all 0.18s ease;
+}
+
+.option--selected {
+  background: #F0F6FF;
+  border-color: #5B9BFF;
+  color: #5B9BFF;
+  font-weight: 600;
+  box-shadow: 0 6rpx 16rpx rgba(91, 155, 255, 0.16);
+}
+
+/* ===== 底部操作栏 ===== */
+.bottom-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  /* 收窄左右留白，让报名按钮尽量长，文案一行放下 */
+  padding: 18rpx 24rpx calc(18rpx + env(safe-area-inset-bottom));
+  background: #FFFFFF;
+  box-shadow: 0 -8rpx 24rpx rgba(91, 155, 255, 0.12);
+}
+
+.bottom-bar__btn {
+  width: 100%;
+  height: 96rpx;
+  box-sizing: border-box;
+  padding: 0 16rpx;
+  font-size: 28rpx;
+  /* 用 flex 居中（fb-btn 已带），line-height 置 1 避免行盒把文字顶出按钮外 */
+  line-height: 1;
+  white-space: nowrap;
+  text-align: center;
+  overflow: hidden;
+}
+
+/* 签到开放前提示 */
+.bottom-bar__hint {
+  font-size: 22rpx;
+  color: #5B9BFF;
+  text-align: center;
+  margin-bottom: 12rpx;
+}
+
+/* 组队成功操作行：取消报名 + 我要签到 */
+.bottom-bar__actions {
+  display: flex;
+  margin-bottom: 16rpx;
+}
+
+.bottom-bar__btn--half {
+  flex: 1;
+  height: 84rpx;
+  line-height: 84rpx;
+  font-size: 28rpx;
+  margin: 0;
+  padding: 0;
+}
+
+.bottom-bar__btn--half + .bottom-bar__btn--half {
+  margin-left: 20rpx;
+}
+
+/* 组队中：黄色实心提示 */
+.bottom-bar__btn--matching {
+  background: linear-gradient(135deg, #7FC4FF, #5B9BFF);
+  color: #4A3300;
+}
+
+/* 组队成功：绿色实心提示 */
+.bottom-bar__btn--grouped {
+  background: linear-gradient(135deg, #4EC97F, #2EA463);
+  color: #FFFFFF;
+}
+
+/* 终态置灰：已取消 / 组队失败 / 已结束 / 已签到 */
+.bottom-bar__btn--muted {
+  background: #D8E2F0;
+  color: #9AA8B8;
+}
+
+/* ===== 我的订单卡（置顶，与其他信息卡统一样式） ===== */
+.my-order-row {
+  display: flex;
+  align-items: flex-start;
+  padding: 16rpx 0;
+  border-bottom: 2rpx solid rgba(180,210,245,0.3);
+}
+
+.my-order-row--last {
+  border-bottom: none;
+}
+
+.my-order-row__label {
+  width: 160rpx;
+  font-size: 28rpx;
+  color: #9AA8B8;
+  flex-shrink: 0;
+}
+
+.my-order-row__val {
+  flex: 1;
+  font-size: 28rpx;
+  color: #3D4A60;
+  line-height: 1.5;
+}
+
+.my-order-row__val--grouped,
+.my-order-row__val--ongoing {
+  color: #2EA463;
+  font-weight: 600;
+}
+
+.my-order-row__val--failed,
+.my-order-row__val--cancelled {
+  color: #E74C3C;
+  font-weight: 600;
+}
+
+.my-order-row__val--matching {
+  color: #5B9BFF;
+  font-weight: 600;
+}
+
+.my-order-row__val--finished {
+  color: #9AA8B8;
+}
+
+.my-order-row__val--ok {
+  color: #2BA471;
+  font-weight: 600;
+}
+
+.my-order-team {
+  margin-top: 20rpx;
+  padding-top: 20rpx;
+  border-top: 2rpx solid rgba(180,210,245,0.3);
+}
+
+/* 盲盒组队成功：小队信息是订单卡唯一内容，去掉分隔线与额外边距 */
+.my-order-team--only {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
+}
+
+.my-order-team__label {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #5B9BFF;
+}
+
+.my-order-team__list {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 20rpx;
+}
+
+.my-order-team__list .team-member {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 110rpx;
+  margin-right: 18rpx;
+}
+
+/* 开场前 2 小时以外：小队头像毛玻璃模糊 + 解锁提示 */
+.team-member__avatar--masked {
+  filter: blur(14rpx) brightness(0.92);
+}
+.team-members__mask-tip {
+  margin-top: 16rpx;
+  padding: 12rpx 18rpx;
+  border-radius: 14rpx;
+  background: rgba(91, 155, 255, 0.12);
+  font-size: 22rpx;
+  color: #5B7FB0;
+  line-height: 34rpx;
+}
+
+/* ===== 异常提示条 ===== */
+.notice-banner {
+  margin-top: 20rpx;
+  border-radius: 20rpx;
+  padding: 20rpx 24rpx;
+  font-size: 25rpx;
+  line-height: 1.5;
+}
+.notice-banner--failed { background: #FDECEC; color: #C44A4A; }
+.notice-banner--cancel { background: #F0F6FF; color: #7A88A0; }
+
+/* ===== 结果吉祥物插画（组队成功 / 失败） ===== */
+.result-ill {
+  margin-top: 20rpx;
+  border-radius: 20rpx;
+  padding: 28rpx 32rpx 34rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.result-ill--failed {
+  background: linear-gradient(180deg, #FFF4F4, #FDECEC);
+}
+.result-ill--success {
+  background: linear-gradient(180deg, #F2FFF5, #E6FAEB);
+}
+.result-ill__img {
+  width: 220rpx;
+  height: 220rpx;
+}
+.result-ill--success .result-ill__img {
+  animation: result-cheer 1.8s ease-in-out infinite;
+}
+@keyframes result-cheer {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-10rpx) scale(1.03); }
+}
+.result-ill__title {
+  margin-top: 2rpx;
+  font-size: 32rpx;
+  font-weight: 800;
+}
+.result-ill--failed .result-ill__title { color: #C44A4A; }
+.result-ill--success .result-ill__title { color: #3DA35D; }
+.result-ill__desc {
+  margin-top: 10rpx;
+  font-size: 24rpx;
+  line-height: 1.6;
+  color: #8FA0B8;
+}
+
+/* ===== 解锁卡片 ===== */
+.unlock-card { margin-top: 24rpx; }
+.unlock-card__title {
+  display: flex;
+  align-items: center;
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #3D4A60;
+}
+.unlock-card__lock { margin-right: 10rpx; }
+.locked-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40rpx 20rpx 20rpx;
+}
+.locked-box__icon {
+  font-size: 64rpx;
+  animation: lock-shake 2.4s ease-in-out infinite;
+}
+/* 耳机吉祥物陪你等待解锁 */
+.locked-box__img {
+  width: 180rpx;
+  height: 180rpx;
+  animation: locked-bob 2.2s ease-in-out infinite;
+}
+@keyframes locked-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10rpx); }
+}
+@keyframes lock-shake {
+  0%, 100% { transform: rotate(-8deg); }
+  50% { transform: rotate(8deg); }
+}
+.locked-box__text {
+  margin-top: 20rpx;
+  font-size: 27rpx;
+  color: #7A88A0;
+  font-weight: 600;
+}
+.locked-box__sub {
+  margin-top: 10rpx;
+  font-size: 23rpx;
+  color: #9AA8B8;
+  text-align: center;
+}
+.unlock-section {
+  margin-top: 24rpx;
+  padding-top: 22rpx;
+  border-top: 2rpx solid rgba(180,210,245,0.3);
+}
+.unlock-section--last { padding-bottom: 4rpx; }
+
+/* 盲盒饭局规则：集合地点移走后，行程安排成为首个小节，去掉分隔线 */
+.unlock-section--first {
+  margin-top: 8rpx;
+  padding-top: 0;
+  border-top: none;
+}
+.unlock-section__label {
+  font-size: 26rpx;
+  font-weight: 700;
+  color: #3D4A60;
+}
+.unlock-section__value {
+  margin-top: 10rpx;
+  font-size: 26rpx;
+  color: #5A6878;
+  line-height: 1.6;
+}
+.unlock-section__value--code {
+  display: inline-block;
+  margin-top: 10rpx;
+  padding: 8rpx 20rpx;
+  background: #FFF8E7;
+  color: #B08968;
+  border: 1rpx solid #F5D7A8;
+  border-radius: 16rpx;
+  font-size: 26rpx;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.schedule-list { margin-top: 12rpx; }
+.schedule-item {
+  display: flex;
+  align-items: flex-start;
+  font-size: 25rpx;
+  color: #5A6878;
+  line-height: 1.6;
+  margin-bottom: 10rpx;
+}
+.schedule-item__dot {
+  flex-shrink: 0;
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 50%;
+  background: #7FC4FF;
+  margin: 12rpx 14rpx 0 4rpx;
+}
+
+/* ===== 话题卡 ===== */
+.topic-card { margin-top: 24rpx; }
+.topic-card__head { margin-bottom: 18rpx; }
+.topic-item {
+  display: flex;
+  align-items: flex-start;
+  background: #F5F9FF;
+  border-radius: 18rpx;
+  padding: 18rpx 20rpx;
+  font-size: 26rpx;
+  color: #5A6878;
+  line-height: 1.6;
+  margin-bottom: 12rpx;
+}
+.topic-item__num {
+  flex-shrink: 0;
+  width: 36rpx;
+  height: 36rpx;
+  line-height: 36rpx;
+  text-align: center;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #7FC4FF, #5B9BFF);
+  color: #FFFFFF;
+  font-size: 22rpx;
+  font-weight: 700;
+  margin-right: 14rpx;
+}
+
+/* ===== 问卷答案 ===== */
+.answer-card { margin-top: 24rpx; }
+.answer-item {
+  margin-top: 18rpx;
+  padding: 18rpx 20rpx;
+  background: rgba(255,255,255,0.55);
+  border-radius: 18rpx;
+}
+.answer-item__question { font-size: 24rpx; color: #7A88A0; }
+.answer-item__answer {
+  margin-top: 8rpx;
+  font-size: 27rpx;
+  color: #3D4A60;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+/* ===== 退改规则 ===== */
+.rule-card { margin-top: 24rpx; }
+.rule-line {
+  margin-top: 12rpx;
+  font-size: 24rpx;
+  color: #7A88A0;
+  line-height: 1.6;
+}
+
+/* ========== 本局专属群二维码卡片 ========== */
+.qr-card {
+  padding: 28rpx 28rpx 24rpx;
+}
+.qr-card__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10rpx;
+}
+.qr-card__title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #2A2D34;
+}
+.qr-card__arrow {
+  font-size: 36rpx;
+  color: #B8C9DE;
+}
+.qr-card__hint {
+  font-size: 24rpx;
+  color: #7A88A0;
+  margin-bottom: 20rpx;
+}
+.qr-card__thumb {
+  width: 100%;
+  height: 280rpx;
+  border-radius: 16rpx;
+  background: #F4F6FA;
+}
+
+/* ========== 底部弹窗 ========== */
+.qr-sheet-mask {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 100;
+}
+.qr-sheet {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: #fff;
+  border-top-left-radius: 32rpx;
+  border-top-right-radius: 32rpx;
+  padding: 48rpx 40rpx 60rpx;
+  z-index: 101;
+  animation: slideUp 0.25s ease;
+}
+@keyframes slideUp {
+  from { transform: translateY(100%); }
+  to   { transform: translateY(0); }
+}
+.qr-sheet__title {
+  font-size: 34rpx;
+  font-weight: 600;
+  text-align: center;
+  color: #2A2D34;
+  margin-bottom: 10rpx;
+}
+.qr-sheet__sub {
+  font-size: 24rpx;
+  color: #8AA4C4;
+  text-align: center;
+  margin-bottom: 36rpx;
+}
+.qr-sheet__img {
+  width: 500rpx;
+  height: 500rpx;
+  border-radius: 20rpx;
+  background: #F4F6FA;
+  margin: 0 auto 36rpx;
+  display: block;
+}
+.qr-sheet__btn {
+  width: 100%;
+  height: 88rpx;
+  background: #FF8C69;
+  color: #fff;
+  border-radius: 44rpx;
+  font-size: 30rpx;
+  font-weight: 500;
+  text-align: center;
+  line-height: 88rpx;
+}

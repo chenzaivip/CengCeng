@@ -1,0 +1,64 @@
+<view class="au-page">
+  <nav-bar title="用户管理"></nav-bar>
+
+  <!-- ===== 搜索框 ===== -->
+  <view class="au-search card">
+    <text class="au-search__ico">搜</text>
+    <input
+      class="au-search__input"
+      placeholder="手机号 / 昵称 / 用户ID / 备注"
+      placeholder-class="au-search__ph"
+      value="{{keyword}}"
+      bindinput="onSearchInput"
+      confirm-type="search"
+    />
+    <view wx:if="{{keyword}}" class="au-search__clear" bindtap="onClearSearch">×</view>
+    <view wx:else class="au-search__hint">共 {{userList.length}} 位用户</view>
+  </view>
+
+  <empty-state
+    wx:if="{{usersLoaded && filteredList.length === 0}}"
+    icon="👤"
+    title="{{keyword ? '没有匹配的用户' : '暂无注册用户'}}"
+    desc="{{keyword ? '试试其他手机号片段或昵称' : ''}}"
+  ></empty-state>
+
+  <view
+    wx:for="{{filteredList}}"
+    wx:key="id"
+    class="user-manage card {{item.banned ? 'user-manage--banned' : ''}}"
+  >
+    <view class="user-manage__top">
+      <member-avatar member="{{item}}" size="{{92}}"></member-avatar>
+      <view class="user-manage__info">
+        <view class="user-manage__name-row">
+          <text class="user-manage__name ellipsis">{{item.nickname}}</text>
+          <view class="badge badge--{{item.role === 'user' ? 'user' : 'admin'}}">{{item.roleText}}</view>
+          <view wx:if="{{item.banned}}" class="badge badge--banned">已禁止报名</view>
+        </view>
+        <view class="user-manage__account">{{item.accountText}}</view>
+        <view class="user-manage__bio ellipsis-2">{{item.bio || '这个人很神秘，什么都没有留下～'}}</view>
+        <view class="user-manage__tags ellipsis">兴趣：{{item.tagText}}</view>
+        <view class="user-manage__tags">
+          自画像问卷：
+          <text class="{{item.portraitDone ? 'portrait-ok' : 'portrait-todo'}}">{{item.portraitText}}</text>
+        </view>
+        <view wx:if="{{item.source}}" class="user-manage__source">
+          🔗 注册来源：{{item.source.label || item.source.code}}
+        </view>
+        <view wx:if="{{item.hasNote}}" class="user-manage__note ellipsis-2">备注：{{item.adminNote}}</view>
+      </view>
+    </view>
+    <view class="user-manage__actions">
+      <view class="act-btn act-btn--edit" data-id="{{item.id}}" bindtap="onEditUser">查看/修改资料</view>
+      <view class="act-btn act-btn--message" data-id="{{item.id}}" bindtap="onMessageUser">发送消息</view>
+      <view
+        wx:if="{{item.canBan}}"
+        class="act-btn {{item.banned ? 'act-btn--restore' : 'act-btn--ban'}}"
+        data-id="{{item.id}}"
+        bindtap="onToggleBan"
+      >{{item.banned ? '恢复报名' : '禁止报名'}}</view>
+      <view wx:else class="user-manage__protected">账号受保护</view>
+    </view>
+  </view>
+</view>

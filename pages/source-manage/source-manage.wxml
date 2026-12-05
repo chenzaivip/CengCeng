@@ -1,0 +1,162 @@
+<view class="page">
+  <nav-bar title="来源码管理"></nav-bar>
+
+  <!-- 顶部创建按钮 + 统计概览 -->
+  <view class="header">
+    <view class="header__stats">
+      <view class="stat">
+        <view class="stat__num">{{codes.length}}</view>
+        <view class="stat__label">来源码</view>
+      </view>
+      <view class="stat">
+        <view class="stat__num">{{totalUsers}}</view>
+        <view class="stat__label">已追踪用户</view>
+      </view>
+    </view>
+    <button class="fb-btn fb-btn--accent fb-btn--sm header__create" bindtap="onCreate">+ 新建来源码</button>
+  </view>
+
+  <!-- 来源码列表 -->
+  <block wx:if="{{codes.length > 0}}">
+    <view class="list">
+      <view wx:for="{{codes}}" wx:key="_id" class="code-card">
+        <view class="code-card__head">
+          <view class="code-card__name">{{item.label}}</view>
+          <view class="code-card__count">
+            <text class="code-card__num">{{item.count || 0}}</text>
+            <text class="code-card__unit">人注册</text>
+          </view>
+        </view>
+        <view wx:if="{{item.desc}}" class="code-card__desc">{{item.desc}}</view>
+        <view class="code-card__code-row">
+          <text class="code-card__label">code：</text>
+          <text class="code-card__code">{{item.code}}</text>
+        </view>
+        <view class="code-card__actions">
+          <view class="act-btn act-btn--users" data-code="{{item.code}}" data-label="{{item.label}}" bindtap="onOpenUsers">👥 名单</view>
+          <view class="act-btn act-btn--share" data-code="{{item.code}}" data-label="{{item.label}}" bindtap="onOpenShare">📤 分享</view>
+          <view class="act-btn act-btn--copy" data-code="{{item.code}}" bindtap="onCopyLink">📋 路径</view>
+          <view class="act-btn act-btn--hint" data-code="{{item.code}}" bindtap="onCopyShortLink">💡 指引</view>
+          <view class="act-btn act-btn--edit" data-id="{{item._id}}" data-code="{{item.code}}" data-label="{{item.label}}" data-desc="{{item.desc}}" catchtap="onEdit">✏️ 编辑</view>
+          <view class="act-btn act-btn--del" data-id="{{item._id}}" data-label="{{item.label}}" catchtap="onDelete">🗑</view>
+        </view>
+      </view>
+    </view>
+  </block>
+
+  <!-- 空态 -->
+  <view wx:else class="empty">
+    <view class="empty__ico">🔗</view>
+    <view class="empty__title">还没有来源码</view>
+    <view class="empty__desc">创建来源码后，可为每个渠道生成带来源标识的小程序页面链接，追踪注册来源</view>
+    <button class="fb-btn fb-btn--accent fb-btn--sm empty__btn" bindtap="onGoCreate">立即创建</button>
+  </view>
+
+  <!-- 创建弹窗（底部抽屉） -->
+  <view wx:if="{{showCreate}}" class="sh-mask" catchtap="onCancelCreate"></view>
+  <view wx:if="{{showCreate}}" class="sh-modal" catchtap="onStopTap">
+    <view class="sh-modal__title">新建来源码</view>
+    <view class="sh-modal__sub">设置来源码名称、描述和 code</view>
+
+    <view class="sh-field">
+      <view class="sh-label">名称（必填）</view>
+      <input class="sh-input" placeholder="如：2026校园推广-学生线" maxlength="20" value="{{newLabel}}" bindinput="onInputLabel"/>
+    </view>
+
+    <view class="sh-field">
+      <view class="sh-label">描述（选填）</view>
+      <input class="sh-input" placeholder="如：XX大学线下食堂海报活动" maxlength="40" value="{{newDesc}}" bindinput="onInputDesc"/>
+    </view>
+
+    <view class="sh-field">
+      <view class="sh-label">code（选填，留空自动生成）</view>
+      <input class="sh-input" placeholder="字母/数字/下划线，如 campus_2026" maxlength="32" value="{{newCode}}" bindinput="onInputCode"/>
+      <view class="sh-tip">用于URL参数 scene 字段，创建后不可修改</view>
+    </view>
+
+    <view class="sh-modal__actions">
+      <view class="sh-modal__btn sh-modal__btn--cancel" bindtap="onCancelCreate">取消</view>
+      <view class="sh-modal__btn sh-modal__btn--save {{submitting ? 'sh-modal__btn--disabled' : ''}}" bindtap="onSubmitCreate">
+        {{submitting ? '创建中…' : '确认创建'}}
+      </view>
+    </view>
+  </view>
+
+  <!-- 编辑弹窗（code 固定，只改名称+描述） -->
+  <view wx:if="{{showEdit}}" class="sh-mask" catchtap="onCancelEdit"></view>
+  <view wx:if="{{showEdit}}" class="sh-modal" catchtap="onStopTap">
+    <view class="sh-modal__title">编辑来源码</view>
+    <view class="sh-modal__sub">code 固定不变，可修改名称和描述</view>
+
+    <view class="sh-field">
+      <view class="sh-label">code（只读）</view>
+      <view class="sh-input sh-input--readonly">{{editCode}}</view>
+      <view class="sh-tip">来源码用于 URL 追踪，创建后不可修改</view>
+    </view>
+
+    <view class="sh-field">
+      <view class="sh-label">名称（必填）</view>
+      <input class="sh-input" placeholder="如：2026校园推广-学生线" maxlength="20" value="{{editLabel}}" bindinput="onInputEditLabel"/>
+    </view>
+
+    <view class="sh-field">
+      <view class="sh-label">描述（选填）</view>
+      <textarea class="sh-input sh-input--textarea" placeholder="如：XX大学线下食堂海报活动" maxlength="80" value="{{editDesc}}" bindinput="onInputEditDesc" auto-height></textarea>
+    </view>
+
+    <view class="sh-modal__actions">
+      <view class="sh-modal__btn sh-modal__btn--cancel" bindtap="onCancelEdit">取消</view>
+      <view class="sh-modal__btn sh-modal__btn--save {{submitting ? 'sh-modal__btn--disabled' : ''}}" bindtap="onSubmitEdit">
+        {{submitting ? '保存中…' : '保存'}}
+      </view>
+    </view>
+  </view>
+
+  <!-- 分享弹窗（底部抽屉） -->
+  <view wx:if="{{showShare}}" class="sh-mask" catchtap="onCloseShare"></view>
+  <view wx:if="{{showShare}}" class="sh-modal sh-modal--share" catchtap="onStopTap">
+    <view class="sh-modal__title">
+      分享给微信好友
+      <text class="sh-modal__sub">{{shareDraft.label}}（code: {{shareDraft.code}}）</text>
+    </view>
+
+    <!-- 标题自定义 -->
+    <view class="sh-field">
+      <view class="sh-label">卡片标题（最多 30 字）</view>
+      <input class="sh-input" placeholder="给朋友看到的标题" maxlength="30" value="{{shareDraft.title}}" bindinput="onShareInputTitle"/>
+      <view class="sh-tip">{{titleLen}}/30（建议不超过 20 字）</view>
+    </view>
+
+    <!-- 图片上传 -->
+    <view class="sh-field">
+      <view class="sh-label">卡片图片（选填）</view>
+      <view wx:if="{{shareImagePreview}}" class="sh-image-wrap">
+        <image class="sh-image-preview" src="{{shareImagePreview}}" mode="aspectFill"></image>
+        <view class="sh-image-actions">
+          <view class="sh-image-btn" bindtap="onShareChooseImage">🖼️ 更换</view>
+          <view class="sh-image-btn sh-image-btn--ghost" bindtap="onShareClearImage">✕ 清除</view>
+        </view>
+      </view>
+      <view wx:else class="sh-image-picker" bindtap="onShareChooseImage">
+        <view class="sh-image-picker-ico">🖼️</view>
+        <view class="sh-image-picker-text">点击上传封面图片</view>
+        <view class="sh-image-picker-hint">支持相册 / 拍照，推荐 5:4 或 1:1</view>
+      </view>
+    </view>
+
+    <!-- 微信侧预览卡 -->
+    <view class="sh-cover-preview">
+      <image class="sh-cover-preview__img" src="{{shareImagePreview || defaultImage}}" mode="aspectFill"></image>
+      <view class="sh-cover-preview__hint">
+        <view class="sh-cover-preview__title">{{shareDraft.title || defaultTitle}}</view>
+        <view class="sh-cover-preview__sub">小程序转发卡片预览</view>
+      </view>
+    </view>
+
+    <view class="sh-modal__actions">
+      <view class="sh-modal__btn sh-modal__btn--cancel" bindtap="onCloseShare">取消</view>
+      <button class="sh-modal__btn sh-modal__btn--save" open-type="share">📤 转发给好友</button>
+    </view>
+    <view class="sh-tip sh-tip--center">点击按钮将唤起微信好友/群选择界面，用户点击卡片即带来源码进入小程序</view>
+  </view>
+</view>

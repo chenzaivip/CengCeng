@@ -1,0 +1,191 @@
+/* pages/orders/orders.wxss —— 我的订单 */
+.orders-page {
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 0 28rpx 48rpx;
+  background:
+    linear-gradient(180deg,
+      #A8D2F8 0rpx,
+      #BBDFFE 120rpx,
+      #D9EBFD 205rpx,
+      #EDF4FA 268rpx,
+      rgba(252, 250, 245, 0) 340rpx),
+    #FCFAF5;
+}
+
+/* ===== 分组筛选 ===== */
+.group-tabs {
+  display: flex;
+  background: #FFFFFF;
+  border-radius: 44rpx;
+  padding: 8rpx;
+  box-shadow: 0 8rpx 20rpx rgba(91, 155, 255, 0.10);
+}
+
+.group-tabs__item {
+  flex: 1;
+  height: 68rpx;
+  line-height: 68rpx;
+  text-align: center;
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #7A88A0;
+  border-radius: 40rpx;
+  transition: all 0.2s ease;
+}
+
+.group-tabs__item--active {
+  background: linear-gradient(135deg, #7FC4FF, #5B9BFF);
+  color: #FFFFFF;
+  box-shadow: 0 6rpx 14rpx rgba(91, 155, 255, 0.3);
+}
+
+/* ===== 空态登录引导 ===== */
+.empty-login {
+  margin-top: 80rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 56rpx 40rpx;
+}
+
+.empty-login__icon {
+  width: 180rpx;
+  height: 180rpx;
+}
+
+.empty-login__title {
+  margin-top: 22rpx;
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #3D4A60;
+}
+
+.empty-login__desc {
+  margin-top: 10rpx;
+  font-size: 24rpx;
+  color: #7A88A0;
+}
+
+.empty-login__btn {
+  margin-top: 32rpx;
+  width: 100%;
+}
+
+.empty-login__link {
+  margin-top: 24rpx;
+  font-size: 25rpx;
+  color: #5B9BFF;
+}
+
+/* ===== 订单行 ===== */
+.order-row {
+  display: flex;
+  align-items: center;
+  margin-top: 24rpx;
+  padding: 24rpx;
+}
+
+.order-row--hover {
+  transform: scale(0.99);
+}
+
+.order-row__cover {
+  width: 92rpx;
+  height: 92rpx;
+  border-radius: 24rpx;
+  background: rgba(255,255,255,0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48rpx;
+  margin-right: 20rpx;
+  flex-shrink: 0;
+}
+
+.order-row__body {
+  flex: 1;
+  min-width: 0;
+}
+
+.order-row__title {
+  font-size: 29rpx;
+  font-weight: 700;
+  color: #3D4A60;
+}
+
+.order-row__meta {
+  display: flex;
+  align-items: center;
+  margin-top: 8rpx;
+}
+
+.order-row__time {
+  font-size: 22rpx;
+  color: #7A88A0;
+  margin-right: 16rpx;
+}
+
+.order-row__price {
+  font-size: 22rpx;
+  color: #5B9BFF;
+}
+
+.order-row__progress {
+  display: flex;
+  align-items: center;
+  margin-top: 12rpx;
+}
+
+.mini-progress {
+  flex: 1;
+  height: 10rpx;
+  border-radius: 10rpx;
+  background: rgba(255,255,255,0.5);
+  overflow: hidden;
+}
+
+.mini-progress__inner {
+  height: 100%;
+  border-radius: 10rpx;
+  background: linear-gradient(90deg, #7FC4FF, #5B9BFF);
+}
+
+.order-row__count {
+  margin-left: 12rpx;
+  font-size: 20rpx;
+  color: #9AA8B8;
+  width: 64rpx;
+}
+
+.order-row__status {
+  flex-shrink: 0;
+  align-self: flex-start;
+  font-size: 21rpx;
+  font-weight: 700;
+  padding: 6rpx 16rpx;
+  border-radius: 18rpx;
+  margin-left: 12rpx;
+}
+
+.order-row__status--matching {
+  background: #F0F6FF;
+  color: #4A7BC4;
+}
+
+.order-row__status--grouped,
+.order-row__status--ongoing {
+  background: #E9F8EE;
+  color: #2EA463;
+}
+
+.order-row__status--finished {
+  background: #F3EFE2;
+  color: #9AA8B8;
+}
+
+.order-row__status--failed,
+.order-row__status--cancelled {
+  background: #FDECEC;
+  color: #E04A4A;
+}

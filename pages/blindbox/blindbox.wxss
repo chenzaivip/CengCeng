@@ -1,0 +1,240 @@
+/* pages/blindbox/blindbox.wxss —— 随遇盲盒局（场次列表，暖橙风） */
+.blind {
+  min-height: 100vh;
+  box-sizing: border-box;
+  background:
+    linear-gradient(180deg,
+      #A8D2F8 0rpx,
+      #BBDFFE 120rpx,
+      #D9EBFD 205rpx,
+      #EDF4FA 268rpx,
+      rgba(252, 250, 245, 0) 340rpx),
+    #FCFAF5;
+  padding-bottom: 60rpx;
+}
+
+/* ===== 头部主视觉 ===== */
+.head {
+  position: relative;
+  margin: 0 0 30rpx;
+  padding: 60rpx 40rpx 40rpx;
+  background: transparent;
+  border-radius: 0 0 48rpx 48rpx;
+  overflow: hidden;
+}
+
+.head__title {
+  font-size: 56rpx;
+  font-weight: 900;
+  color: #3D4A60;
+  letter-spacing: 2rpx;
+  text-shadow: 0 2rpx 0 rgba(255, 255, 255, 0.35);
+}
+
+.head__sub {
+  margin-top: 14rpx;
+  font-size: 28rpx;
+  color: #7A88A0;
+  line-height: 1.5;
+}
+
+.head__tag {
+  display: inline-block;
+  margin-top: 22rpx;
+  padding: 8rpx 22rpx;
+  border-radius: 28rpx;
+  background: rgba(255, 255, 255, 0.55);
+  color: #5B9BFF;
+  font-size: 24rpx;
+  font-weight: 600;
+}
+
+.head__scene {
+  position: absolute;
+  right: 20rpx;
+  top: 30rpx;
+  width: 220rpx;
+  height: 220rpx;
+}
+
+.head__img {
+  width: 100%;
+  height: 100%;
+}
+
+/* ===== 场次列表 ===== */
+.sessions {
+  padding: 0 28rpx;
+}
+
+.session {
+  background: #FFFFFF;
+  border-radius: 28rpx;
+  padding: 30rpx 28rpx;
+  margin-bottom: 24rpx;
+  box-shadow: 0 10rpx 22rpx rgba(91, 155, 255, 0.10);
+}
+
+.session--hover {
+  background: rgba(255,255,255,0.5);
+}
+
+.session__title {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #3D4A60;
+  margin: 12rpx 0 8rpx;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10rpx;
+}
+
+/* 学生专属标签 */
+.session__badge {
+  display: inline-flex;
+  align-items: center;
+  height: 36rpx;
+  padding: 0 14rpx;
+  font-size: 22rpx;
+  font-weight: 600;
+  border-radius: 18rpx;
+  box-sizing: border-box;
+}
+.session__badge--student {
+  background: #E9F8EE;
+  color: #2EA463;
+}
+
+.session__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.session__date {
+  font-size: 32rpx;
+  font-weight: 800;
+  color: #3D4A60;
+}
+
+.session__deadline {
+  font-size: 24rpx;
+  color: #5B9BFF;
+  background: rgba(255,255,255,0.5);
+  padding: 6rpx 16rpx;
+  border-radius: 20rpx;
+}
+
+/* 已截止：置灰 */
+.session__deadline--off {
+  color: #9AA8B8;
+  background: #D8E2F0;
+}
+
+.session__row {
+  margin-top: 16rpx;
+  font-size: 27rpx;
+  color: #5A6878;
+}
+
+.session__label {
+  color: #9AA8B8;
+}
+
+.session__val {
+  color: #3D4A60;
+}
+
+.session__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 24rpx;
+}
+
+.session__joined {
+  display: flex;
+  align-items: center;
+}
+
+.avatars {
+  display: flex;
+  margin-right: 14rpx;
+}
+.avatars__item {
+  width: 48rpx;
+  height: 48rpx;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28rpx;
+  border: 3rpx solid #FFFFFF;
+  margin-left: -12rpx;
+}
+.avatars__item:first-child { margin-left: 0; }
+
+.session__count {
+  font-size: 25rpx;
+  color: #7A88A0;
+}
+
+.session__btn {
+  padding: 14rpx 28rpx;
+  border-radius: 32rpx;
+  background: linear-gradient(135deg, #7FC4FF, #5B9BFF);
+  color: #FFFFFF;
+  font-size: 27rpx;
+  font-weight: 700;
+  box-shadow: 0 8rpx 14rpx rgba(91, 155, 255, 0.28);
+}
+.session__btn--hover {
+  transform: scale(0.95);
+}
+
+/* 已报名成功：绿色描边，无需再次报名 */
+.session__btn--joined {
+  background: #E9F8EE;
+  color: #2EA463;
+  box-shadow: none;
+}
+
+/* 组队中：浅蓝等待态 */
+.session__btn--waiting {
+  background: #EAF2FE;
+  color: #4A7BC4;
+  box-shadow: none;
+}
+
+/* 已截止 / 满员：灰色禁用按钮 */
+.session__btn--off {
+  background: #D8E2F0;
+  color: #9AA8B8;
+  box-shadow: none;
+}
+
+/* ===== 底部提示 ===== */
+.tip {
+  text-align: center;
+  margin-top: 20rpx;
+  font-size: 24rpx;
+  color: #9AA8B8;
+}
+
+/* ===== 加载骨架 ===== */
+.loading-wrap {
+  padding: 40rpx 28rpx;
+}
+.loading-bone {
+  height: 180rpx;
+  border-radius: 28rpx;
+  background: #FFFFFF;
+  margin-bottom: 24rpx;
+  animation: bone-pulse 1.2s ease-in-out infinite;
+}
+@keyframes bone-pulse {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.8; }
+}

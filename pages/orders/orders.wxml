@@ -1,0 +1,43 @@
+<view class="orders-page">
+  <nav-bar title="我的订单"></nav-bar>
+  <!-- 分组筛选 -->
+  <view class="group-tabs">
+    <block wx:for="{{groups}}" wx:key="value">
+      <view
+        class="group-tabs__item {{activeGroup === item.value ? 'group-tabs__item--active' : ''}}"
+        data-value="{{item.value}}"
+        bindtap="onSelectGroup"
+      >{{item.label}}</view>
+    </block>
+  </view>
+
+  <!-- 未登录 / 空态 -->
+  <view wx:if="{{!loading && list.length === 0}}" class="empty-login card">
+    <image
+      class="empty-login__icon"
+      src="{{isLoggedIn ? emptyInfo.image : '/assets/brand/scene-no-order.png'}}"
+      mode="aspectFit"
+    ></image>
+    <view class="empty-login__title">{{isLoggedIn ? emptyInfo.title : '登录后查看报名订单'}}</view>
+    <view wx:if="{{!isLoggedIn}}" class="empty-login__desc">报名状态、活动安排、话题卡都在这里</view>
+    <view wx:elif="{{emptyInfo.desc}}" class="empty-login__desc">{{emptyInfo.desc}}</view>
+    <button wx:if="{{!isLoggedIn}}" class="fb-btn fb-btn--accent empty-login__btn" bindtap="onGoLogin">去登录</button>
+  </view>
+
+  <!-- 订单列表 -->
+  <block wx:else>
+    <block wx:for="{{list}}" wx:key="id">
+      <view class="order-row card" hover-class="order-row--hover" data-id="{{item.id}}" bindtap="onTapOrder">
+        <view class="order-row__cover">{{item.cover}}</view>
+        <view class="order-row__body">
+          <view class="order-row__title ellipsis">{{item.title}}</view>
+          <view class="order-row__meta">
+            <text class="order-row__time">{{item.timeTextVal}}</text>
+            <text class="order-row__price">{{item.priceTypeTextVal}}</text>
+          </view>
+        </view>
+        <view class="order-row__status order-row__status--{{item.status}}">{{item.statusTextVal}}</view>
+      </view>
+    </block>
+  </block>
+</view>

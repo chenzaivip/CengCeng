@@ -1,0 +1,60 @@
+<view class="conv">
+  <nav-bar title="组局规则"></nav-bar>
+  <!-- 漂浮装饰 -->
+  <view class="star star--1">✦</view>
+  <view class="star star--2">✦</view>
+  <view class="star star--3">✦</view>
+  <view class="spark spark--1">✨</view>
+  <view class="spark spark--2">✨</view>
+
+  <!-- 顶部标题 -->
+  <view class="conv__head">
+    <image class="conv__mascot" src="/assets/brand/scene-convention.png" mode="aspectFit"></image>
+    <view class="conv__title">你好</view>
+    <view class="conv__sub">每一次报名，都请重新确认这些小规则</view>
+  </view>
+
+  <!-- 四项规则 -->
+  <view class="rules">
+    <view class="rule">
+      <view class="rule__body">
+        <view class="rule__title">只做信息展示</view>
+        <view class="rule__text">仅提供组局信息展示，不参与用餐过程</view>
+      </view>
+    </view>
+
+    <view class="rule">
+      <view class="rule__body">
+        <view class="rule__title">安全自愿</view>
+        <view class="rule__text">线下消费AA，不舒服可以随时离场</view>
+      </view>
+    </view>
+
+    <view class="rule">
+      <view class="rule__body">
+        <view class="rule__title">守信不鸽子</view>
+        <view class="rule__text">取消会影响信誉和后续报名</view>
+      </view>
+    </view>
+
+    <view class="rule">
+      <view class="rule__body">
+        <view class="rule__title">自愿购买意外险</view>
+        <view class="rule__text">建议出行前自行购买短期意外险，安全第一</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 勾选 -->
+  <view class="agree" bindtap="onToggleCheck">
+    <view class="agree__box {{agreed ? 'agree__box--checked' : ''}}">
+      <text wx:if="{{agreed}}" class="agree__tick">✓</text>
+    </view>
+    <view class="agree__text">我已阅读并同意以上规则</view>
+  </view>
+
+  <!-- 同意按钮 -->
+  <view class="confirm {{agreed ? '' : 'confirm--disabled'}}" bindtap="onConfirm">
+    同意并继续
+  </view>
+</view>

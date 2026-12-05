@@ -1,0 +1,30 @@
+<view class="splash" bindtap="onTapSkip">
+  <!-- 中央形象区：母版吉祥物 + 漂浮小元素 -->
+  <view class="hero">
+    <text class="float float--headphones">🎧</text>
+    <text class="float float--chat">💬</text>
+    <text class="float float--music">🎵</text>
+    <text class="float float--sparkle">✨</text>
+    <view class="float float--dot float--dot1"></view>
+    <view class="float float--dot float--dot2"></view>
+
+    <image class="hero__mascot" src="/subportrait/assets/portrait/foodie.png" mode="aspectFit"></image>
+  </view>
+
+  <!-- 品牌文字（内容保留） -->
+  <view class="brand">
+    <image class="brand__title" src="/assets/brand/brand-cengceng-title.png" mode="aspectFit"></image>
+    <view class="brand__sub">盲盒搭子</view>
+    <view class="brand__tag">经典盲盒局 ｜ 主题盲盒局</view>
+  </view>
+
+  <!-- 分页圆点 -->
+  <view class="dots">
+    <view class="dots__item dots__item--on"></view>
+    <view class="dots__item"></view>
+    <view class="dots__item"></view>
+  </view>
+
+  <!-- 轻触提示 -->
+  <view class="hint">轻触屏幕进入</view>
+</view>

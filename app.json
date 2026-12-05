@@ -1,0 +1,124 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/pintuan/pintuan",
+    "pages/message/message",
+    "pages/mine/mine",
+    "pages/welcome/welcome",
+    "pages/match/match",
+    "pages/publish/publish",
+    "pages/orders/orders",
+    "pages/blindbox/blindbox",
+    "pages/dining-pref/dining-pref",
+    "pages/signup-confirm/signup-confirm",
+    "pages/convention/convention",
+    "pages/admin-accounts/admin-accounts",
+    "pages/zone/zone",
+    "pages/order-detail/order-detail",
+    "pages/login/login",
+    "pages/profile-complete/profile-complete",
+    "pages/profile-edit/profile-edit",
+    "pages/activity-detail/activity-detail",
+    "pages/admin/admin",
+    "pages/admin-pintuan/admin-pintuan",
+    "pages/admin-activities/admin-activities",
+    "pages/admin-users/admin-users",
+    "pages/activity-edit/activity-edit",
+    "pages/activity-members/activity-members",
+    "pages/team-manage/team-manage",
+    "pages/admin-user-edit/admin-user-edit",
+    "pages/admin-message/admin-message",
+    "pages/scene/scene",
+    "pages/admin-vip-cards/admin-vip-cards",
+    "pages/admin-banners/admin-banners",
+    "pages/vip-redeem/vip-redeem",
+    "pages/help/help",
+    "pages/agreement/agreement",
+    "pages/privacy/privacy",
+    "pages/about/about",
+    "pages/wish/wish",
+    "pages/student-verify/student-verify",
+    "pages/admin-student-certs/admin-student-certs",
+    "pages/admin-audit/admin-audit",
+    "pages/admin-orphan/admin-orphan",
+    "pages/admin-share/admin-share",
+    "pages/admin-pay/admin-pay",
+    "pages/admin-payments/admin-payments",
+    "pages/source-manage/source-manage",
+    "pages/source-users/source-users"
+  ],
+  "subPackages": [
+    {
+      "root": "subportrait",
+      "pages": [
+        "pages/portrait/portrait",
+        "pages/portrait-result/portrait-result"
+      ]
+    }
+  ],
+  "preloadRule": {
+    "pages/index/index": {
+      "network": "all",
+      "packages": ["subportrait"]
+    },
+    "pages/mine/mine": {
+      "network": "all",
+      "packages": ["subportrait"]
+    }
+  },
+  "lazyCodeLoading": "requiredComponents",
+  "window": {
+    "navigationBarBackgroundColor": "#A8D8FF",
+    "navigationBarTextStyle": "white",
+    "navigationBarTitleText": "蹭蹭",
+    "backgroundColor": "#FCFAF5",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "color": "#9AA8B8",
+    "selectedColor": "#FF8C69",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "组局",
+        "iconPath": "assets/tabbar/home.png",
+        "selectedIconPath": "assets/tabbar/home_on.png"
+      },
+      {
+        "pagePath": "pages/pintuan/pintuan",
+        "text": "拼团",
+        "iconPath": "assets/tabbar/match.png",
+        "selectedIconPath": "assets/tabbar/match_on.png"
+      },
+      {
+        "pagePath": "pages/message/message",
+        "text": "消息",
+        "iconPath": "assets/tabbar/message.png",
+        "selectedIconPath": "assets/tabbar/message_on.png"
+      },
+      {
+        "pagePath": "pages/mine/mine",
+        "text": "我的",
+        "iconPath": "assets/tabbar/mine.png",
+        "selectedIconPath": "assets/tabbar/mine_on.png"
+      }
+    ]
+  },
+  "usingComponents": {
+    "nav-bar": "/components/nav-bar/index",
+    "activity-card": "/components/activity-card/index",
+    "fb-tag": "/components/tag/index",
+    "empty-state": "/components/empty-state/index",
+    "member-avatar": "/components/member-avatar/index"
+  },
+  "permission": {
+    "scope.userLocation": {
+      "desc": "用于活动签到记录位置、以及管理员为小队选择活动定位"
+    }
+  },
+  "requiredPrivateInfos": ["getLocation", "chooseLocation"],
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

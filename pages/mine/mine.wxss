@@ -1,0 +1,302 @@
+/* pages/mine/mine.wxss —— 我的（浅蓝→奶油白，与消息页一致） */
+
+/* 全局底色：奶油白 */
+page {
+  background: #FCFAF5;
+}
+
+.mine-page {
+  position: relative;
+  min-height: 100vh;
+  box-sizing: border-box;
+  /* 顶部浅蓝区域向下渐隐，融入奶油白（与消息页一致） */
+  background:
+    linear-gradient(180deg,
+      #A8D2F8 0rpx,
+      #BBDFFE 120rpx,
+      #D9EBFD 205rpx,
+      #EDF4FA 268rpx,
+      rgba(252, 250, 245, 0) 340rpx),
+    #FCFAF5;
+  padding: 0 28rpx 60rpx;
+}
+
+/* ===== 自定义导航头部（与消息页一致） ===== */
+.nav {
+  position: relative;
+  box-sizing: border-box;
+}
+.nav__title {
+  text-align: center;
+  font-size: 38rpx;
+  font-weight: 800;
+  color: #FFFFFF;
+  letter-spacing: 4rpx;
+  text-shadow: 0 2rpx 8rpx rgba(90, 140, 200, 0.35);
+}
+
+/* ===== 顶部个人信息区 ===== */
+.profile-header {
+  margin-top: 20rpx;
+  background: transparent;
+  padding: 20rpx 8rpx 28rpx;
+}
+
+.profile-header__top {
+  display: flex;
+  align-items: center;
+}
+
+.profile-header__avatar {
+  flex-shrink: 0;
+}
+
+.profile-header__info {
+  flex: 1;
+  margin-left: 24rpx;
+  min-width: 0;
+}
+
+.profile-header__name-row {
+  display: flex;
+  align-items: center;
+}
+
+.profile-header__name {
+  font-size: 36rpx;
+  font-weight: 800;
+  color: #2B3440;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 学生认证入口（昵称旁）：认证成功后为主题蓝 */
+.profile-header__stu {
+  flex-shrink: 0;
+  margin-left: 14rpx;
+  height: 40rpx;
+  line-height: 40rpx;
+  padding: 0 16rpx;
+  border-radius: 20rpx;
+  background: linear-gradient(135deg, #7FC4FF, #5B9BFF);
+  color: #FFFFFF;
+  font-size: 20rpx;
+  font-weight: 700;
+  box-shadow: 0 4rpx 10rpx rgba(91, 155, 255, 0.30);
+}
+
+/* 未认证：灰色弱化，引导点击完成认证 */
+.profile-header__stu--off {
+  background: #E3E8EF;
+  color: #9AA8B8;
+  box-shadow: none;
+}
+
+/* 审核中：琥珀色提示 */
+.profile-header__stu--pending {
+  background: linear-gradient(135deg, #FFC966, #F5A623);
+  color: #FFFFFF;
+  box-shadow: 0 4rpx 10rpx rgba(245, 166, 35, 0.30);
+}
+
+.profile-header__bio {
+  margin-top: 8rpx;
+  font-size: 24rpx;
+  color: #7A8290;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.profile-header__vip {
+  flex-shrink: 0;
+  padding: 10rpx 24rpx;
+  border-radius: 40rpx;
+  font-size: 24rpx;
+  font-weight: 700;
+  margin-left: 16rpx;
+}
+.profile-header__vip--on {
+  background: linear-gradient(135deg, #9FD4FF, #5B9BFF);
+  color: #FFFFFF;
+}
+.profile-header__vip--off {
+  background: #EDF2F8;
+  color: #9AA8B8;
+}
+
+.profile-header__tags {
+  margin-top: 24rpx;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+}
+
+.profile-header__no-tag {
+  font-size: 24rpx;
+  color: #5B9BFF;
+}
+
+/* 未登录引导 */
+.login-guide {
+  display: flex;
+  align-items: center;
+}
+.login-guide--hover {
+  opacity: 0.85;
+}
+.login-guide__avatar {
+  width: 128rpx;
+  height: 128rpx;
+  border-radius: 50%;
+  background: #EDF4FC;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.login-guide__avatar-img {
+  width: 104rpx;
+  height: 104rpx;
+}
+.login-guide__text {
+  flex: 1;
+  margin-left: 24rpx;
+}
+.login-guide__title {
+  font-size: 34rpx;
+  font-weight: 800;
+  color: #2B3440;
+}
+.login-guide__desc {
+  margin-top: 8rpx;
+  font-size: 24rpx;
+  color: #7A8290;
+}
+.login-guide__arrow {
+  font-size: 44rpx;
+  color: #B0B9C6;
+  font-weight: 300;
+}
+
+/* ===== 信誉与权益状态 ===== */
+.rights {
+  margin-top: 24rpx;
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  padding: 28rpx 0;
+  display: flex;
+  align-items: center;
+  box-shadow: 0 8rpx 20rpx rgba(91, 155, 255, 0.10);
+}
+.rights__item {
+  flex: 1;
+  text-align: center;
+}
+.rights__value {
+  font-size: 36rpx;
+  font-weight: 800;
+  color: #5B9BFF;
+}
+.rights__value--card {
+  color: #5B9BFF;
+}
+.rights__value--off {
+  color: #9AA8B8;
+}
+.rights__label {
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  color: #7A88A0;
+}
+.rights__divider {
+  width: 2rpx;
+  height: 56rpx;
+  background: rgba(180,210,245,0.3);
+}
+
+/* ===== 功能入口 ===== */
+.menu {
+  margin-top: 24rpx;
+  padding: 8rpx 0;
+}
+.menu__item {
+  display: flex;
+  align-items: center;
+  padding: 28rpx 28rpx;
+  border-bottom: 2rpx solid #E0EAF5;
+}
+.menu__item:last-child,
+.menu__item--last {
+  border-bottom: none;
+}
+.menu__item--hover {
+  background: #EDF4FC;
+}
+.menu__ico {
+  margin-right: 20rpx;
+  width: 48rpx;
+  height: 48rpx;
+  flex-shrink: 0;
+  font-size: 40rpx;
+  text-align: center;
+  line-height: 48rpx;
+}
+.menu__name {
+  flex: 1;
+  font-size: 30rpx;
+  color: #3D4A60;
+}
+.menu__name--admin {
+  color: #5B9BFF;
+  font-weight: 600;
+}
+.menu__arrow {
+  font-size: 36rpx;
+  color: #9AA8B8;
+  font-weight: 300;
+}
+
+/* ===== 活动记录 ===== */
+.record-tabs {
+  display: flex;
+  margin: 36rpx 4rpx 20rpx;
+  gap: 32rpx;
+}
+.record-tabs__item {
+  font-size: 30rpx;
+  color: #7A88A0;
+  padding-bottom: 12rpx;
+  position: relative;
+}
+.record-tabs__item--active {
+  color: #3D4A60;
+  font-weight: 700;
+}
+.record-tabs__item--active::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 40rpx;
+  height: 6rpx;
+  background: #5B9BFF;
+  border-radius: 3rpx;
+}
+
+.record-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.logout {
+  margin: 48rpx auto 0;
+  text-align: center;
+  font-size: 26rpx;
+  color: #9AA8B8;
+  padding: 20rpx;
+}

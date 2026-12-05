@@ -1,0 +1,185 @@
+/* pages/admin-orphan/admin-orphan.wxss */
+.ao-page {
+  min-height: 100vh;
+  box-sizing: border-box;
+  background:
+    linear-gradient(180deg,
+      #A8D2F8 0rpx,
+      #BBDFFE 120rpx,
+      #D9EBFD 205rpx,
+      #EDF4FA 268rpx,
+      rgba(252, 250, 245, 0) 340rpx),
+    #FCFAF5;
+  padding: 0 24rpx 80rpx;
+}
+
+/* ===== 警告条 ===== */
+.ao-warn {
+  margin: 16rpx 0 20rpx;
+  padding: 20rpx 24rpx;
+  background: #FFF4E6;
+  border: 2rpx solid #F0C77E;
+  border-radius: 20rpx;
+}
+.ao-warn__title {
+  font-size: 26rpx;
+  font-weight: 700;
+  color: #B08968;
+  margin-bottom: 8rpx;
+}
+.ao-warn__desc {
+  font-size: 24rpx;
+  color: #6B7280;
+  line-height: 1.6;
+}
+
+/* ===== 扫描卡 ===== */
+.ao-scan { padding: 24rpx 28rpx; margin-bottom: 20rpx; }
+.ao-scan__title { font-size: 28rpx; font-weight: 600; color: #3D4A60; margin-bottom: 8rpx; }
+.ao-scan__desc { font-size: 24rpx; color: #6B7280; margin-bottom: 20rpx; line-height: 1.5; }
+.ao-scan__row { display: flex; align-items: center; gap: 16rpx; }
+.ao-scan__at { font-size: 22rpx; color: #9AA8B8; }
+
+/* ===== 按钮 ===== */
+.ao-btn {
+  height: 80rpx;
+  line-height: 80rpx;
+  text-align: center;
+  border-radius: 40rpx;
+  font-size: 26rpx;
+  font-weight: 600;
+  margin-top: 20rpx;
+}
+.ao-btn--primary {
+  background: #5B9BFF;
+  color: #FFFFFF;
+  margin-top: 0;
+  flex: 1;
+}
+.ao-btn--danger {
+  background: #E74C3C;
+  color: #FFFFFF;
+}
+.ao-btn--ghost {
+  background: #FFFFFF;
+  color: #5B9BFF;
+  border: 2rpx solid #5B9BFF;
+}
+.ao-btn.is-disabled { opacity: 0.5; }
+
+/* ===== 统计卡 ===== */
+.ao-summary { padding: 24rpx 28rpx; margin-bottom: 20rpx; }
+.ao-summary__head { display: flex; align-items: center; margin-bottom: 20rpx; gap: 12rpx; }
+.ao-summary__title { font-size: 28rpx; font-weight: 600; color: #3D4A60; }
+.ao-summary__tag {
+  font-size: 22rpx;
+  padding: 4rpx 14rpx;
+  border-radius: 16rpx;
+  font-weight: 600;
+}
+.ao-summary__tag--warn { background: #FDECEC; color: #E74C3C; }
+.ao-summary__tag--ok { background: #E8F6EE; color: #1E7A45; }
+
+.ao-stats {
+  display: flex;
+  gap: 16rpx;
+  margin-bottom: 16rpx;
+}
+.ao-stat {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20rpx 0;
+  background: #F5F9FF;
+  border-radius: 16rpx;
+}
+.ao-stat__num {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #1E2A3A;
+  line-height: 1.2;
+}
+.ao-stat__num--warn { color: #E74C3C; }
+.ao-stat__label {
+  font-size: 22rpx;
+  color: #6B7280;
+  margin-top: 4rpx;
+}
+
+.ao-refs {
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+  padding-top: 16rpx;
+  border-top: 2rpx solid #EEF2F7;
+}
+.ao-ref {
+  font-size: 22rpx;
+  color: #9AA8B8;
+  font-family: Menlo, Monaco, Consolas, monospace;
+}
+
+/* ===== 孤儿 ID 清单 ===== */
+.ao-orphans { padding: 24rpx 28rpx; margin-bottom: 20rpx; }
+.ao-orphans__head { display: flex; align-items: center; margin-bottom: 8rpx; gap: 12rpx; }
+.ao-orphans__title { font-size: 28rpx; font-weight: 600; color: #3D4A60; }
+.ao-orphans__copy {
+  margin-left: auto;
+  font-size: 22rpx;
+  color: #5B9BFF;
+  font-weight: 500;
+}
+.ao-orphans__tip { font-size: 22rpx; color: #9AA8B8; margin-bottom: 12rpx; }
+.ao-orphan {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  padding: 14rpx 16rpx;
+  background: #FDECEC;
+  border-radius: 12rpx;
+  margin-bottom: 10rpx;
+}
+.ao-orphan__idx {
+  font-size: 22rpx;
+  color: #9AA8B8;
+  width: 48rpx;
+  flex-shrink: 0;
+}
+.ao-orphan__id {
+  flex: 1;
+  font-size: 24rpx;
+  font-family: Menlo, Monaco, Consolas, monospace;
+  color: #E74C3C;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ao-orphan__copy {
+  font-size: 22rpx;
+  color: #B08968;
+  flex-shrink: 0;
+}
+
+/* ===== 清理卡 ===== */
+.ao-cleanup { padding: 24rpx 28rpx; margin-bottom: 20rpx; }
+.ao-cleanup__title { font-size: 28rpx; font-weight: 600; color: #3D4A60; margin-bottom: 12rpx; }
+.ao-cleanup__desc { font-size: 24rpx; color: #6B7280; line-height: 1.6; margin-bottom: 16rpx; }
+
+/* ===== 空态 ===== */
+.ao-empty {
+  padding: 60rpx 28rpx;
+  text-align: center;
+}
+.ao-empty__emoji { font-size: 64rpx; margin-bottom: 12rpx; }
+.ao-empty__text { font-size: 28rpx; font-weight: 600; color: #1E7A45; margin-bottom: 8rpx; }
+.ao-empty__desc { font-size: 24rpx; color: #6B7280; }
+
+/* ===== 错误 ===== */
+.ao-error {
+  padding: 24rpx 28rpx;
+  background: #FDECEC;
+  color: #E74C3C;
+  font-size: 24rpx;
+  line-height: 1.6;
+}

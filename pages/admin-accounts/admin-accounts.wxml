@@ -1,0 +1,200 @@
+<view class="aa-page">
+  <nav-bar title="账号管理"></nav-bar>
+
+  <!-- 新增入口 -->
+  <view class="aa-create" bindtap="onShowCreate" hover-class="aa-create--hover">
+    <text class="aa-create__plus">＋</text>
+    <text class="aa-create__text">新增管理员账号</text>
+  </view>
+
+  <!-- 新建普通用户 -->
+  <view class="aa-create aa-create--user" bindtap="onShowCreateUser" hover-class="aa-create--hover">
+    <text class="aa-create__plus">👤</text>
+    <text class="aa-create__text">新建普通用户</text>
+  </view>
+
+  <!-- 任命注册用户为管理员 -->
+  <view class="card aa-promote">
+    <view class="aa-promote__head">
+      <text class="aa-promote__title">任命注册用户</text>
+      <text class="aa-promote__sub">输入已注册用户的手机号，为其授予或取消管理员权限</text>
+    </view>
+    <view class="aa-promote__search">
+      <input
+        class="aa-form-input aa-promote__input"
+        type="number"
+        maxlength="11"
+        focus="{{promoteFocus}}"
+        confirm-type="search"
+        placeholder="输入 11 位注册手机号"
+        placeholder-class="aa-form-ph"
+        value="{{promotePhone}}"
+        bindinput="onPromoteInput"
+        bindfocus="onPromoteFocus"
+        bindconfirm="onFindUser"
+      />
+      <view class="aa-promote__btn {{acting ? 'aa-promote__btn--disabled' : ''}}" bindtap="onFindUser" hover-class="aa-btn--pressed">查询</view>
+    </view>
+
+    <!-- 找到用户：用户信息 + 角色操作 -->
+    <view wx:if="{{promoteSearched && promoteUser}}" class="aa-promote__result">
+      <view class="aa-promote__row">
+        <member-avatar member="{{promoteUser}}" size="{{88}}"></member-avatar>
+        <view class="aa-card__info">
+          <view class="aa-card__name-row">
+            <text class="aa-card__name">{{promoteUser.nickname}}</text>
+            <view class="aa-badge {{promoteUser.isSuper ? 'aa-badge--super' : promoteUser.isAdmin ? 'aa-badge--admin' : 'aa-badge--user'}}">{{promoteUser.roleText}}</view>
+          </view>
+          <view class="aa-card__phone">📱 {{promoteUser.phone || '未绑定手机号'}}</view>
+        </view>
+      </view>
+      <view
+        wx:if="{{promoteUser.isUser && !acting}}"
+        class="aa-promote__action"
+        bindtap="onPromoteToAdmin"
+        hover-class="aa-promote__action--hover"
+      >设为管理员</view>
+      <view
+        wx:if="{{promoteUser.isAdmin && !acting}}"
+        class="aa-promote__action aa-promote__action--revoke"
+        bindtap="onPromoteRevoke"
+        hover-class="aa-promote__action--hover"
+      >取消管理员</view>
+      <view wx:if="{{promoteUser.isSuper}}" class="aa-promote__notice">超级管理员的角色不可修改</view>
+    </view>
+    <!-- 未找到用户 -->
+    <view wx:if="{{promoteSearched && !promoteUser}}" class="aa-promote__result">
+      <view class="aa-promote__notice">未找到该手机号对应的注册用户，请确认手机号是否正确</view>
+    </view>
+  </view>
+
+  <!-- 账号列表 -->
+  <block wx:if="{{list.length}}">
+    <view
+      wx:for="{{list}}"
+      wx:key="id"
+      class="aa-card card {{item.isSuper ? 'aa-card--super' : ''}}"
+    >
+      <view class="aa-card__main">
+        <member-avatar member="{{item}}" size="{{88}}"></member-avatar>
+        <view class="aa-card__info">
+          <view class="aa-card__name-row">
+            <text class="aa-card__name">{{item.nickname}}</text>
+            <view class="aa-badge aa-badge--{{item.isSuper ? 'super' : 'admin'}}">{{item.roleText}}</view>
+            <view wx:if="{{item.promoted}}" class="aa-badge aa-badge--promoted">注册用户任命</view>
+            <view wx:if="{{item.isSelf}}" class="aa-badge aa-badge--self">当前账号</view>
+          </view>
+          <view class="aa-card__phone">📱 {{item.phone}}</view>
+          <view wx:if="{{item.createTimeText && !item.promoted}}" class="aa-card__time">{{item.createTimeText}}</view>
+        </view>
+      </view>
+      <!-- 受保护特殊账号：不渲染任何操作按钮（删除/降权在服务端仍有硬保护） -->
+      <!-- 由注册用户任命的管理员：仅可取消管理员（不走账号编辑/删除） -->
+      <view wx:if="{{!item.protected && item.promoted && !item.isSelf}}" class="aa-card__actions">
+        <view
+          class="aa-btn aa-btn--delete"
+          data-id="{{item.id}}"
+          data-name="{{item.nickname}}"
+          bindtap="onDemoteTap"
+          hover-class="aa-btn--hover"
+        >取消管理员</view>
+      </view>
+      <!-- 独立管理员登录账号：编辑 / 删除 -->
+      <view wx:if="{{!item.protected && !item.promoted && !item.isSuper}}" class="aa-card__actions">
+        <view class="aa-btn aa-btn--edit" data-id="{{item.id}}" bindtap="onShowEdit" hover-class="aa-btn--hover">编辑</view>
+        <view
+          wx:if="{{!item.isSelf}}"
+          class="aa-btn aa-btn--delete"
+          data-id="{{item.id}}"
+          bindtap="onDeleteTap"
+          hover-class="aa-btn--hover"
+        >删除</view>
+      </view>
+    </view>
+  </block>
+
+  <!-- 空态 -->
+  <view wx:if="{{!loading && !list.length}}" class="aa-empty">
+    <text class="aa-empty__icon">🛡️</text>
+    <text class="aa-empty__text">暂无其他管理员账号</text>
+    <view class="aa-empty__btn" bindtap="onShowCreate">立即新增</view>
+  </view>
+
+  <!-- ===== 新增/编辑/新建普通用户 弹窗 ===== -->
+  <view wx:if="{{showModal}}" class="modal-mask" bindtap="onCloseModal">
+    <view class="modal-card" catchtap="onStopTap">
+      <view class="modal-title">{{modalTitle}}</view>
+      <view class="modal-subtitle" wx:if="{{modalMode === 'create'}}">新账号将以普通管理员身份登录后台</view>
+      <view class="modal-subtitle" wx:elif="{{modalMode === 'createUser'}}">创建后用户可用手机号 + 密码直接登录小程序</view>
+      <view class="modal-subtitle" wx:else>留空密码则不修改原密码</view>
+
+      <view class="aa-form-row" wx:if="{{modalMode !== 'createUser'}}">
+        <text class="aa-form-label">管理员昵称</text>
+        <input
+          class="aa-form-input"
+          placeholder="如：门店小助手"
+          placeholder-class="aa-form-ph"
+          maxlength="16"
+          value="{{form.nickname}}"
+          bindinput="onFormInput"
+          data-field="nickname"
+        />
+      </view>
+      <view class="aa-form-row" wx:else>
+        <text class="aa-form-label">用户昵称（选填）</text>
+        <input
+          class="aa-form-input"
+          placeholder="留空则自动生成"
+          placeholder-class="aa-form-ph"
+          maxlength="16"
+          value="{{form.nickname}}"
+          bindinput="onFormInput"
+          data-field="nickname"
+        />
+      </view>
+
+      <view class="aa-form-row">
+        <text class="aa-form-label">登录手机号</text>
+        <input
+          class="aa-form-input"
+          type="number"
+          maxlength="11"
+          placeholder="{{modalMode === 'createUser' ? '11 位手机号，用于登录小程序' : '11 位手机号，用于登录后台'}}"
+          placeholder-class="aa-form-ph"
+          value="{{form.phone}}"
+          bindinput="onFormInput"
+          data-field="phone"
+        />
+      </view>
+
+      <view class="aa-form-row">
+        <text class="aa-form-label">{{modalMode === 'createUser' ? '登录密码' : (modalMode === 'create' ? '登录密码' : '重置密码')}}</text>
+        <input
+          class="aa-form-input"
+          password
+          maxlength="20"
+          placeholder="{{modalMode === 'createUser' ? '至少 6 位' : (modalMode === 'create' ? '至少 6 位' : '留空则不修改，填写则重置（至少 6 位）')}}"
+          placeholder-class="aa-form-ph"
+          value="{{form.password}}"
+          bindinput="onFormInput"
+          data-field="password"
+        />
+      </view>
+
+      <view class="aa-form-row" wx:if="{{modalMode === 'createUser'}}">
+        <text class="aa-form-label">性别</text>
+        <view class="gender-picker">
+          <view class="gender-picker__opt {{gender === 'male' ? 'gender-picker__opt--on' : ''}}"
+            data-gender="male" bindtap="onGenderTap">男</view>
+          <view class="gender-picker__opt {{gender === 'female' ? 'gender-picker__opt--on' : ''}}"
+            data-gender="female" bindtap="onGenderTap">女</view>
+        </view>
+      </view>
+
+      <view class="modal-actions">
+        <view class="modal-btn modal-btn--cancel" bindtap="onCloseModal">取消</view>
+        <view class="modal-btn modal-btn--confirm" bindtap="onSaveModal">{{modalMode === 'create' ? '创建' : '保存'}}</view>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,42 @@
+<view class="invite-page">
+  <nav-bar title="邀请有礼"></nav-bar>
+  <!-- 顶部宣传卡 -->
+  <view class="invite-hero">
+    <view class="invite-hero__ico">🎁</view>
+    <view class="invite-hero__title">邀请有礼</view>
+    <view class="invite-hero__desc">邀请好友加入蹭蹭，双方均可获得奖励</view>
+  </view>
+
+  <!-- 我的邀请码 -->
+  <view class="card invite-code-card">
+    <view class="invite-code-card__label">我的邀请码</view>
+    <view class="invite-code-card__code">{{myInviteCode}}</view>
+    <view class="invite-code-card__copy" bindtap="onCopyCode">复制邀请码</view>
+  </view>
+
+  <!-- 邀请数据 -->
+  <view class="card invite-stats">
+    <view class="invite-stats__item">
+      <view class="invite-stats__val">{{invitedCount}}</view>
+      <view class="invite-stats__label">已邀请好友</view>
+    </view>
+    <view class="invite-stats__divider"></view>
+    <view class="invite-stats__item">
+      <view class="invite-stats__val">{{rewardText}}</view>
+      <view class="invite-stats__label">累计奖励</view>
+    </view>
+  </view>
+
+  <!-- 规则说明（预留） -->
+  <view class="card invite-rules">
+    <view class="block-title">活动规则</view>
+    <view class="invite-rules__item">· 好友通过你的邀请码注册，即视为邀请成功</view>
+    <view class="invite-rules__item">· 双方奖励将在好友完成首次报名后发放</view>
+    <view class="invite-rules__item">· 具体奖励内容与发放时间以活动上线时公告为准</view>
+  </view>
+
+  <!-- 占位提示 -->
+  <view class="invite-soon" bindtap="onComingSoon">
+    更多玩法即将上线，敬请期待 ✨
+  </view>
+</view>

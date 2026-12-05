@@ -1,0 +1,100 @@
+/* pages/about/about.wxss —— 关于蹭蹭（全站统一视觉） */
+page {
+  background: #FCFAF5;
+}
+
+.doc {
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 20rpx 28rpx 120rpx;
+  background:
+    linear-gradient(180deg,
+      #A8D2F8 0rpx,
+      #BBDFFE 120rpx,
+      #D9EBFD 205rpx,
+      #EDF4FA 268rpx,
+      rgba(252, 250, 245, 0) 340rpx),
+    #FCFAF5;
+}
+
+.doc__card {
+  background: #FFFFFF;
+  border-radius: 32rpx;
+  padding: 32rpx 32rpx 8rpx;
+  margin-bottom: 24rpx;
+}
+
+.doc__card--about {
+  text-align: center;
+  padding: 48rpx 32rpx;
+}
+
+.about-logo {
+  width: 200rpx;
+  height: 200rpx;
+}
+.about-name {
+  margin-top: 20rpx;
+  font-size: 38rpx;
+  font-weight: 700;
+  color: #1A2B47;
+  letter-spacing: 1rpx;
+}
+.about-slogan {
+  margin-top: 10rpx;
+  font-size: 24rpx;
+  color: #5B9BFF;
+}
+
+.about-meta {
+  margin-top: 36rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  background: #F5F6FA;
+  border-radius: 16rpx;
+  padding: 24rpx 0;
+}
+.about-meta__item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.about-meta__label {
+  font-size: 22rpx;
+  color: #B8C3D1;
+  margin-bottom: 6rpx;
+}
+.about-meta__val {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #1A2B47;
+}
+.about-meta__sep {
+  width: 2rpx;
+  height: 44rpx;
+  background: #E8E4DF;
+}
+
+.doc__sec {
+  margin-bottom: 28rpx;
+}
+.doc__h {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #1A2B47;
+  margin-bottom: 10rpx;
+}
+.doc__p {
+  font-size: 26rpx;
+  line-height: 1.85;
+  color: #4A5568;
+}
+
+.doc__footer {
+  margin-top: 36rpx;
+  text-align: center;
+  font-size: 22rpx;
+  color: #B8C3D1;
+}

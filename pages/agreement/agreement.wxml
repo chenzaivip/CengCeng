@@ -1,0 +1,41 @@
+<view class="doc">
+  <nav-bar title="蹭蹭用户协议"></nav-bar>
+
+  <view class="doc__card">
+    <view class="doc__hero">
+      <view class="doc__hero-ico">📄</view>
+      <view class="doc__hero-title">蹭蹭用户协议</view>
+      <view class="doc__hero-date">更新日期：2025-10-20</view>
+    </view>
+
+    <view class="doc__sec">
+      <view class="doc__h">1. 服务内容</view>
+      <view class="doc__p">蹭蹭为用户提供组局信息展示、活动报名等服务。我们仅提供信息展示，不参与线下用餐过程。</view>
+    </view>
+
+    <view class="doc__sec">
+      <view class="doc__h">2. 用户身份</view>
+      <view class="doc__p">用户需实名认证后参与活动。学生专属活动需完成学生认证（上传学信网截图）。提供虚假身份信息的用户，平台有权取消其报名资格。</view>
+    </view>
+
+    <view class="doc__sec">
+      <view class="doc__h">3. 费用与支付</view>
+      <view class="doc__p">首次参与经典盲盒局或主题盲盒局免费，经典盲盒局 19 元/次、购买 VIP月卡 29 元/30 天，会员期内无限次参与经典盲盒局或主题盲盒局。线下用餐消费 AA 制，由用户自行与商家结算。</view>
+    </view>
+
+    <view class="doc__sec">
+      <view class="doc__h">4. 取消与退款</view>
+      <view class="doc__p">取消报名按退改规则执行：开场 24h 前全额退还；2~24h 退 20% 并扣信誉 10 分；2h 内不予退款并扣信誉 10 分。组队失败费用原路退回。</view>
+    </view>
+
+    <view class="doc__sec">
+      <view class="doc__h">5. 安全声明</view>
+      <view class="doc__p">线下见面请选择公共场所，建议出行前自行购买短期意外险。遇到任何突发情况，请第一时间报警并联系小助手。</view>
+    </view>
+
+    <view class="doc__sec">
+      <view class="doc__h">6. 违规处理</view>
+      <view class="doc__p">多次鸽局、线下骚扰他人或发布违规内容，平台将按情节轻重扣除信誉分、限制报名甚至封禁账号。</view>
+    </view>
+  </view>
+</view>

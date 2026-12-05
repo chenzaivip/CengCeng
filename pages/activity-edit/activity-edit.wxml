@@ -1,0 +1,324 @@
+<view class="ae-page">
+  <nav-bar title="活动编辑"></nav-bar>
+  <!-- ===== 基本信息 ===== -->
+  <view class="ae-card card">
+    <view class="ae-title">基本信息</view>
+
+    <!-- 活动类型 -->
+    <view class="ae-row ae-row--column">
+      <text class="ae-label">活动类型</text>
+      <view class="type-pick">
+        <view
+          wx:for="{{typeOptions}}"
+          wx:key="key"
+          class="type-pick__item {{type === item.key ? 'type-pick__item--active' : ''}}"
+          data-type="{{item.key}}"
+          bindtap="onTypeTap"
+        >
+          <view class="type-pick__name">{{item.name}}</view>
+          <view class="type-pick__desc">{{item.desc}}</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 头图表情 -->
+    <view class="ae-row ae-row--column">
+      <text class="ae-label">头图标识</text>
+      <scroll-view class="cover-pick" scroll-x enhanced show-scrollbar="{{false}}">
+        <view
+          wx:for="{{coverOptions}}"
+          wx:key="*this"
+          class="cover-pick__item {{cover === item ? 'cover-pick__item--active' : ''}}"
+          data-cover="{{item}}"
+          bindtap="onCoverTap"
+        >{{item}}</view>
+      </scroll-view>
+    </view>
+
+    <!-- 标题 -->
+    <view class="ae-row ae-row--column">
+      <text class="ae-label">活动标题<text class="ae-required">*</text></text>
+      <input
+        class="ae-input"
+        placeholder="如：周末牛油火锅局！就差你这双筷子"
+        placeholder-class="ae-ph"
+        maxlength="30"
+        value="{{title}}"
+        bindinput="onTitleInput"
+      />
+    </view>
+
+    <!-- 主题标签（仅主题盲盒局） -->
+    <view wx:if="{{type === 'theme'}}" class="ae-row ae-row--column">
+      <text class="ae-label">主题标签<text class="ae-required">*</text></text>
+      <input
+        class="ae-input"
+        placeholder="多个标签用逗号分隔，如：桌游,推理"
+        placeholder-class="ae-ph"
+        maxlength="40"
+        value="{{themeTagsText}}"
+        bindinput="onTagsInput"
+      />
+      <text class="ae-tip">最多 5 个标签，保存时自动去重</text>
+    </view>
+
+    <!-- 月卡专属：type=theme 活动强制 VIP（主题盲盒局），classic 活动可选开启 -->
+    <view wx:if="{{type === 'theme'}}" class="ae-row">
+      <text class="ae-label ae-label--fixed">月卡专属</text>
+      <view class="ae-switch ae-switch--on ae-switch--locked">
+        <view class="ae-switch__dot"></view>
+      </view>
+      <text class="ae-tip ae-tip--inline">主题盲盒局强制月卡专属</text>
+    </view>
+    <view wx:else class="ae-row">
+      <text class="ae-label ae-label--fixed">月卡专属</text>
+      <view class="ae-switch {{vip ? 'ae-switch--on' : ''}}" bindtap="onVipToggle">
+        <view class="ae-switch__dot"></view>
+      </view>
+      <text class="ae-tip ae-tip--inline">开启后仅月卡用户可报名</text>
+    </view>
+
+    <!-- 学生专属开关（经典盲盒局 / 主题盲盒局（vip=true）可设） -->
+    <view wx:if="{{type === 'classic' || vip}}" class="ae-row">
+      <text class="ae-label ae-label--fixed">学生专属</text>
+      <view class="ae-switch {{studentOnly ? 'ae-switch--on' : ''}}" bindtap="onStudentOnlyToggle">
+        <view class="ae-switch__dot"></view>
+      </view>
+      <text class="ae-tip ae-tip--inline">开启后仅学生认证用户可报名</text>
+    </view>
+
+    <!-- 专项问卷（仅主题盲盒局） -->
+    <view wx:if="{{type === 'theme'}}" class="ae-row ae-row--column">
+      <text class="ae-label">专项问卷（选填）</text>
+      <view class="q-block">
+        <input class="ae-input" placeholder="问题 1，如：你的性格是？" placeholder-class="ae-ph" value="{{q1Label}}" bindinput="onQ1LabelInput" />
+        <input class="ae-input" placeholder="选项（逗号分隔），如：外向,内向" placeholder-class="ae-ph" value="{{q1Options}}" bindinput="onQ1OptionsInput" />
+      </view>
+      <view class="q-block">
+        <input class="ae-input" placeholder="问题 2（选填）" placeholder-class="ae-ph" value="{{q2Label}}" bindinput="onQ2LabelInput" />
+        <input class="ae-input" placeholder="选项（逗号分隔）" placeholder-class="ae-ph" value="{{q2Options}}" bindinput="onQ2OptionsInput" />
+      </view>
+    </view>
+  </view>
+
+  <!-- ===== 开饭信息 ===== -->
+  <view class="ae-card card">
+    <view class="ae-title">开饭信息</view>
+
+    <!-- 日期 + 时间 -->
+    <view class="ae-row">
+      <text class="ae-label ae-label--fixed">活动时间<text class="ae-required">*</text></text>
+      <view class="ae-pickers">
+        <picker mode="date" value="{{date}}" start="2026-01-01" end="2030-12-31" bindchange="onDateChange">
+          <view class="ae-picker">{{date || '选择日期'}}</view>
+        </picker>
+        <picker mode="time" value="{{time}}" bindchange="onTimeChange">
+          <view class="ae-picker">{{time || '选择时间'}}</view>
+        </picker>
+      </view>
+    </view>
+
+    <!-- 地点 -->
+    <view wx:if="{{type !== 'classic' && type !== 'theme'}}" class="ae-row ae-row--column">
+      <text class="ae-label">活动地点<text class="ae-required">*</text></text>
+      <input
+        class="ae-input"
+        placeholder="如：天河区 · 牛大佬老火锅（体育西店）"
+        placeholder-class="ae-ph"
+        maxlength="40"
+        value="{{location}}"
+        bindinput="onLocationInput"
+      />
+    </view>
+    <!-- 盲盒局（classic / theme）不填活动地点：每个小队在管理员组队时单独配置 -->
+    <view wx:else class="ae-row ae-row--column">
+      <text class="ae-label">活动地点</text>
+      <view class="ae-tip">经典盲盒局 / 主题盲盒局的活动地点将在管理员为小队分组时，按小队分别配置，这里无需填写。</view>
+    </view>
+
+    <!-- 费用 -->
+    <view class="ae-row">
+      <text class="ae-label ae-label--fixed">费用类型</text>
+      <picker mode="selector" range="{{feeLabels}}" value="{{feeTypeIndex}}" bindchange="onFeeTypeChange">
+        <view class="ae-picker ae-picker--wide">{{feeLabels[feeTypeIndex]}} ›</view>
+      </picker>
+    </view>
+    <view wx:if="{{feeTypeIndex === 1 || feeTypeIndex === 2}}" class="ae-row ae-row--amount">
+      <text class="ae-label ae-label--fixed">人均金额</text>
+      <view class="ae-amount">
+        <text class="ae-amount__symbol">¥</text>
+        <input
+          class="ae-amount__input"
+          type="digit"
+          placeholder="0"
+          placeholder-class="ae-ph"
+          value="{{feeAmount}}"
+          bindinput="onFeeAmountInput"
+        />
+      </view>
+    </view>
+    <!-- 自定义费用说明：手动输入文字，如「现场 AA，多退少补」 -->
+    <view wx:if="{{feeTypeIndex === 3}}" class="ae-row ae-row--column">
+      <text class="ae-label">费用说明</text>
+      <input
+        class="ae-input"
+        placeholder="手动输入费用说明，如：现场 AA，多退少补"
+        placeholder-class="ae-ph"
+        maxlength="20"
+        value="{{feeCustomText}}"
+        bindinput="onFeeCustomInput"
+      />
+      <text class="ae-tip">将原样展示给报名者，最多 20 字</text>
+    </view>
+
+    <!-- 人数上限：文本框手动输入，范围 2~100 -->
+    <view class="ae-row">
+      <text class="ae-label ae-label--fixed">人数上限</text>
+      <view class="stepper">
+        <input
+          class="stepper__input"
+          type="number"
+          maxlength="3"
+          value="{{maxCount}}"
+          bindinput="onMaxCountInput"
+          bindblur="onMaxCountBlur"
+        />
+      </view>
+    </view>
+    <view wx:if="{{isEdit && membersCount > 0}}" class="ae-row-tip">
+      当前已有 {{membersCount}} 人报名，人数上限不能低于该数量
+    </view>
+
+    <!-- 状态 -->
+    <view class="ae-row">
+      <text class="ae-label ae-label--fixed">报名状态</text>
+      <picker mode="selector" range="{{statusLabels}}" value="{{statusIndex}}" bindchange="onStatusChange">
+        <view class="ae-picker ae-picker--wide">{{statusLabels[statusIndex]}} ›</view>
+      </picker>
+    </view>
+    <view class="ae-row-tip">满员状态由报名人数自动计算，无需手动设置</view>
+  </view>
+
+  <!-- ===== 报名信息设置（仅随遇盲盒局） ===== -->
+  <view wx:if="{{type === 'classic'}}" class="ae-card card">
+    <view class="ae-title">报名信息设置</view>
+
+    <!-- 可参与位置 -->
+    <view class="ae-row ae-row--column">
+      <text class="ae-label">可参与的位置范围<text class="ae-required">*</text></text>
+      <input
+        class="ae-input"
+        placeholder="多个位置用逗号分隔，如：上城区,滨江区"
+        placeholder-class="ae-ph"
+        maxlength="40"
+        value="{{locText}}"
+        bindinput="onLocTextInput"
+      />
+      <text class="ae-tip">报名者将在这些位置中多选，最多 5 个，保存时自动去重</text>
+    </view>
+
+    <!-- 最少选择数 -->
+    <view class="ae-row">
+      <text class="ae-label ae-label--fixed">最少选择数<text class="ae-required">*</text></text>
+      <input
+        class="ae-input ae-input--narrow"
+        type="number"
+        placeholder="3"
+        placeholder-class="ae-ph"
+        value="{{minSelect}}"
+        bindinput="onMinSelectInput"
+      />
+      <text class="ae-tip ae-tip--inline">报名者至少选择的位置数</text>
+    </view>
+
+    <!-- 期望人均餐费 -->
+    <view class="ae-row ae-row--column">
+      <text class="ae-label">期望人均餐费选项<text class="ae-required">*</text></text>
+      <input
+        class="ae-input"
+        placeholder="多个选项用逗号分隔，如：150元以下,150元-250元"
+        placeholder-class="ae-ph"
+        maxlength="40"
+        value="{{priceText}}"
+        bindinput="onPriceTextInput"
+      />
+      <text class="ae-tip">报名者将从中单选，最多 5 个</text>
+    </view>
+
+    <!-- 特殊忌口开关 -->
+    <view class="ae-row">
+      <text class="ae-label ae-label--fixed">收集特殊忌口</text>
+      <view class="ae-switch {{dietaryEnabled ? 'ae-switch--on' : ''}}" bindtap="onDietaryToggle">
+        <view class="ae-switch__dot"></view>
+      </view>
+      <text class="ae-tip ae-tip--inline">开启后报名者需填写饮食忌口</text>
+    </view>
+
+    <!-- 忌口预设项 -->
+    <view wx:if="{{dietaryEnabled}}" class="ae-row ae-row--column">
+      <text class="ae-label">忌口预设项</text>
+      <input
+        class="ae-input"
+        placeholder="多项用逗号分隔，如：完全不能吃辣,对海鲜过敏"
+        placeholder-class="ae-ph"
+        maxlength="40"
+        value="{{dietaryOptText}}"
+        bindinput="onDietaryOptInput"
+      />
+      <text class="ae-tip">报名者可多选，并可补充"其他"内容</text>
+    </view>
+  </view>
+
+  <!-- ===== 活动介绍 ===== -->
+  <view class="ae-card card">
+    <view class="ae-title">活动介绍</view>
+    <textarea
+      class="ae-textarea"
+      placeholder="介绍一下这场饭局的玩法、集合方式、注意事项……"
+      placeholder-class="ae-ph"
+      maxlength="500"
+      value="{{desc}}"
+      bindinput="onDescInput"
+      auto-height
+    ></textarea>
+
+    <!-- 图文介绍：最多 6 张配图 -->
+    <view class="desc-img">
+      <view class="desc-img__grid">
+        <view
+          wx:for="{{descImages}}"
+          wx:key="*this"
+          class="desc-img__item"
+        >
+          <image
+            class="desc-img__photo"
+            src="{{item}}"
+            mode="aspectFill"
+            data-index="{{index}}"
+            bindtap="onPreviewDescImage"
+          ></image>
+          <view class="desc-img__del" data-index="{{index}}" catchtap="onRemoveDescImage">×</view>
+        </view>
+        <!-- 添加图片入口 -->
+        <view
+          wx:if="{{descImageCount < 6}}"
+          class="desc-img__add"
+          bindtap="onChooseDescImage"
+        >
+          <text class="desc-img__add-icon">＋</text>
+          <text class="desc-img__add-text">{{uploadingImage ? '上传中…' : '上传图片'}}</text>
+        </view>
+      </view>
+      <text class="ae-tip">图片将展示在活动介绍文字下方，最多 6 张（{{descImageCount}}/6）</text>
+    </view>
+  </view>
+
+  <!-- 底部保存 -->
+  <view class="ae-footer">
+    <button
+      class="fb-btn fb-btn--accent fb-btn--block"
+      loading="{{saving}}"
+      bindtap="onSave"
+    >{{isEdit ? '保存修改' : '创建活动'}}</button>
+  </view>
+</view>

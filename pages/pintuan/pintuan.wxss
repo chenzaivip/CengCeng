@@ -1,0 +1,173 @@
+/* pages/pintuan/pintuan.wxss */
+.pt-page {
+  position: relative;
+  min-height: 100vh;
+  padding-bottom: 120rpx;
+  /* 与首页一致：顶部浅蓝渐隐，融入奶油白 */
+  background:
+    linear-gradient(180deg,
+      #A8D2F8 0rpx,
+      #BBDFFE 120rpx,
+      #D9EBFD 205rpx,
+      #EDF4FA 268rpx,
+      rgba(252, 250, 245, 0) 340rpx),
+    #FCFAF5;
+}
+
+/* Banner 轮播 */
+.pt-banner {
+  margin: 24rpx;
+  border-radius: 20rpx;
+  overflow: hidden;
+  position: relative;
+  background: #f0f0f0;
+}
+.pt-banner__swiper {
+  width: 100%;
+  height: 320rpx;
+}
+.pt-banner__img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.pt-banner__hint {
+  position: absolute;
+  right: 20rpx;
+  bottom: 16rpx;
+  background: rgba(0, 0, 0, 0.45);
+  color: #fff;
+  font-size: 22rpx;
+  padding: 6rpx 16rpx;
+  border-radius: 24rpx;
+}
+
+/* Section title */
+.pt-section {
+  margin: 24rpx;
+}
+.pt-section__title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #2C2C2C;
+  margin: 16rpx 0 24rpx;
+}
+
+/* Icon 网格：每行 4 个，透明无外框 */
+.pt-icons {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 12rpx 0 8rpx;
+}
+.pt-icon {
+  width: 25%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16rpx 0;
+  box-sizing: border-box;
+}
+.pt-icon__wrap {
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 50%;
+  overflow: hidden;
+}
+.pt-icon__img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  display: block;
+}
+.pt-icon__emoji {
+  font-size: 48rpx;
+  text-align: center;
+  line-height: 96rpx;
+  width: 96rpx;
+  height: 96rpx;
+}
+.pt-icon__text {
+  margin-top: 10rpx;
+  font-size: 24rpx;
+  color: #333;
+  line-height: 1.3;
+  text-align: center;
+  max-width: 140rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pt-icon--hover .pt-icon__wrap { opacity: 0.85; }
+
+/* 第三部分：新布局 —— 左 1 大图 + 右 2 横版图 */
+.pt-gallery {
+  display: flex;
+  gap: 16rpx;
+  margin: 24rpx;
+  height: 480rpx;
+}
+.pt-gallery__main {
+  width: 351rpx;                  /* banner 满宽 702rpx 的 1/2 */
+  height: 480rpx;                 /* banner 高 320rpx × 1.5 */
+  border-radius: 16rpx;
+  overflow: hidden;
+  background: #f0f0f0;
+  flex-shrink: 0;
+}
+.pt-gallery__side {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+  min-width: 0;
+}
+.pt-gallery__side-item {
+  flex: 1;                        /* 上下均分 */
+  border-radius: 16rpx;
+  overflow: hidden;
+  background: #f0f0f0;
+  min-height: 0;
+}
+.pt-gallery__img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.pt-gallery__main--hover,
+.pt-gallery__side-item--hover { opacity: 0.88; }
+
+/* 按钮横排 —— 降级兜底 (后台 buttons < 3) */
+.pt-btns {
+  display: flex;
+  gap: 16rpx;
+}
+.pt-btn {
+  flex: 1;
+  background: #A8D8FF;
+  border-radius: 16rpx;
+  padding: 28rpx 16rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #fff;
+  min-height: 140rpx;
+  box-sizing: border-box;
+}
+.pt-btn__img {
+  width: 56rpx;
+  height: 56rpx;
+  margin-bottom: 8rpx;
+}
+.pt-btn__text {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #fff;
+}
+.pt-btn--hover { opacity: 0.85; }
+
+.pt-empty {
+  text-align: center;
+  color: #9AA8B8;
+  font-size: 26rpx;
+  padding: 120rpx 0;
+}

@@ -1,0 +1,48 @@
+<view class="sc-page">
+  <nav-bar title="确认信息"></nav-bar>
+  <!-- 顶部提示 -->
+  <view class="sc-heading">请最后确认你的晚餐信息</view>
+
+  <!-- ===== 信息确认卡 ===== -->
+  <view class="sc-info-card">
+    <view class="sc-info-row">
+      <text class="sc-info-row__label">时间</text>
+      <text class="sc-info-row__val">{{timeText}}</text>
+    </view>
+    <view class="sc-info-row">
+      <text class="sc-info-row__label">地点</text>
+      <text class="sc-info-row__val">{{locationText}}</text>
+    </view>
+    <view class="sc-info-row">
+      <text class="sc-info-row__label">预算</text>
+      <text class="sc-info-row__val">{{priceText}}</text>
+    </view>
+    <view class="sc-info-row {{hasRemark ? '' : 'sc-info-row--last'}}">
+      <text class="sc-info-row__label">忌口</text>
+      <text class="sc-info-row__val">{{dietText}}</text>
+    </view>
+    <view wx:if="{{hasRemark}}" class="sc-info-row sc-info-row--last">
+      <text class="sc-info-row__label">备注</text>
+      <text class="sc-info-row__val">{{remarkText}}</text>
+    </view>
+  </view>
+
+  <!-- ===== 报名须知 ===== -->
+  <view class="sc-notice-title">报名须知</view>
+  <view wx:for="{{notices}}" wx:key="title" class="sc-notice-item">
+    <view class="sc-notice-item__icon">{{item.icon}}</view>
+    <view class="sc-notice-item__main">
+      <view class="sc-notice-item__title">{{item.title}}</view>
+      <view class="sc-notice-item__desc">{{item.desc}}</view>
+    </view>
+  </view>
+
+  <!-- ===== 底部按钮 ===== -->
+  <view class="sc-footer">
+    <button
+      class="sc-confirm-btn {{submitting ? 'sc-confirm-btn--loading' : ''}}"
+      bindtap="onConfirm"
+    >{{submitting ? '提交中…' : '确认订单'}}</button>
+    <view class="sc-back-home" bindtap="onBackHome">回到首页</view>
+  </view>
+</view>

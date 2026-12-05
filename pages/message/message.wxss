@@ -1,0 +1,280 @@
+/* pages/message/message.wxss —— 消息中心（浅蓝→奶油白 + 扁平列表 + 饭盒角色） */
+
+/* 全局底色：奶油白 */
+page {
+  background: #FCFAF5;
+}
+
+.msg-page {
+  position: relative;
+  min-height: 100vh;
+  box-sizing: border-box;
+  /* 顶部浅蓝区域向下渐隐，融入奶油白 */
+  background:
+    linear-gradient(180deg,
+      #A8D2F8 0rpx,
+      #BBDFFE 120rpx,
+      #D9EBFD 205rpx,
+      #EDF4FA 268rpx,
+      rgba(252, 250, 245, 0) 340rpx),
+    #FCFAF5;
+}
+
+/* ===== 自定义导航头部 ===== */
+.nav {
+  position: relative;
+  box-sizing: border-box;
+}
+.nav__title {
+  text-align: center;
+  font-size: 38rpx;
+  font-weight: 800;
+  color: #FFFFFF;
+  letter-spacing: 4rpx;
+  text-shadow: 0 2rpx 8rpx rgba(90, 140, 200, 0.35);
+}
+
+/* ===== 筛选胶囊行：四个分类等宽 + 一键已读（同行） ===== */
+.filter {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+  padding: 16rpx 24rpx 10rpx;
+}
+.filter__item {
+  flex: 1;
+  text-align: center;
+  height: 72rpx;
+  line-height: 72rpx;
+  font-size: 27rpx;
+  border-radius: 40rpx;
+  background: #FFFFFF;
+  color: #4A5468;
+  box-shadow: 0 4rpx 12rpx rgba(90, 130, 180, 0.12);
+}
+.filter__item--active {
+  background: linear-gradient(135deg, #7FC4FF, #5B9BFF);
+  color: #FFFFFF;
+  font-weight: 700;
+  box-shadow: 0 6rpx 14rpx rgba(91, 155, 255, 0.38);
+}
+
+/* 一键已读：同行末尾白底蓝字小胶囊（不压缩四个分类的比例） */
+.filter__readall {
+  flex-shrink: 0;
+  height: 72rpx;
+  line-height: 72rpx;
+  padding: 0 22rpx;
+  border-radius: 40rpx;
+  background: #FFFFFF;
+  color: #5B9BFF;
+  font-size: 24rpx;
+  font-weight: 600;
+  box-shadow: 0 4rpx 12rpx rgba(90, 130, 180, 0.12);
+}
+
+/* ===== 消息扁平列表（无卡片背景） ===== */
+.msg-list {
+  padding: 6rpx 8rpx 40rpx;
+}
+
+.msg-item {
+  display: flex;
+  align-items: flex-start;
+  padding: 26rpx 24rpx;
+}
+
+/* 左侧吉祥物形象 */
+.msg-item__avatar {
+  flex-shrink: 0;
+  width: 96rpx;
+  height: 96rpx;
+  margin-right: 22rpx;
+}
+.msg-item__avatar-img {
+  width: 96rpx;
+  height: 96rpx;
+}
+
+.msg-item__main {
+  flex: 1;
+  min-width: 0;
+  padding-top: 2rpx;
+}
+
+.msg-item__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.msg-item__titleline {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.msg-item__bell {
+  font-size: 40rpx;
+  margin-right: 10rpx;
+  line-height: 1;
+}
+
+.msg-item__title {
+  font-size: 34rpx;
+  font-weight: 800;
+  color: #2B3440;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 未读蓝点 */
+.msg-item__dot {
+  flex-shrink: 0;
+  width: 14rpx;
+  height: 14rpx;
+  border-radius: 50%;
+  background: #5B9BFF;
+  margin-left: 12rpx;
+  box-shadow: 0 0 8rpx rgba(91, 155, 255, 0.6);
+}
+
+.msg-item__time {
+  flex-shrink: 0;
+  margin-left: 16rpx;
+  font-size: 26rpx;
+  color: #9AA3B2;
+}
+
+.msg-item__desc {
+  display: block;
+  margin-top: 12rpx;
+  font-size: 28rpx;
+  color: #7A8290;
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.msg-item__imgs {
+  margin-top: 12rpx;
+  display: flex;
+  gap: 10rpx;
+  flex-wrap: wrap;
+}
+.msg-item__img {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 10rpx;
+  background: #F2F6FB;
+}
+
+/* ===== 星星装饰（随页面滚动） ===== */
+.deco {
+  position: absolute;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* 黄色实星 ✦ */
+.deco--s1 { top: 14rpx;  left: 36rpx;  font-size: 26rpx; color: #FFD86B; text-shadow: 0 0 8rpx rgba(255, 216, 107, 0.8); }
+.deco--s2 { top: -4rpx;  left: 432rpx; font-size: 22rpx; color: #FFD86B; text-shadow: 0 0 8rpx rgba(255, 216, 107, 0.8); }
+.deco--s3 { top: 328rpx; right: 52rpx; font-size: 30rpx; color: #FFD86B; text-shadow: 0 0 8rpx rgba(255, 216, 107, 0.8); }
+.deco--s4 { top: 286rpx; left: 24rpx;  font-size: 22rpx; color: #FFD86B; text-shadow: 0 0 8rpx rgba(255, 216, 107, 0.8); }
+.deco--s5 { top: 880rpx; right: 38rpx; font-size: 30rpx; color: #FFD86B; text-shadow: 0 0 8rpx rgba(255, 216, 107, 0.8); }
+.deco--s6 { top: 926rpx; left: 30rpx;  font-size: 24rpx; color: #FFD86B; text-shadow: 0 0 8rpx rgba(255, 216, 107, 0.8); }
+
+/* 蓝色线星 ✧ */
+.deco--b1 { top: 466rpx; right: 24rpx; font-size: 28rpx; color: #8FB8E8; }
+.deco--b2 { top: 748rpx; left: 6rpx;  font-size: 30rpx; color: #8FB8E8; }
+
+/* 小圆点 */
+.deco--d1 { top: 98rpx;  left: 274rpx; width: 10rpx; height: 10rpx; border-radius: 50%; background: #FFE0A0; }
+.deco--d2 { top: 818rpx; right: 76rpx; width: 10rpx; height: 10rpx; border-radius: 50%; background: #A8D0F5; }
+
+/* ===== 消息详情弹窗 ===== */
+.popup-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(40, 60, 90, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.popup {
+  width: 620rpx;
+  background: #FFFFFF;
+  border-radius: 28rpx;
+  padding: 34rpx 34rpx 32rpx;
+  box-sizing: border-box;
+  box-shadow: 0 20rpx 50rpx rgba(50, 80, 130, 0.25);
+}
+
+.popup__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.popup__type {
+  padding: 6rpx 22rpx;
+  border-radius: 26rpx;
+  background: rgba(91, 155, 255, 0.12);
+  color: #5B9BFF;
+  font-size: 24rpx;
+  font-weight: 600;
+}
+
+.popup__actions {
+  display: flex;
+  align-items: center;
+}
+.popup__del {
+  font-size: 26rpx;
+  color: #E85A5A;
+  padding: 6rpx 16rpx;
+}
+.popup__close {
+  font-size: 32rpx;
+  color: #9AA3B2;
+  padding: 6rpx 10rpx;
+}
+
+.popup__title {
+  margin-top: 24rpx;
+  font-size: 36rpx;
+  font-weight: 800;
+  color: #2B3440;
+}
+
+.popup__time {
+  margin-top: 10rpx;
+  font-size: 24rpx;
+  color: #9AA3B2;
+}
+
+.popup__content {
+  margin: 22rpx 0 30rpx;
+  font-size: 28rpx;
+  color: #5A6678;
+  line-height: 1.7;
+}
+
+.popup__btn {
+  height: 84rpx;
+  line-height: 84rpx;
+  text-align: center;
+  border-radius: 42rpx;
+  background: linear-gradient(135deg, #7FC4FF, #5B9BFF);
+  color: #FFFFFF;
+  font-size: 30rpx;
+  font-weight: 700;
+  box-shadow: 0 8rpx 18rpx rgba(91, 155, 255, 0.35);
+}

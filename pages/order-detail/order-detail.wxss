@@ -1,0 +1,509 @@
+/* pages/order-detail/order-detail.wxss —— 订单成团详情 */
+.od-page {
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 0 28rpx 160rpx;
+  background:
+    linear-gradient(180deg,
+      #A8D2F8 0rpx,
+      #BBDFFE 120rpx,
+      #D9EBFD 205rpx,
+      #EDF4FA 268rpx,
+      rgba(252, 250, 245, 0) 340rpx),
+    #FCFAF5;
+}
+
+.block-title {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #3D4A60;
+}
+
+/* ===== 二次确认报名卡 ===== */
+.confirm-card {
+  text-align: center;
+  padding: 44rpx 32rpx;
+}
+.confirm-card__cover {
+  font-size: 96rpx;
+}
+.confirm-card__title {
+  margin-top: 16rpx;
+  font-size: 36rpx;
+  font-weight: 800;
+  color: #3D4A60;
+}
+.confirm-card__meta {
+  margin-top: 12rpx;
+  font-size: 27rpx;
+  color: #7A88A0;
+}
+.confirm-card__tip {
+  margin: 28rpx 0;
+  padding: 20rpx 24rpx;
+  background: #F5F9FF;
+  border-radius: 16rpx;
+  font-size: 25rpx;
+  color: #7A88A0;
+  line-height: 1.6;
+  text-align: left;
+}
+.confirm-card__btn {
+  padding: 24rpx 0;
+  border-radius: 32rpx;
+  background: linear-gradient(135deg, #7FC4FF, #5B9BFF);
+  color: #fff;
+  font-size: 30rpx;
+  font-weight: 700;
+  box-shadow: 0 12rpx 22rpx rgba(91, 155, 255, 0.32);
+}
+.confirm-card__btn.is-disabled {
+  background: linear-gradient(135deg, #C3D8F0, #A8C8EC);
+  color: #FFFFFF;
+  box-shadow: none;
+}
+
+/* 入选状态标签 */
+.status-card__select {
+  margin-top: 18rpx;
+  font-size: 25rpx;
+  color: #7A88A0;
+}
+.select-tag {
+  display: inline-block;
+  padding: 4rpx 16rpx;
+  border-radius: 14rpx;
+  font-size: 24rpx;
+  font-weight: 600;
+  margin-left: 6rpx;
+}
+.select-tag--selected,
+.select-tag--matched { background: #E6F6EA; color: #2BA471; }
+.select-tag--rejected,
+.select-tag--failed { background: #FFE5E5; color: #E74C3C; }
+.select-tag--pending { background: rgba(255,255,255,0.5); color: #5B9BFF; }
+
+.status-card__team {
+  margin-left: 12rpx;
+  font-size: 25rpx;
+  color: #5A6878;
+  font-weight: 600;
+}
+
+/* 我的小队成员 */
+.status-card__team-members {
+  margin-top: 16rpx;
+  padding: 16rpx;
+  background: rgba(255,255,255,0.6);
+  border-radius: 14rpx;
+}
+.team-members__label {
+  font-size: 24rpx;
+  color: #5A6878;
+  font-weight: 600;
+  margin-bottom: 10rpx;
+}
+.team-members__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10rpx;
+}
+.team-member {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 88rpx;
+}
+.team-member__name {
+  margin-top: 8rpx;
+  font-size: 21rpx;
+  color: #3D4A60;
+  max-width: 88rpx;
+  text-align: center;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.team-member__me {
+  font-size: 19rpx;
+  color: #5B9BFF;
+}
+
+/* 开场前 2 小时以外：小队头像毛玻璃模糊 + 解锁提示 */
+.team-member__avatar--masked {
+  filter: blur(12rpx) brightness(0.92);
+}
+.team-members__mask-tip {
+  margin-bottom: 12rpx;
+  padding: 10rpx 14rpx;
+  border-radius: 12rpx;
+  background: rgba(91, 155, 255, 0.12);
+  font-size: 20rpx;
+  color: #5B7FB0;
+  line-height: 30rpx;
+}
+
+/* ===== 状态头卡 ===== */
+.status-card {
+  border-radius: 28rpx;
+  padding: 28rpx;
+  background: linear-gradient(135deg, #E4F0FF, #B8D4F5);
+  box-shadow: 0 10rpx 26rpx rgba(91, 155, 255, 0.16);
+}
+
+.status-card--grouped,
+.status-card--ongoing {
+  background: linear-gradient(135deg, #E3F6EA, #C8EDD4);
+}
+
+.status-card--finished {
+  background: linear-gradient(135deg, #E3ECF8, #D8E2F0);
+}
+
+.status-card--failed,
+.status-card--cancelled {
+  background: linear-gradient(135deg, #FCE4E4, #F5CECE);
+}
+
+.status-card__head {
+  display: flex;
+  align-items: flex-start;
+}
+
+.status-card__cover {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 28rpx;
+  background: rgba(255, 255, 255, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 52rpx;
+  margin-right: 20rpx;
+  flex-shrink: 0;
+}
+
+.status-card__info {
+  flex: 1;
+  min-width: 0;
+}
+
+.status-card__kind {
+  font-size: 22rpx;
+  color: #6E7E98;
+  font-weight: 600;
+}
+
+.status-card__title {
+  margin-top: 6rpx;
+  font-size: 33rpx;
+  font-weight: 800;
+  color: #3D4A60;
+  line-height: 1.4;
+}
+
+.status-card__time {
+  margin-top: 10rpx;
+  font-size: 23rpx;
+  color: #5A6680;
+}
+
+.status-card__badge {
+  flex-shrink: 0;
+  align-self: flex-start;
+  font-size: 23rpx;
+  font-weight: 700;
+  padding: 8rpx 20rpx;
+  border-radius: 24rpx;
+  background: #5B9BFF;
+  color: #FFFFFF;
+  margin-left: 12rpx;
+}
+
+.status-card--grouped .status-card__badge,
+.status-card--ongoing .status-card__badge {
+  background: #2EA463;
+}
+
+.status-card--finished .status-card__badge,
+.status-card--failed .status-card__badge,
+.status-card--cancelled .status-card__badge {
+  background: #9AA8B8;
+}
+
+.status-card__footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 22rpx;
+  padding-top: 18rpx;
+  border-top: 2rpx solid rgba(120,150,190, 0.2);
+}
+
+.status-card__price {
+  font-size: 25rpx;
+  color: #5B9BFF;
+  font-weight: 700;
+}
+
+.status-card__order-no {
+  font-size: 21rpx;
+  color: #6E7E98;
+}
+
+/* ===== 异常提示条 ===== */
+.notice-banner {
+  margin-top: 20rpx;
+  border-radius: 20rpx;
+  padding: 20rpx 24rpx;
+  font-size: 25rpx;
+  line-height: 1.5;
+}
+
+.notice-banner--failed {
+  background: #FDECEC;
+  color: #C44A4A;
+}
+
+.notice-banner--cancel {
+  background: #F0F6FF;
+  color: #7A88A0;
+}
+
+/* ===== 结果吉祥物插画（组队成功 / 失败） ===== */
+.result-ill {
+  margin-top: 20rpx;
+  border-radius: 20rpx;
+  padding: 28rpx 32rpx 34rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.result-ill--failed {
+  background: linear-gradient(180deg, #FFF4F4, #FDECEC);
+}
+.result-ill--success {
+  background: linear-gradient(180deg, #F2FFF5, #E6FAEB);
+}
+.result-ill__img {
+  width: 220rpx;
+  height: 220rpx;
+}
+.result-ill--success .result-ill__img {
+  animation: result-cheer 1.8s ease-in-out infinite;
+}
+@keyframes result-cheer {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-10rpx) scale(1.03); }
+}
+.result-ill__title {
+  margin-top: 2rpx;
+  font-size: 32rpx;
+  font-weight: 800;
+}
+.result-ill--failed .result-ill__title {
+  color: #C44A4A;
+}
+.result-ill--success .result-ill__title {
+  color: #3DA35D;
+}
+.result-ill__desc {
+  margin-top: 10rpx;
+  font-size: 24rpx;
+  line-height: 1.6;
+  color: #8FA0B8;
+}
+
+/* ===== 解锁卡片 ===== */
+.unlock-card {
+  margin-top: 24rpx;
+}
+
+.unlock-card__title {
+  display: flex;
+  align-items: center;
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #3D4A60;
+}
+
+.unlock-card__lock {
+  margin-right: 10rpx;
+}
+
+.locked-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40rpx 20rpx 20rpx;
+}
+
+.locked-box__icon {
+  font-size: 64rpx;
+  animation: lock-shake 2.4s ease-in-out infinite;
+}
+
+/* 耳机吉祥物陪你等待解锁 */
+.locked-box__img {
+  width: 180rpx;
+  height: 180rpx;
+  animation: locked-bob 2.2s ease-in-out infinite;
+}
+@keyframes locked-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10rpx); }
+}
+
+@keyframes lock-shake {
+  0%, 100% { transform: rotate(-8deg); }
+  50% { transform: rotate(8deg); }
+}
+
+.locked-box__text {
+  margin-top: 20rpx;
+  font-size: 27rpx;
+  color: #7A88A0;
+  font-weight: 600;
+}
+
+.locked-box__sub {
+  margin-top: 10rpx;
+  font-size: 23rpx;
+  color: #9AA8B8;
+  text-align: center;
+}
+
+.unlock-section {
+  margin-top: 24rpx;
+  padding-top: 22rpx;
+  border-top: 2rpx solid rgba(180,210,245,0.3);
+}
+
+.unlock-section--last {
+  padding-bottom: 4rpx;
+}
+
+.unlock-section__label {
+  font-size: 26rpx;
+  font-weight: 700;
+  color: #3D4A60;
+}
+
+.unlock-section__value {
+  margin-top: 10rpx;
+  font-size: 26rpx;
+  color: #5A6878;
+  line-height: 1.6;
+}
+
+.schedule-list {
+  margin-top: 12rpx;
+}
+
+.schedule-item {
+  display: flex;
+  align-items: flex-start;
+  font-size: 25rpx;
+  color: #5A6878;
+  line-height: 1.6;
+  margin-bottom: 10rpx;
+}
+
+.schedule-item__dot {
+  flex-shrink: 0;
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 50%;
+  background: #7FC4FF;
+  margin: 12rpx 14rpx 0 4rpx;
+}
+
+/* ===== 话题卡 ===== */
+.topic-card {
+  margin-top: 24rpx;
+}
+
+.topic-card__head {
+  margin-bottom: 18rpx;
+}
+
+.topic-item {
+  display: flex;
+  align-items: flex-start;
+  background: #F5F9FF;
+  border-radius: 18rpx;
+  padding: 18rpx 20rpx;
+  font-size: 26rpx;
+  color: #5A6878;
+  line-height: 1.6;
+  margin-bottom: 12rpx;
+}
+
+.topic-item__num {
+  flex-shrink: 0;
+  width: 36rpx;
+  height: 36rpx;
+  line-height: 36rpx;
+  text-align: center;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #7FC4FF, #5B9BFF);
+  color: #FFFFFF;
+  font-size: 22rpx;
+  font-weight: 700;
+  margin-right: 14rpx;
+}
+
+/* ===== 问卷答案 ===== */
+.answer-card {
+  margin-top: 24rpx;
+}
+
+.answer-item {
+  margin-top: 18rpx;
+  padding: 18rpx 20rpx;
+  background: rgba(255,255,255,0.55);
+  border-radius: 18rpx;
+}
+
+.answer-item__question {
+  font-size: 24rpx;
+  color: #7A88A0;
+}
+
+.answer-item__answer {
+  margin-top: 8rpx;
+  font-size: 27rpx;
+  color: #3D4A60;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+/* ===== 退改规则 ===== */
+.rule-card {
+  margin-top: 24rpx;
+}
+
+.rule-line {
+  margin-top: 12rpx;
+  font-size: 24rpx;
+  color: #7A88A0;
+  line-height: 1.6;
+}
+
+/* ===== 底部取消栏 ===== */
+.bottom-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 18rpx 24rpx calc(18rpx + env(safe-area-inset-bottom));
+  background: #FFFFFF;
+  box-shadow: 0 -8rpx 24rpx rgba(224, 74, 74, 0.1);
+}
+
+.bottom-bar__btn {
+  height: 92rpx;
+  line-height: 92rpx;
+  font-size: 32rpx;
+}

@@ -1,0 +1,172 @@
+/* pages/admin-student-certs/admin-student-certs.wxss —— 学生认证审核 */
+.sc-page {
+  min-height: 100vh;
+  padding-bottom: 60rpx;
+  box-sizing: border-box;
+  background:
+    linear-gradient(180deg,
+      #A8D2F8 0rpx,
+      #BBDFFE 120rpx,
+      #D9EBFD 205rpx,
+      #EDF4FA 268rpx,
+      rgba(252, 250, 245, 0) 340rpx),
+    #FCFAF5;
+}
+
+/* 状态页签：悬浮圆角卡，与全站卡片语言一致 */
+.sc-tabs {
+  display: flex;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(18rpx);
+  -webkit-backdrop-filter: blur(18rpx);
+  border: 2rpx solid rgba(255, 255, 255, 0.7);
+  border-radius: 24rpx;
+  box-shadow:
+    0 0 22rpx rgba(150, 200, 255, 0.35),
+    0 10rpx 24rpx rgba(80, 130, 180, 0.12);
+  padding: 12rpx;
+  margin: 12rpx 28rpx 28rpx;
+}
+
+.sc-tabs__item {
+  flex: 1;
+  height: 64rpx;
+  line-height: 64rpx;
+  text-align: center;
+  font-size: 27rpx;
+  color: #7A88A0;
+  border-radius: 32rpx;
+  margin: 0 10rpx;
+  font-weight: 600;
+}
+
+.sc-tabs__item:first-child {
+  margin-left: 0;
+}
+
+.sc-tabs__item:last-child {
+  margin-right: 0;
+}
+
+.sc-tabs__item--pending {
+  background: #FFF4E0;
+  color: #F0A020;
+}
+
+.sc-tabs__item--approved {
+  background: #E6F8EC;
+  color: #34C759;
+}
+
+.sc-tabs__item--rejected {
+  background: #FDECEC;
+  color: #E74C3C;
+}
+
+/* 申请卡片：不透明白底，避免切页签时旧列表的彩色背景透过毛玻璃叠加 */
+.sc-card {
+  margin: 0 28rpx;
+  padding: 28rpx;
+  background: #FFFFFF;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: 2rpx solid rgba(60, 80, 110, 0.06);
+  box-shadow: 0 8rpx 20rpx rgba(80, 130, 180, 0.08);
+}
+
+/* 卡片间距统一 24rpx（覆盖全局 .card + .card 的 margin-top） */
+.sc-card + .sc-card {
+  margin-top: 24rpx;
+}
+
+.sc-card__head {
+  display: flex;
+  align-items: center;
+}
+
+.sc-card__info {
+  margin-left: 20rpx;
+}
+
+.sc-card__name {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #3D4A60;
+}
+
+.sc-card__phone {
+  margin-top: 6rpx;
+  font-size: 24rpx;
+  color: #7A88A0;
+}
+
+.sc-card__time {
+  margin-top: 4rpx;
+  font-size: 22rpx;
+  color: #9AA8B8;
+}
+
+/* 截图区 */
+.sc-card__img-wrap {
+  margin-top: 24rpx;
+}
+
+.sc-card__img {
+  width: 100%;
+  height: 420rpx;
+  border-radius: 20rpx;
+  background: #F4F7FA;
+}
+
+.sc-card__img-tip {
+  margin-top: 10rpx;
+  font-size: 22rpx;
+  color: #9AA8B8;
+  text-align: center;
+}
+
+/* 拒绝原因 */
+.sc-card__reason {
+  margin-top: 20rpx;
+  padding: 16rpx 20rpx;
+  border-radius: 14rpx;
+  background: #FDECEC;
+  font-size: 24rpx;
+  color: #D04040;
+}
+
+/* 通过标记 */
+.sc-card__approved {
+  margin-top: 20rpx;
+  font-size: 24rpx;
+  color: #34C759;
+  font-weight: 600;
+}
+
+/* 审核操作 */
+.sc-card__actions {
+  display: flex;
+  margin-top: 24rpx;
+}
+
+.sc-btn {
+  flex: 1;
+  height: 76rpx;
+  line-height: 76rpx;
+  text-align: center;
+  border-radius: 38rpx;
+  font-size: 27rpx;
+  font-weight: 700;
+}
+
+.sc-btn--reject {
+  background: #FDECEC;
+  color: #E74C3C;
+  margin-right: 20rpx;
+}
+
+.sc-btn--approve {
+  background: linear-gradient(135deg, #4ED17B, #34C759);
+  color: #FFFFFF;
+  box-shadow: 0 6rpx 14rpx rgba(52, 199, 89, 0.28);
+}

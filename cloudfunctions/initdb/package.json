@@ -1,0 +1,9 @@
+{
+  "name": "initdb",
+  "version": "1.0.0",
+  "description": "蹭蹭 数据库初始化（重建演示种子数据）",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

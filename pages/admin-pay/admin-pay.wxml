@@ -1,0 +1,199 @@
+<!--pages/admin-pay/admin-pay.wxml-->
+<view class="page">
+
+  <!-- 顶部 Tab 导航 -->
+  <view class="tabs">
+    <view class="tab {{tab === 'switch' ? 'active' : ''}}" data-tab="switch" bindtap="onTabTap">开关</view>
+    <view class="tab {{tab === 'price' ? 'active' : ''}}" data-tab="price" bindtap="onTabTap">价格</view>
+    <view class="tab {{tab === 'copy' ? 'active' : ''}}" data-tab="copy" bindtap="onTabTap">首页文案</view>
+    <view class="tab {{tab === 'orders' ? 'active' : ''}}" data-tab="orders" bindtap="onTabTap">支付订单</view>
+  </view>
+
+  <!-- ========== Tab 1: 三态开关 ========== -->
+  <block wx:if="{{tab === 'switch'}}">
+    <view class="hint">付费管理三态开关，切换后用户端实时生效。</view>
+
+    <view class="switch-card {{cfg.payMode === 'on' ? 'on' : ''}}"
+          data-mode="on" bindtap="onPayModeTap">
+      <view class="switch-icon">💰</view>
+      <view class="switch-body">
+        <view class="switch-title">开启付费</view>
+        <view class="switch-desc">正常收费，点击付费按钮会调起微信支付弹窗。</view>
+      </view>
+      <view class="switch-check" wx:if="{{cfg.payMode === 'on'}}">✓</view>
+    </view>
+
+    <view class="switch-card {{cfg.payMode === 'free_hint' ? 'on' : ''}}"
+          data-mode="free_hint" bindtap="onPayModeTap">
+      <view class="switch-icon">🪪</view>
+      <view class="switch-body">
+        <view class="switch-title">关闭付费 + 保留文案</view>
+        <view class="switch-desc">UI 仍显示价格和会员卡片，但点击付费按钮时直接放行成功，不调起支付。适合内测/促销场景。</view>
+      </view>
+      <view class="switch-check" wx:if="{{cfg.payMode === 'free_hint'}}">✓</view>
+    </view>
+
+    <view class="switch-card {{cfg.payMode === 'off' ? 'on' : ''}}"
+          data-mode="off" bindtap="onPayModeTap">
+      <view class="switch-icon">🙈</view>
+      <view class="switch-body">
+        <view class="switch-title">关闭付费 + 隐藏入口</view>
+        <view class="switch-desc">隐藏首页会员卡片、我的页会员入口、活动详情月卡优惠提示等所有付费相关 UI。</view>
+      </view>
+      <view class="switch-check" wx:if="{{cfg.payMode === 'off'}}">✓</view>
+    </view>
+
+    <view class="current-bar">当前状态：<text class="cur-label">{{cfg.payMode === 'on' ? '开启付费' : (cfg.payMode === 'free_hint' ? '关闭付费+保留文案' : '关闭付费+隐藏入口')}}</text></view>
+  </block>
+
+  <!-- ========== Tab 2: 价格 ========== -->
+  <block wx:if="{{tab === 'price'}}">
+    <view class="card">
+      <view class="card-title">价格配置</view>
+      <view class="card-sub">修改后立即生效（已下单订单仍按下单时价格确权）</view>
+
+      <view class="price-row">
+        <view class="price-label">经典盲盒局 · 次卡</view>
+        <view class="price-input-wrap">
+          <text class="price-symbol">¥</text>
+          <input class="price-input" type="digit" value="{{cfg.blindPrice}}"
+                 placeholder="19" bindinput="onBlindPriceInput"/>
+        </view>
+      </view>
+
+      <view class="price-row">
+        <view class="price-label">VIP月卡 · 30 天</view>
+        <view class="price-input-wrap">
+          <text class="price-symbol">¥</text>
+          <input class="price-input" type="digit" value="{{cfg.monthCardPrice}}"
+                 placeholder="29" bindinput="onMonthCardPriceInput"/>
+        </view>
+      </view>
+
+      <view class="btn save {{saving ? 'disabled' : ''}}" bindtap="onSavePrice">
+        {{saving ? '保存中…' : '保存修改'}}
+      </view>
+    </view>
+  </block>
+
+  <!-- ========== Tab 3: 首页会员卡片文案 ========== -->
+  <block wx:if="{{tab === 'copy'}}">
+    <view class="card">
+      <view class="card-title">首页底部「价格/会员」通栏文案</view>
+      <view class="card-sub">随时可改，实时生效。副标题/弹窗内容里可使用占位符：
+        <text class="ph">{{blindPrice}}</text>、<text class="ph">{{monthCardPrice}}</text>，保存时自动替换为当前价格。</view>
+
+      <view class="form-row">
+        <view class="form-label">通栏主标题</view>
+        <input class="form-input" value="{{cfg.priceBarTitle}}"
+               maxlength="40" bindinput="onPriceBarTitleInput"/>
+      </view>
+      <view class="form-row">
+        <view class="form-label">通栏副标题</view>
+        <input class="form-input" value="{{cfg.priceBarSubtitle}}"
+               maxlength="80" bindinput="onPriceBarSubInput"/>
+      </view>
+      <view class="form-row">
+        <view class="form-label">按钮/弹窗确认文案</view>
+        <input class="form-input" value="{{cfg.priceBarCta}}"
+               maxlength="20" bindinput="onPriceBarCtaInput"/>
+      </view>
+
+      <view class="divider">— 弹窗文案（点击通栏后弹出的「开通 VIP月卡」确认框） —</view>
+
+      <view class="form-row">
+        <view class="form-label">弹窗标题</view>
+        <input class="form-input" value="{{cfg.memberModalTitle}}"
+               maxlength="40" bindinput="onModalTitleInput"/>
+      </view>
+      <view class="form-row">
+        <view class="form-label">弹窗内容</view>
+        <textarea class="form-input ta" value="{{cfg.memberModalContent}}"
+                  maxlength="200" bindinput="onModalContentInput"/>
+      </view>
+
+      <view class="divider">— 经典盲盒局列表页底部 Tip —</view>
+
+      <view class="form-row">
+        <view class="form-label">底部提示文案（payMode=off 时自动隐藏）</view>
+        <textarea class="form-input ta" value="{{cfg.blindboxTipText}}"
+                  maxlength="120" bindinput="onBlindboxTipInput"/>
+      </view>
+
+      <view class="btn save {{saving ? 'disabled' : ''}}" bindtap="onSaveCopy">
+        {{saving ? '保存中…' : '保存修改'}}
+      </view>
+    </view>
+
+    <!-- 实时预览（首页通栏） -->
+    <view class="preview-card">
+      <view class="preview-title">📱 实时预览（首页底部通栏）</view>
+      <view class="preview-box">
+        <view class="prev-top">
+          <text class="prev-title">{{cfg.priceBarTitle}}</text>
+        </view>
+        <view class="prev-sub">{{cfg.priceBarSubtitle}}</view>
+        <view class="prev-cta">{{cfg.priceBarCta}}</view>
+      </view>
+    </view>
+  </block>
+
+  <!-- ========== Tab 4: 支付订单 ========== -->
+  <block wx:if="{{tab === 'orders'}}">
+
+    <!-- 过滤器 -->
+    <view class="filter-bar">
+      <view class="filter-group">
+        <view class="filter-label">支付状态</view>
+        <view class="filter-chips">
+          <view class="chip {{filters.payStatus === '' ? 'on' : ''}}" data-key="payStatus" data-value="" bindtap="onFilterTap">全部</view>
+          <view class="chip {{filters.payStatus === 'paid' ? 'on' : ''}}" data-key="payStatus" data-value="paid" bindtap="onFilterTap">已支付</view>
+          <view class="chip {{filters.payStatus === 'unpaid' ? 'on' : ''}}" data-key="payStatus" data-value="unpaid" bindtap="onFilterTap">待支付</view>
+          <view class="chip {{filters.payStatus === 'refunded' ? 'on' : ''}}" data-key="payStatus" data-value="refunded" bindtap="onFilterTap">已退款</view>
+          <view class="chip {{filters.payStatus === 'free' ? 'on' : ''}}" data-key="payStatus" data-value="free" bindtap="onFilterTap">免费</view>
+        </view>
+      </view>
+      <view class="filter-group">
+        <view class="filter-label">类型</view>
+        <view class="filter-chips">
+          <view class="chip {{filters.kind === '' ? 'on' : ''}}" data-key="kind" data-value="" bindtap="onFilterTap">全部</view>
+          <view class="chip {{filters.kind === 'blind' ? 'on' : ''}}" data-key="kind" data-value="blind" bindtap="onFilterTap">盲盒</view>
+          <view class="chip {{filters.kind === 'activity' ? 'on' : ''}}" data-key="kind" data-value="activity" bindtap="onFilterTap">主题</view>
+          <view class="chip {{filters.kind === 'monthcard' ? 'on' : ''}}" data-key="kind" data-value="monthcard" bindtap="onFilterTap">月卡</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="summary" wx:if="{{total > 0}}">共 {{total}} 条</view>
+
+    <view class="empty" wx:if="{{loaded && list.length === 0}}">
+      <view class="empty-icon">📋</view>
+      <view class="empty-text">暂无支付订单</view>
+    </view>
+
+    <view class="order-list">
+      <view class="order-card" wx:for="{{list}}" wx:key="id">
+        <view class="order-head">
+          <view class="order-title">{{item.title}}</view>
+          <view class="pay-status" style="color: {{item.payStatusColor}}">{{item.payStatusText}}</view>
+        </view>
+        <view class="order-meta">
+          <view class="meta-row"><text class="meta-label">类型</text><text class="meta-value">{{item.kindText}}</text></view>
+          <view class="meta-row"><text class="meta-label">订单号</text><text class="meta-value copyable" bindtap="onCopyOrderNo" data-no="{{item.orderNo}}">{{item.orderNo}}</text></view>
+          <view class="meta-row"><text class="meta-label">金额</text><text class="meta-value amount">{{item.amountText}}</text></view>
+          <view class="meta-row"><text class="meta-label">用户</text><text class="meta-value">{{item.userId}}</text></view>
+          <view class="meta-row"><text class="meta-label">下单时间</text><text class="meta-value">{{item.createdAtText}}</text></view>
+          <view class="meta-row" wx:if="{{item.payAt}}"><text class="meta-label">支付时间</text><text class="meta-value">{{item.payAtText}}</text></view>
+        </view>
+        <view class="order-footer">
+          <view class="btn refund {{item.payStatus !== 'paid' ? 'disabled' : ''}}"
+                data-item="{{item}}" bindtap="onRefund">退款</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="loading-tip" wx:if="{{loadingMore}}">加载更多…</view>
+    <view class="loading-tip" wx:if="{{!hasMore && loaded && list.length > 0}}">没有更多了</view>
+  </block>
+
+</view>

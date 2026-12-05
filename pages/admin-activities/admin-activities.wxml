@@ -1,0 +1,70 @@
+<view class="aa-page">
+  <nav-bar title="活动管理"></nav-bar>
+
+  <view class="panel-head">
+    <text class="panel-head__count">共 {{activityTotal}} 个活动</text>
+    <view class="panel-head__create" bindtap="onCreate">＋ 创建活动</view>
+  </view>
+
+  <empty-state
+    wx:if="{{activitiesLoaded && activityList.length === 0}}"
+    icon="🎫"
+    title="还没有活动"
+    desc="点击右上角「创建活动」发起第一个局吧～"
+  ></empty-state>
+
+  <view
+    wx:for="{{activityList}}"
+    wx:key="id"
+    class="act-manage card"
+  >
+    <view class="act-manage__main" data-id="{{item.id}}" bindtap="onEdit">
+      <view class="act-manage__cover">{{item.cover}}</view>
+      <view class="act-manage__info">
+        <view class="act-manage__title-row">
+          <text class="act-manage__title ellipsis">{{item.title}}</text>
+        </view>
+        <view class="act-manage__badges">
+          <view class="badge badge--type">{{item.typeText}}</view>
+          <view class="badge badge--status-{{item.status}}">{{item.statusText}}</view>
+        </view>
+        <view class="act-manage__meta ellipsis">🕒 {{item.startTimeText}}</view>
+        <view class="act-manage__meta ellipsis">📍 {{item.location}}</view>
+        <view class="act-manage__meta">
+          <text>👥 实际报名 {{item.joinedCount}}/{{item.maxCount}} 人</text>
+          <text class="act-manage__meta-sep">·</text>
+          <text>展示人数 {{item.displayCountText}}</text>
+          <text class="act-manage__meta-edit" data-id="{{item.id}}" data-val="{{item.displayJoinedCount}}" catchtap="onEditDisplayCount">改</text>
+        </view>
+        <view class="act-manage__meta">{{item.feeTextVal}}</view>
+      </view>
+    </view>
+    <view class="act-manage__actions">
+      <view class="act-btn act-btn--members" data-id="{{item.id}}" bindtap="onMembers">报名管理</view>
+      <view class="act-btn act-btn--edit" data-id="{{item.id}}" bindtap="onEdit">修改</view>
+      <view class="act-btn act-btn--delete" data-id="{{item.id}}" bindtap="onDelete">删除</view>
+    </view>
+  </view>
+</view>
+
+<!-- 展示报名人数编辑弹窗 -->
+<view wx:if="{{displayCountModal.visible}}" class="modal-mask" catchtap="onDisplayCountCancel">
+  <view class="modal-card" catchtap="">
+    <view class="modal-title">设置展示报名人数</view>
+    <view class="modal-subtitle ellipsis">{{displayCountModal.activityTitle}}</view>
+    <view class="modal-tip">实际已报名：{{displayCountModal.actualCount}} 人</view>
+    <view class="modal-tip">填 0 表示跟随实际人数，不单独设置</view>
+    <input
+      class="modal-input"
+      type="number"
+      placeholder="请输入展示人数"
+      value="{{displayCountModal.value}}"
+      bindinput="onDisplayCountInput"
+      focus="{{true}}"
+    />
+    <view class="modal-actions">
+      <view class="modal-btn modal-btn--cancel" bindtap="onDisplayCountCancel">取消</view>
+      <view class="modal-btn modal-btn--confirm" bindtap="onDisplayCountConfirm">保存</view>
+    </view>
+  </view>
+</view>

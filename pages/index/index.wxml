@@ -1,0 +1,144 @@
+<!-- pages/index/index.wxml —— 首页（浅蓝→奶油白 + 扁平 + 毛玻璃入口） -->
+<view class="home">
+  <!-- 自定义导航头部：蓝色渐变底 + 居中白色"蹭蹭" -->
+  <view
+    class="nav"
+    style="padding-top: {{statusBarHeight}}px; height: {{navBarHeight + statusBarHeight}}px;"
+  >
+    <view class="nav__title" style="height: {{navBarHeight}}px;">
+      <image class="nav__title-img" src="/assets/brand/brand-cengceng-nav.png" mode="aspectFit"></image>
+    </view>
+  </view>
+
+  <!-- 大图 Banner：四饭盒角色聚餐图 + 霓虹气泡 -->
+  <view class="hero">
+    <image
+      wx:if="{{heroImgOk}}"
+      class="hero__img"
+      src="{{imageCdn.heroLunchbox}}"
+      mode="aspectFill"
+      binderror="onHeroImgError"
+    />
+    <view wx:else class="hero__fallback">
+      <view class="fb-park">
+        <view class="fb-bench"></view>
+        <view class="fb-table"></view>
+        <view class="fb-chair fb-chair--l"></view>
+        <view class="fb-chair fb-chair--r"></view>
+        <view class="fb-food">🐹</view>
+        <view class="fb-drink">🥤</view>
+      </view>
+    </view>
+    <!-- 霓虹气泡对话框 -->
+    <view class="neon-bubble neon-bubble--1">💬</view>
+    <view class="neon-bubble neon-bubble--2">✨</view>
+  </view>
+
+  <!-- 管理员配置 Banner -->
+  <view wx:if="{{banners.length > 0}}" class="banner">
+    <view
+      wx:for="{{banners}}"
+      wx:key="id"
+      class="banner__item"
+      data-item="{{item}}"
+      bindtap="onBannerTap"
+    >
+      <image class="banner__img" src="{{item.image}}" mode="aspectFill" />
+      <view wx:if="{{item.title}}" class="banner__title">{{item.title}}</view>
+    </view>
+  </view>
+
+  <!-- 用户自画像人设卡（已完成自画像问卷：展示人设头像+描述，点击跳人设页） -->
+  <view wx:if="{{portrait}}" class="portrait-card" bindtap="goPortrait">
+    <view class="portrait-card__left">
+      <image class="portrait-card__img" src="{{portrait.imgUrl}}" mode="aspectFit" />
+    </view>
+    <view class="portrait-card__right">
+      <view class="portrait-card__tag">{{portrait.name}}</view>
+      <view class="portrait-card__desc">{{portrait.desc}}</view>
+      <view class="portrait-card__tip">该人设由系统分析，仅供娱乐</view>
+    </view>
+  </view>
+
+  <!-- 未完成自画像问卷：展示引导卡，点击进入问卷 -->
+  <view
+    wx:if="{{isLogin && !portrait}}"
+    class="portrait-card portrait-card--todo"
+    bindtap="goPortraitQuiz"
+  >
+    <view class="portrait-card__left">
+      <image class="portrait-card__mascot" src="/assets/brand/scene-welcome.png" mode="aspectFit" />
+    </view>
+    <view class="portrait-card__right">
+      <view class="portrait-card__tag">你的干饭人设待解锁</view>
+      <view class="portrait-card__desc">完成 17 道轻松小问题，系统为你生成专属自画像人设～</view>
+      <view class="portrait-card__cta">去完成自画像问卷 →</view>
+    </view>
+  </view>
+
+  <!-- 登录引导（未登录时展示） -->
+  <view wx:if="{{!isLogin}}" class="login-guide">
+    <view class="login-guide__text">登录后即可报名饭局、查看饭局记录与消息</view>
+    <view class="login-guide__btn" bindtap="goLogin">去登录</view>
+  </view>
+
+  <!-- 3. 双卡片并排：毛玻璃霓虹卡片 -->
+  <view class="entries">
+    <!-- 左卡：渐变橙紫底色 -->
+    <view class="entry entry--blind" hover-class="entry--hover" bindtap="goBlind">
+      <view class="entry__glow"></view>
+      <view class="entry__content">
+        <view class="entry__title">经典盲盒局</view>
+        <view class="entry__desc">和几个同频的人一起干饭</view>
+        <view class="entry__tag">首次参与免费</view>
+        <view class="entry__btn">立即开盲盒</view>
+      </view>
+    </view>
+
+    <!-- 右卡：渐变青蓝底色 -->
+    <view class="entry entry--zone" hover-class="entry--hover" bindtap="goZone">
+      <view class="entry__glow"></view>
+      <view class="entry__content">
+        <view class="entry__title">主题盲盒局</view>
+        <view class="entry__desc">和几个同频的人一起桌游、KTV等</view>
+        <view class="entry__tag">月卡用户专属</view>
+        <view class="entry__btn">进入志趣专区</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 4. 底部长通栏玻璃卡片：付费权益横幅（payMode=off 时隐藏） -->
+  <view wx:if="{{showPriceBar}}" class="price" bindtap="onTapPrice" hover-class="price--hover">
+    <view class="price__glow"></view>
+    <view class="price__content" catchtap="onTapPrice">
+      <view class="price__text">
+        <view class="price__main">{{priceBarTitle}}</view>
+        <view class="price__sub">{{priceBarSubtitle}}</view>
+      </view>
+      <image class="price__cake" src="/assets/brand/scene-team-success.png" mode="aspectFit"></image>
+    </view>
+  </view>
+
+  <!-- 首次进入：个人信息及隐私保护政策弹窗 -->
+  <view wx:if="{{showPrivacyModal}}" class="priv-mask" catchtouchmove="onMaskTouch">
+    <view class="priv-modal">
+      <view class="priv-modal__title">《个人信息及隐私保护政策》</view>
+      <view class="priv-modal__body">
+        <view class="priv-modal__para">
+          请你务必审慎阅读、充分理解「用户协议」和「隐私协议」各条款，包括但不限于：为了更好的向你提供服务，我们需要收集你的设备标识、操作日志等信息用于分析、优化应用性能。
+        </view>
+        <view class="priv-modal__para">
+          你可阅读
+          <text class="priv-link" data-url="/pages/agreement/agreement" bindtap="openPrivacyDoc">《用户协议》</text>
+          及
+          <text class="priv-link" data-url="/pages/privacy/privacy" bindtap="openPrivacyDoc">《隐私协议》</text>
+          了解详细信息。如果你同意，请点击下面按钮开始接受我们的服务。
+        </view>
+      </view>
+      <view class="priv-modal__footer">
+        <view class="priv-btn priv-btn--ghost" bindtap="privacyDecline">再看看</view>
+        <view class="priv-btn priv-btn--solid" bindtap="privacyAccept">确认</view>
+      </view>
+    </view>
+  </view>
+</view>

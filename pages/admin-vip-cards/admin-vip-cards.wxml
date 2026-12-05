@@ -1,0 +1,46 @@
+<view class="vc-page">
+  <nav-bar title="卡密管理"></nav-bar>
+  <view class="vc-card card">
+    <view class="vc-title">制作会员卡卡密</view>
+    <view class="vc-row">
+      <text class="vc-label">会员类型</text>
+      <view class="vc-chips">
+        <view
+          wx:for="{{vipTypes}}"
+          wx:key="key"
+          class="vc-chip {{vipType === item.key ? 'vc-chip--active' : ''}}"
+          data-key="{{item.key}}"
+          bindtap="onVipTypeTap"
+        >{{item.label}}</view>
+      </view>
+    </view>
+    <view wx:if="{{vipType !== 'permanent'}}" class="vc-row">
+      <text class="vc-label">自定义天数</text>
+      <input class="vc-input" type="number" value="{{customDays}}" placeholder="留空使用默认天数" bindinput="onDaysInput" />
+    </view>
+    <view class="vc-row">
+      <text class="vc-label">生成数量</text>
+      <input class="vc-input" type="number" value="{{count}}" placeholder="1~200" bindinput="onCountInput" />
+    </view>
+    <view class="vc-btn" bindtap="onGenerate">生成卡密</view>
+  </view>
+
+  <view class="vc-card card">
+    <view class="vc-title">卡密列表（{{list.length}}）</view>
+    <empty-state
+      wx:if="{{loaded && list.length === 0}}"
+      icon="🎟️"
+      title="暂无卡密"
+      desc="上方生成会员卡卡密后会显示在这里"
+    ></empty-state>
+    <view wx:for="{{list}}" wx:key="code" class="vc-item">
+      <view class="vc-item__top">
+        <text class="vc-item__type">{{item.typeText}} · {{item.daysText}}</text>
+        <text class="vc-item__status vc-item__status--{{item.status}}">{{item.statusText}}</text>
+      </view>
+      <view class="vc-item__code" bindtap="onCopyCode" data-code="{{item.code}}">{{item.code}}</view>
+      <view class="vc-item__meta">创建：{{item.createdAtText}}</view>
+      <view wx:if="{{item.usedAt}}" class="vc-item__meta">使用：{{item.usedAtText}}</view>
+    </view>
+  </view>
+</view>

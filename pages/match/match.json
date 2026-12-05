@@ -1,0 +1,10 @@
+{
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "智能匹配",
+  "backgroundColor": "#FCFAF5",
+  "backgroundTextStyle": "dark",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "member-avatar": "/components/member-avatar/index"
+  }
+}

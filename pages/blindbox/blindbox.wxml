@@ -1,0 +1,77 @@
+<view class="blind">
+  <nav-bar title="经典盲盒局"></nav-bar>
+  <!-- ===== 头部主视觉 -->
+  <view class="head">
+    <view class="head__text">
+      <view class="head__title">经典盲盒局</view>
+      <view class="head__sub">和几位报名者一起用餐，体验随机饭局</view>
+      <view class="head__tag">官方组局 · 随机组队</view>
+    </view>
+    <view class="head__scene">
+      <image
+        class="head__img"
+        src="/assets/brand/scene-no-blindbox.png"
+        mode="aspectFit"
+      ></image>
+    </view>
+  </view>
+
+  <!-- ===== 活动列表 ===== -->
+  <view class="sessions" wx:if="{{activities.length > 0}}">
+    <block wx:for="{{activities}}" wx:key="id">
+      <view class="session" data-id="{{item.id}}" bindtap="onViewDetail" hover-class="session--hover">
+        <view class="session__head">
+          <view class="session__date">{{item.dateText}} {{item.weekday}}场</view>
+          <view class="session__deadline {{item.expired ? 'session__deadline--off' : ''}}">{{item.deadlineText}}</view>
+        </view>
+        <view class="session__title">
+          {{item.title}}
+          <view wx:if="{{item.studentOnly}}" class="session__badge session__badge--student">🎓 学生专属</view>
+        </view>
+        <view class="session__row">
+          <text class="session__label">时间：</text>
+          <text class="session__val">{{item.timeText}}</text>
+        </view>
+        <view class="session__row">
+          <text class="session__label">地点：</text>
+          <text class="session__val">盲盒餐厅（组队成功后解锁）</text>
+        </view>
+        <view class="session__foot">
+          <view class="session__joined">
+            <text class="session__count">已报名 {{item.displayCount}} 人</text>
+          </view>
+          <view wx:if="{{item.expired}}" class="session__btn session__btn--off">已截止</view>
+          <!-- 已报名成功：点击随卡片进入详情，不再触发报名 -->
+          <view wx:elif="{{item.joinBtn === 'ok'}}" class="session__btn session__btn--joined">✓ 已报名</view>
+          <!-- 组队中：点击进入详情查看进度 -->
+          <view wx:elif="{{item.joinBtn === 'waiting'}}" class="session__btn session__btn--waiting">组队中</view>
+          <!-- 满员且本人未报名 -->
+          <view wx:elif="{{item.joinBtn === 'full'}}" class="session__btn session__btn--off">名额已满</view>
+          <view
+            wx:else
+            class="session__btn"
+            data-id="{{item.id}}"
+            catchtap="onSignup"
+          >🐹 我要参加</view>
+        </view>
+      </view>
+    </block>
+  </view>
+
+  <!-- 空态 -->
+  <empty-state
+    wx:if="{{!loading && activities.length === 0}}"
+    image="/assets/brand/scene-no-blindbox.png"
+    title="暂无经典盲盒局"
+    desc="管理员正在筹备中，敬请期待～"
+  ></empty-state>
+
+  <view wx:if="{{showPayTip}}" class="tip">{{payTipText}}</view>
+</view>
+
+<!-- 加载骨架 -->
+<view class="loading-wrap" wx:if="{{loading}}">
+  <view class="loading-bone"></view>
+  <view class="loading-bone"></view>
+  <view class="loading-bone"></view>
+</view>

@@ -1,0 +1,65 @@
+<view class="wish-page">
+  <nav-bar title="社交心愿" show-back="{{false}}"></nav-bar>
+
+  <!-- 顶部引导 -->
+  <view class="wish-hero">
+    <image class="wish-hero__img" src="/assets/brand/scene-no-message.png" mode="aspectFit"></image>
+    <view class="wish-hero__title">许下你的社交心愿</view>
+    <view class="wish-hero__desc">帮助我们为你匹配更合拍的饭搭子</view>
+  </view>
+
+  <!-- 心愿表单卡片 -->
+  <view class="wish-card">
+    <!-- Q1 社交能量倾向 -->
+    <view class="wish-q">
+      <view class="wish-q__title">
+        <text class="wish-q__no">Q1</text>
+        <text>你的社交能量倾向？</text>
+      </view>
+      <view class="wish-q__options">
+        <view
+          wx:for="{{energyOptions}}"
+          wx:key="value"
+          class="wish-option {{energy === item.value ? 'wish-option--active' : ''}}"
+          data-value="{{item.value}}"
+          bindtap="onSelectEnergy"
+        >
+          <text class="wish-option__icon">{{item.icon}}</text>
+          <view class="wish-option__texts">
+            <text class="wish-option__label">{{item.label}}</text>
+            <text class="wish-option__desc">{{item.desc}}</text>
+          </view>
+          <text wx:if="{{energy === item.value}}" class="wish-option__check">✓</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- Q2 最核心目的 -->
+    <view class="wish-q">
+      <view class="wish-q__title">
+        <text class="wish-q__no">Q2</text>
+        <text>你来盲盒饭局最核心目的？</text>
+        <text class="wish-q__multi">可多选</text>
+      </view>
+      <view class="wish-q__tags">
+        <view
+          wx:for="{{purposeOptions}}"
+          wx:key="name"
+          class="wish-tag {{item.active ? 'wish-tag--active' : ''}}"
+          data-value="{{item.name}}"
+          bindtap="onSelectPurpose"
+        >
+          <text>{{item.name}}</text>
+          <text wx:if="{{item.active}}" class="wish-tag__check">✓</text>
+        </view>
+      </view>
+    </view>
+
+    <button
+      class="fb-btn fb-btn--primary fb-btn--block wish-submit"
+      loading="{{saving}}"
+      bindtap="onSubmit"
+    >许下心愿，开启饭局</button>
+    <view class="wish-tip">社交心愿为必填内容，填写后才能正常使用本小程序的服务哦～</view>
+  </view>
+</view>

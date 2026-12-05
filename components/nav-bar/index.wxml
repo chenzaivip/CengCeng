@@ -1,0 +1,13 @@
+<view
+  class="fb-nav"
+  style="padding-top: {{statusBarHeight}}px; height: {{navBarHeight + statusBarHeight}}px;"
+>
+  <view class="fb-nav__bar" style="height: {{navBarHeight}}px;">
+    <!-- 返回按钮（对齐胶囊左侧） -->
+    <view wx:if="{{showBack}}" class="fb-nav__back" hover-class="fb-nav__back--hover" bindtap="onBack">
+      <view class="fb-nav__chevron"></view>
+    </view>
+    <!-- 居中白色标题 -->
+    <view class="fb-nav__title">{{title}}</view>
+  </view>
+</view>

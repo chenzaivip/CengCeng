@@ -1,0 +1,214 @@
+/* pages/profile-complete/profile-complete.wxss —— 强制资料完善页 */
+.complete-page {
+  min-height: 100vh;
+  background:
+    linear-gradient(180deg,
+      #A8D2F8 0rpx,
+      #BBDFFE 120rpx,
+      #D9EBFD 205rpx,
+      #EDF4FA 268rpx,
+      rgba(252, 250, 245, 0) 340rpx),
+    #FCFAF5;
+  padding: 0 48rpx 60rpx;
+  box-sizing: border-box;
+}
+
+/* ===== 顶部引导 ===== */
+.complete-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40rpx 0 44rpx;
+}
+
+.complete-hero__icon {
+  width: 148rpx;
+  height: 148rpx;
+  border-radius: 50%;
+  background: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 12rpx 28rpx rgba(90,145,225, 0.22);
+}
+
+.complete-hero__img {
+  width: 118rpx;
+  height: 118rpx;
+}
+
+.complete-hero__title {
+  margin-top: 28rpx;
+  font-size: 42rpx;
+  font-weight: 800;
+  color: #3D4A60;
+}
+
+.complete-hero__desc {
+  margin-top: 14rpx;
+  font-size: 25rpx;
+  color: #7A88A0;
+  text-align: center;
+  line-height: 1.6;
+}
+
+/* ===== 表单卡片 ===== */
+.complete-card {
+  background: #FFFFFF;
+  border-radius: 32rpx;
+  padding: 44rpx 36rpx 48rpx;
+  box-shadow: 0 10rpx 22rpx rgba(91, 155, 255, 0.10);
+}
+
+.c-field {
+  margin-bottom: 36rpx;
+}
+
+.c-field__label {
+  display: block;
+  font-size: 27rpx;
+  font-weight: 700;
+  color: #5A6878;
+  margin-bottom: 16rpx;
+}
+
+.c-field__row {
+  display: flex;
+  align-items: center;
+  height: 92rpx;
+  background: #F5F9FF;
+  border: 2rpx solid #E4EDF8;
+  border-radius: 20rpx;
+  padding: 0 24rpx;
+}
+
+.c-field__prefix {
+  font-size: 28rpx;
+  color: #7A88A0;
+  margin-right: 18rpx;
+  padding-right: 18rpx;
+  border-right: 2rpx solid #D9E3F0;
+}
+
+.c-field__input {
+  flex: 1;
+  height: 92rpx;
+  font-size: 30rpx;
+  color: #3D4A60;
+}
+
+.c-field__ph {
+  color: #B5C0D0;
+}
+
+/* ===== 手机号快速验证组件 ===== */
+.c-field__auth {
+  margin-top: 4rpx;
+}
+
+.c-field__hint {
+  margin-top: 14rpx;
+  font-size: 22rpx;
+  color: #A3AEBF;
+}
+
+/* 已验证的手机号行：绿色调区分于可编辑输入框 */
+.c-field__row--verified {
+  background: #F0F8F4;
+  border-color: #CDEBDD;
+}
+
+.c-field__phone {
+  flex: 1;
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #2F5D50;
+  letter-spacing: 2rpx;
+}
+
+.c-field__verified {
+  flex-shrink: 0;
+  font-size: 22rpx;
+  color: #2FA86F;
+  background: #E3F6EC;
+  border-radius: 999rpx;
+  padding: 6rpx 16rpx;
+}
+
+/* 「更换手机号」：纯文本小按钮（open-type=getPhoneNumber 必须是 button） */
+.c-field__change {
+  display: block;
+  width: auto;
+  margin: 14rpx 0 0;
+  padding: 0;
+  background: transparent;
+  font-size: 24rpx;
+  line-height: 1.6;
+  color: #5B9BFF;
+  text-align: left;
+}
+
+.c-field__change::after {
+  border: none;
+}
+
+/* 性别选择 */
+.gender-group {
+  display: flex;
+}
+
+.gender-option {
+  flex: 1;
+  height: 96rpx;
+  border-radius: 20rpx;
+  background: #F5F9FF;
+  border: 2rpx solid #E4EDF8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 24rpx;
+}
+
+.gender-option:last-child {
+  margin-right: 0;
+}
+
+.gender-option__icon {
+  font-size: 38rpx;
+  margin-right: 12rpx;
+}
+
+.gender-option__label {
+  font-size: 28rpx;
+  color: #7A88A0;
+  font-weight: 600;
+}
+
+.gender-option--active {
+  background: linear-gradient(135deg, #7FC4FF, #5B9BFF);
+  border-color: transparent;
+  box-shadow: 0 8rpx 18rpx rgba(91, 155, 255, 0.32);
+}
+
+.gender-option--active .gender-option__label {
+  color: #FFFFFF;
+}
+
+.complete-card__submit {
+  margin-top: 12rpx;
+  height: 96rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  padding: 0;
+  font-size: 32rpx;
+}
+
+.complete-card__tip {
+  margin-top: 24rpx;
+  text-align: center;
+  font-size: 22rpx;
+  color: #9AA8B8;
+  line-height: 1.6;
+}

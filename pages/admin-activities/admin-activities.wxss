@@ -1,0 +1,230 @@
+/* pages/admin-activities/admin-activities.wxss */
+.aa-page {
+  min-height: 100vh;
+  box-sizing: border-box;
+  background:
+    linear-gradient(180deg,
+      #A8D2F8 0rpx,
+      #BBDFFE 120rpx,
+      #D9EBFD 205rpx,
+      #EDF4FA 268rpx,
+      rgba(252, 250, 245, 0) 340rpx),
+    #FCFAF5;
+  padding: 0 28rpx 60rpx;
+}
+
+/* ===== 面板头部 ===== */
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4rpx 8rpx 20rpx;
+}
+
+.panel-head__count {
+  font-size: 25rpx;
+  color: #7A88A0;
+}
+
+.panel-head__create {
+  padding: 14rpx 36rpx;
+  border-radius: 40rpx;
+  background: linear-gradient(135deg, #7FC4FF, #5B9BFF);
+  color: #FFFFFF;
+  font-size: 26rpx;
+  font-weight: 600;
+  box-shadow: 0 8rpx 16rpx rgba(91, 155, 255, 0.28);
+}
+
+/* ===== 通用小徽章 ===== */
+.badge {
+  display: inline-block;
+  height: 38rpx;
+  line-height: 38rpx;
+  padding: 0 16rpx;
+  border-radius: 20rpx;
+  font-size: 21rpx;
+  font-weight: 600;
+  margin-right: 12rpx;
+}
+
+.badge--type,
+.badge--user {
+  background: #E8F1FF;
+  color: #5B9BFF;
+}
+
+.badge--status-open {
+  background: #F0F6FF;
+  color: #5B9BFF;
+}
+
+.badge--status-full {
+  background: #F3EFE2;
+  color: #7A88A0;
+}
+
+.badge--status-closed {
+  background: #F3EFE2;
+  color: #9AA8B8;
+}
+
+/* ===== 活动管理卡片 ===== */
+.act-manage {
+  margin-bottom: 24rpx;
+}
+
+.act-manage__main {
+  display: flex;
+}
+
+.act-manage__cover {
+  width: 132rpx;
+  height: 132rpx;
+  border-radius: 20rpx;
+  background: linear-gradient(135deg, #9FD0FF, #5B9BFF);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 64rpx;
+  flex-shrink: 0;
+  margin-right: 24rpx;
+}
+
+.act-manage__info {
+  flex: 1;
+  min-width: 0;
+}
+
+.act-manage__title {
+  font-size: 31rpx;
+  font-weight: 700;
+  color: #3D4A60;
+}
+
+.act-manage__badges {
+  display: flex;
+  margin: 10rpx 0;
+}
+
+.act-manage__meta {
+  font-size: 23rpx;
+  color: #7A88A0;
+  margin-top: 6rpx;
+}
+
+.act-manage__actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 20rpx;
+  padding-top: 20rpx;
+  border-top: 2rpx solid rgba(180,210,245,0.3);
+}
+
+.act-btn {
+  height: 64rpx;
+  line-height: 64rpx;
+  padding: 0 40rpx;
+  border-radius: 40rpx;
+  font-size: 26rpx;
+  font-weight: 600;
+  margin-left: 20rpx;
+}
+
+.act-btn--edit {
+  background: #F0F6FF;
+  color: #5B9BFF;
+}
+
+.act-btn--members {
+  background: #E9F8EE;
+  color: #2EA463;
+}
+
+.act-btn--delete {
+  background: #FDECEC;
+  color: #E04A4A;
+}
+
+/* 展示人数行内编辑按钮 */
+.act-manage__meta-sep {
+  margin: 0 8rpx;
+  color: #C2D0E6;
+}
+.act-manage__meta-edit {
+  margin-left: 12rpx;
+  padding: 2rpx 14rpx;
+  font-size: 21rpx;
+  color: #FFFFFF;
+  background: #5B9BFF;
+  border-radius: 16rpx;
+}
+
+/* ===== 展示报名人数编辑弹窗 ===== */
+.modal-mask {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.modal-card {
+  width: 600rpx;
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  padding: 40rpx 36rpx 32rpx;
+}
+.modal-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #3D4A60;
+  text-align: center;
+}
+.modal-subtitle {
+  margin-top: 10rpx;
+  font-size: 25rpx;
+  color: #7A88A0;
+  text-align: center;
+}
+.modal-tip {
+  margin-top: 12rpx;
+  font-size: 23rpx;
+  color: #9AA8B8;
+  text-align: center;
+}
+.modal-input {
+  margin-top: 24rpx;
+  height: 80rpx;
+  line-height: 80rpx;
+  padding: 0 24rpx;
+  font-size: 30rpx;
+  color: #3D4A60;
+  background: #F5F9FF;
+  border-radius: 16rpx;
+  text-align: center;
+}
+.modal-actions {
+  display: flex;
+  gap: 20rpx;
+  margin-top: 32rpx;
+}
+.modal-btn {
+  flex: 1;
+  height: 80rpx;
+  line-height: 80rpx;
+  text-align: center;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+}
+.modal-btn--cancel {
+  background: #FFFFFF;
+  border: 2rpx solid #C3D8F0;
+  color: #5B9BFF;
+}
+.modal-btn--confirm {
+  background: linear-gradient(135deg, #7FC4FF, #5B9BFF);
+  color: #FFFFFF;
+  box-shadow: 0 12rpx 22rpx rgba(91, 155, 255, 0.32);
+}

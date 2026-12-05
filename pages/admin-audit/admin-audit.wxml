@@ -1,0 +1,65 @@
+<view class="audit-page">
+  <nav-bar title="操作日志"></nav-bar>
+
+  <block wx:if="{{allowed}}">
+    <!-- 筛选栏：分类 + 昵称/手机号搜索 -->
+    <view class="audit-filter card">
+      <picker mode="selector" range="{{groupLabels}}" value="{{groupIndex}}" bindchange="onGroupChange">
+        <view class="audit-filter__group">
+          <text>{{groupLabels[groupIndex]}}</text>
+          <text class="audit-filter__arrow">▾</text>
+        </view>
+      </picker>
+      <view class="audit-filter__search">
+        <input
+          class="audit-filter__input"
+          placeholder="搜索昵称 / 手机号"
+          placeholder-class="audit-filter__ph"
+          value="{{keyword}}"
+          confirm-type="search"
+          bindinput="onKeywordInput"
+          bindconfirm="onKeywordConfirm"
+        />
+        <view wx:if="{{keyword}}" class="audit-filter__clear" bindtap="onClearKeyword">×</view>
+      </view>
+    </view>
+
+    <view class="audit-summary">共 {{total}} 条操作记录（按时间倒序）</view>
+
+    <empty-state
+      wx:if="{{showEmpty}}"
+      icon="📋"
+      title="暂无操作记录"
+      desc="用户的登录、报名、资料修改及管理员操作会记录在这里"
+    ></empty-state>
+
+    <view wx:for="{{list}}" wx:key="id" class="log-card card">
+      <view class="log-card__head">
+        <text class="log-card__name">{{item.actorName}}</text>
+        <view class="log-card__role log-card__role--{{item.roleClass}}">{{item.roleText}}</view>
+        <view class="log-card__action log-card__action--{{item.actionGroup}}">{{item.actionText}}</view>
+      </view>
+      <view class="log-card__phone">📱 {{item.actorPhone}}</view>
+      <view wx:if="{{item.detail}}" class="log-card__detail">{{item.detail}}</view>
+      <view class="log-card__meta">
+        <text class="log-card__time">🕐 {{item.timeText}}</text>
+      </view>
+      <view class="log-card__meta">
+        <text class="log-card__ip">🌐 IP：{{item.ip}}</text>
+      </view>
+      <view class="log-card__meta">
+        <text class="log-card__device">📟 设备：{{item.deviceText}}</text>
+      </view>
+    </view>
+
+    <view wx:if="{{loading}}" class="audit-foot">加载中…</view>
+    <view wx:if="{{!loading && noMore && list.length > 0}}" class="audit-foot">没有更多了</view>
+  </block>
+
+  <empty-state
+    wx:else
+    icon="🔒"
+    title="无查看权限"
+    desc="操作日志仅对授权管理员开放，正在返回…"
+  ></empty-state>
+</view>

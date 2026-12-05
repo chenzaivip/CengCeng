@@ -1,0 +1,76 @@
+<view class="act-card" hover-class="act-card--hover" bindtap="onTap">
+  <!-- 顶部：类型标识 + 状态 -->
+  <view class="act-card__head">
+    <view class="act-card__head-left">
+      <view class="act-card__type act-card__type--{{activity.type}}">
+        {{activity.type === 'classic' ? '经典盲盒局' : '主题盲盒局'}}
+      </view>
+      <view wx:if="{{activity.vip}}" class="act-card__vip">月卡专属</view>
+      <view wx:if="{{activity.studentOnly}}" class="act-card__student">学生专属</view>
+    </view>
+    <view class="act-card__status act-card__status--{{activity.status}}">{{statusText}}</view>
+  </view>
+
+  <!-- 我的报名状态条：组队制活动（盲盒局/同频局）统一组队文案 -->
+  <view wx:if="{{myStatus}}" class="act-card__mine act-card__mine--{{myStatus}}">
+    <text wx:if="{{myStatus === 'pending'}}">⏳ 已报名，组队中</text>
+    <text wx:elif="{{myStatus === 'selected'}}">🎉 组队成功，请准时参加</text>
+    <text wx:elif="{{myStatus === 'rejected'}}">😢 很遗憾，组队失败</text>
+    <text wx:elif="{{myStatus === 'failed'}}">😢 组队失败，报名费已退还</text>
+  </view>
+
+  <!-- 标题与主题标签 -->
+  <view class="act-card__title ellipsis-2">{{activity.title}}</view>
+  <view wx:if="{{activity.themeTags && activity.themeTags.length}}" class="act-card__tags">
+    <fb-tag
+      wx:for="{{activity.themeTags}}"
+      wx:key="*this"
+      text="{{item}}"
+      type="theme"
+    />
+  </view>
+
+  <!-- 时间 / 地点 / 费用 -->
+  <view class="act-card__info">
+    <view class="act-card__row">
+      <text class="act-card__ico">🕒</text>
+      <text class="act-card__row-text ellipsis">{{startTimeText}}</text>
+    </view>
+    <view wx:if="{{!hideLocation}}" class="act-card__row">
+      <text class="act-card__ico">📍</text>
+      <text class="act-card__row-text ellipsis">{{locationText}}</text>
+    </view>
+    <view class="act-card__row">
+      <text class="act-card__ico">💰</text>
+      <text class="act-card__row-text ellipsis">{{feeVal}}</text>
+    </view>
+  </view>
+
+  <!-- 底部：人数进度 + 发起人 -->
+  <view wx:if="{{!hideProgress}}" class="act-card__foot">
+    <view class="act-card__progress">
+      <block wx:if="{{simpleProgress}}">
+        <text class="act-card__count act-card__count--simple">👥 已报名 {{joinedCountVal}} 人</text>
+      </block>
+      <block wx:else>
+        <view class="act-card__bar">
+          <view
+            class="act-card__bar-inner {{percentVal === 100 ? 'act-card__bar-inner--full' : ''}}"
+            style="width:{{percentVal}}%;"
+          ></view>
+        </view>
+        <text class="act-card__count">{{joinedCountVal}}/{{activity.maxCount}} 人</text>
+      </block>
+    </view>
+    <!-- 盲盒局（classic）与同频限定局列表（hideHost）不展示发起人信息 -->
+    <view wx:if="{{activity.type !== 'classic' && !hideHost}}" class="act-card__host ellipsis">
+      <image
+        wx:if="{{hostIsImage}}"
+        class="act-card__host-img"
+        src="{{activity.host.avatar}}"
+      />
+      <text wx:else class="act-card__host-ava">{{activity.host.avatar}}</text>
+      <text>{{activity.host.nickname}} 发起</text>
+    </view>
+  </view>
+</view>

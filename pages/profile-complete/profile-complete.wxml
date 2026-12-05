@@ -1,0 +1,63 @@
+<view class="complete-page">
+  <nav-bar title="完善资料"></nav-bar>
+  <!-- 顶部引导 -->
+  <view class="complete-hero">
+    <view class="complete-hero__icon">
+      <image class="complete-hero__img" src="/assets/brand/scene-team-success.png" mode="aspectFit"></image>
+    </view>
+    <view class="complete-hero__title">再完善一步就开饭</view>
+    <view class="complete-hero__desc">为保障组局安全与报名通知，请绑定手机号并选择性别</view>
+  </view>
+
+  <!-- 资料表单卡片 -->
+  <view class="complete-card">
+    <!-- 手机号：强制微信「手机号快速验证组件」获取，不支持手动输入 -->
+    <view class="c-field">
+      <text class="c-field__label">手机号</text>
+      <block wx:if="{{phone}}">
+        <view class="c-field__row c-field__row--verified">
+          <text class="c-field__prefix">+86</text>
+          <text class="c-field__phone">{{phone}}</text>
+          <text class="c-field__verified">✓ 已验证</text>
+        </view>
+        <button
+          class="c-field__change"
+          open-type="getPhoneNumber"
+          bindgetphonenumber="onGetPhoneNumber"
+        >更换手机号</button>
+      </block>
+      <button
+        wx:else
+        class="fb-btn fb-btn--accent fb-btn--block c-field__auth"
+        loading="{{phoneAcquiring}}"
+        open-type="getPhoneNumber"
+        bindgetphonenumber="onGetPhoneNumber"
+      >手机号快捷登录</button>
+      <view class="c-field__hint">注册手机号暂不支持手动输入</view>
+    </view>
+
+    <!-- 性别 -->
+    <view class="c-field">
+      <text class="c-field__label">性别</text>
+      <view class="gender-group">
+        <view
+          wx:for="{{genderOptions}}"
+          wx:key="value"
+          class="gender-option {{item.active ? 'gender-option--active' : ''}}"
+          data-value="{{item.value}}"
+          bindtap="onSelectGender"
+        >
+          <text class="gender-option__icon">{{item.icon}}</text>
+          <text class="gender-option__label">{{item.label}}</text>
+        </view>
+      </view>
+    </view>
+
+    <button
+      class="fb-btn fb-btn--accent fb-btn--block complete-card__submit"
+      loading="{{saving}}"
+      bindtap="onSave"
+    >保存并继续</button>
+    <view class="complete-card__tip">手机号仅用于活动通知与账号安全，不会公开给其他报名者</view>
+  </view>
+</view>

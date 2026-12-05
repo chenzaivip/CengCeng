@@ -1,0 +1,105 @@
+/* pages/admin/admin.wxss */
+.admin-page {
+  min-height: 100vh;
+  box-sizing: border-box;
+  background:
+    linear-gradient(180deg,
+      #A8D2F8 0rpx,
+      #BBDFFE 120rpx,
+      #D9EBFD 205rpx,
+      #EDF4FA 268rpx,
+      rgba(252, 250, 245, 0) 340rpx),
+    #FCFAF5;
+  padding: 0 28rpx 60rpx;
+}
+
+/* ===== 一级入口区块 ===== */
+.admin-section {
+  margin-top: 16rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+.admin-section__item {
+  display: flex;
+  align-items: center;
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  padding: 32rpx 28rpx;
+  box-shadow: 0 10rpx 22rpx rgba(91, 155, 255, 0.10);
+}
+.admin-section__icon {
+  width: 88rpx;
+  height: 88rpx;
+  border-radius: 20rpx;
+  background: linear-gradient(135deg, #E8F1FF, #D3E4FF);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 44rpx;
+  margin-right: 24rpx;
+  flex-shrink: 0;
+}
+.admin-section__body {
+  flex: 1;
+  min-width: 0;
+}
+.admin-section__title {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #3D4A60;
+}
+.admin-section__desc {
+  margin-top: 10rpx;
+  font-size: 24rpx;
+  color: #7A88A0;
+  line-height: 1.5;
+}
+.admin-section__arrow {
+  font-size: 44rpx;
+  font-weight: 300;
+  color: #C2D0E6;
+  margin-left: 8rpx;
+}
+
+/* ===== 快捷工具入口 ===== */
+.admin-quick {
+  display: flex;
+  gap: 20rpx;
+  margin-top: 28rpx;
+  flex-wrap: wrap;
+}
+.admin-quick__item {
+  flex: 1 0 calc(33.333% - 20rpx);
+  position: relative;
+  background: #FFFFFF;
+  border-radius: 20rpx;
+  padding: 28rpx 0;
+  text-align: center;
+  box-shadow: 0 10rpx 22rpx rgba(91, 155, 255, 0.10);
+  min-width: 180rpx;
+}
+.admin-quick__icon { font-size: 48rpx; }
+
+/* 待审核角标 */
+.admin-quick__badge {
+  position: absolute;
+  top: 12rpx;
+  right: 28rpx;
+  min-width: 32rpx;
+  height: 32rpx;
+  line-height: 32rpx;
+  padding: 0 8rpx;
+  border-radius: 16rpx;
+  background: #FF5A4D;
+  color: #FFFFFF;
+  font-size: 20rpx;
+  font-weight: 700;
+  box-sizing: border-box;
+}
+.admin-quick__text {
+  margin-top: 10rpx;
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #3D4A60;
+}

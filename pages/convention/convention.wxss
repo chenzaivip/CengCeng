@@ -1,0 +1,157 @@
+/* pages/convention/convention.wxss —— 组局规则页 */
+.conv {
+  position: relative;
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 0 48rpx 60rpx;
+  background:
+    linear-gradient(180deg,
+      #A8D2F8 0rpx,
+      #BBDFFE 120rpx,
+      #D9EBFD 205rpx,
+      #EDF4FA 268rpx,
+      rgba(252, 250, 245, 0) 340rpx),
+    #FCFAF5;
+  overflow: hidden;
+}
+
+/* 漂浮装饰 */
+.star {
+  position: absolute;
+  color: #6FA8F0;
+  opacity: 0.85;
+  z-index: 0;
+  animation: star-twinkle 2.4s ease-in-out infinite;
+}
+.star--1 { top: 70rpx; right: 40rpx; font-size: 44rpx; }
+.star--2 { top: 300rpx; left: 20rpx; font-size: 36rpx; animation-delay: 0.8s; }
+.star--3 { top: 520rpx; right: 30rpx; font-size: 40rpx; animation-delay: 1.4s; }
+
+@keyframes star-twinkle {
+  0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.85; }
+  50% { transform: scale(1.25) rotate(15deg); opacity: 1; }
+}
+
+.spark {
+  position: absolute;
+  z-index: 0;
+  font-size: 32rpx;
+  opacity: 0.9;
+}
+.spark--1 { top: 180rpx; right: 90rpx; }
+.spark--2 { top: 600rpx; left: 60rpx; }
+
+/* 顶部标题 */
+.conv__head {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+}
+.conv__mascot {
+  width: 200rpx;
+  height: 200rpx;
+  margin-bottom: 4rpx;
+  animation: conv-mascot-wave 2.6s ease-in-out infinite;
+}
+@keyframes conv-mascot-wave {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-6deg); }
+  75% { transform: rotate(6deg); }
+}
+.conv__title {
+  font-size: 78rpx;
+  font-weight: 900;
+  color: #3D4A60;
+  letter-spacing: 4rpx;
+  text-shadow: 0 3rpx 0 rgba(255, 255, 255, 0.4);
+}
+.conv__sub {
+  margin-top: 18rpx;
+  font-size: 30rpx;
+  color: #7A88A0;
+  letter-spacing: 1rpx;
+}
+
+/* 规则列表 */
+.rules {
+  position: relative;
+  z-index: 1;
+  margin-top: 56rpx;
+}
+
+.rule {
+  background: #FFFFFF;
+  border-radius: 32rpx;
+  padding: 28rpx 26rpx;
+  margin-bottom: 26rpx;
+  box-shadow: 0 12rpx 24rpx rgba(91, 155, 255, 0.12);
+  position: relative;
+}
+
+.rule__body {
+  width: 100%;
+}
+.rule__title {
+  font-size: 36rpx;
+  font-weight: 800;
+  color: #3D4A60;
+}
+.rule__text {
+  margin-top: 8rpx;
+  font-size: 26rpx;
+  color: #7A88A0;
+  line-height: 1.5;
+}
+
+/* 勾选 */
+.agree {
+  display: flex;
+  align-items: center;
+  margin: 48rpx 8rpx 28rpx;
+}
+.agree__box {
+  width: 40rpx;
+  height: 40rpx;
+  border-radius: 8rpx;
+  border: 3rpx solid #A5C2E8;
+  background: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 16rpx;
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+.agree__box--checked {
+  background: #5B9BFF;
+  border-color: #5B9BFF;
+}
+.agree__tick {
+  color: #FFFFFF;
+  font-size: 26rpx;
+  font-weight: 800;
+}
+.agree__text {
+  font-size: 28rpx;
+  color: #5C3A10;
+}
+
+/* 同意按钮 */
+.confirm {
+  margin-top: 24rpx;
+  height: 96rpx;
+  line-height: 96rpx;
+  text-align: center;
+  border-radius: 48rpx;
+  background: linear-gradient(135deg, #7FC4FF, #5B9BFF);
+  color: #FFFFFF;
+  font-size: 34rpx;
+  font-weight: 800;
+  letter-spacing: 4rpx;
+  box-shadow: 0 14rpx 24rpx rgba(91, 155, 255, 0.35);
+}
+.confirm--disabled {
+  background: linear-gradient(135deg, #C3D8F0, #A8C8EC);
+  box-shadow: none;
+  color: #FFFFFF;
+}

@@ -1,0 +1,30 @@
+<view class="doc">
+  <nav-bar title="关于蹭蹭"></nav-bar>
+
+  <view class="doc__card doc__card--about">
+    <image class="about-logo" src="/assets/brand/scene-welcome.png" mode="aspectFit"></image>
+    <view class="about-name">蹭蹭 ·</view>
+  </view>
+
+  <view class="doc__card">
+    <view class="doc__sec">
+      <view class="doc__h">🎯 我们的理念</view>
+      <view class="doc__p">只做组局信息展示，不参与用餐过程。让每一次饭局，都多一个有趣的灵魂。</view>
+    </view>
+
+    <view class="doc__sec">
+      <view class="doc__h">👥 关于团队</view>
+      <view class="doc__p">我们是一支小团队，产品、设计、研发全链路亲自下场，也欢迎任何建议和吐槽。</view>
+    </view>
+
+    <view class="doc__sec">
+      <view class="doc__h">💬 反馈与建议</view>
+      <view class="doc__p">任何 bug 或产品建议，欢迎通过「帮助与服务 → 联系小助手」告诉我们，我们会认真看待每一条反馈。</view>
+    </view>
+
+    <view class="doc__sec">
+      <view class="doc__h">🛡️ 免责声明</view>
+      <view class="doc__p">蹭蹭仅提供信息展示服务，线下用餐过程由用户自行组织，平台不对活动效果、用户人身与财产安全负责。</view>
+    </view>
+  </view>
+</view>

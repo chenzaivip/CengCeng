@@ -1,0 +1,104 @@
+<view class="pt-page">
+  <nav-bar title="拼团"></nav-bar>
+
+  <!-- 拼团模块被管理员关闭时展示空态 -->
+  <empty-state
+    wx:if="{{!enabled && !loading}}"
+    icon="🔒"
+    title="拼团板块暂未开放"
+    desc="管理员暂时关闭了拼团功能，请稍后再来~"
+  ></empty-state>
+
+  <block wx:else>
+    <!-- Banner 轮播（每张独立跳转） -->
+    <view wx:if="{{banners.length}}" class="pt-banner">
+      <swiper
+        class="pt-banner__swiper"
+        autoplay="{{banners.length > 1}}"
+        circular="{{banners.length > 1}}"
+        interval="3500"
+        duration="400"
+        indicator-dots="{{banners.length > 1}}"
+        indicator-color="rgba(255,255,255,0.4)"
+        indicator-active-color="#ffffff"
+        current="{{bannerCurrent}}"
+        bindchange="onSwiperChange"
+        bindtap="onBannerTap"
+      >
+        <swiper-item wx:for="{{banners}}" wx:key="image">
+          <image class="pt-banner__img" src="{{item.image}}" mode="aspectFill"/>
+        </swiper-item>
+      </swiper>
+      <view wx:if="{{banners[bannerCurrent].linkType !== 'none'}}" class="pt-banner__hint">点击查看</view>
+    </view>
+
+    <!-- 图标网格 -->
+    <view wx:if="{{icons.length}}" class="pt-section">
+      <view class="pt-icons">
+        <block wx:for="{{icons}}" wx:key="id">
+          <view
+            class="pt-icon"
+            hover-class="pt-icon--hover"
+            data-index="{{index}}"
+            bindtap="onIconTap"
+          >
+            <view class="pt-icon__wrap">
+              <image wx:if="{{item.icon}}" class="pt-icon__img" src="{{item.icon}}" mode="aspectFit"/>
+              <view wx:else class="pt-icon__emoji">🧩</view>
+            </view>
+            <view class="pt-icon__text">{{item.text || ''}}</view>
+          </view>
+        </block>
+      </view>
+    </view>
+
+    <!-- 第三部分：左 1 大图 + 右 2 横版图 上下排列（每张独立跳转） -->
+    <view wx:if="{{buttons.length >= 3}}" class="pt-gallery">
+      <!-- 左侧大图：宽 = banner 满宽的 1/2 ≈ 350rpx，高 = banner 高 × 1.5 = 480rpx -->
+      <view
+        class="pt-gallery__main"
+        hover-class="pt-gallery__main--hover"
+        data-index="0"
+        bindtap="onButtonTap"
+      >
+        <image wx:if="{{buttons[0].icon}}" class="pt-gallery__img" src="{{buttons[0].icon}}" mode="aspectFill"/>
+      </view>
+      <!-- 右侧两张横版图片，上下排列自动均分 -->
+      <view class="pt-gallery__side">
+        <view
+          class="pt-gallery__side-item"
+          hover-class="pt-gallery__side-item--hover"
+          data-index="1"
+          bindtap="onButtonTap"
+        >
+          <image wx:if="{{buttons[1].icon}}" class="pt-gallery__img" src="{{buttons[1].icon}}" mode="aspectFill"/>
+        </view>
+        <view
+          class="pt-gallery__side-item"
+          hover-class="pt-gallery__side-item--hover"
+          data-index="2"
+          bindtap="onButtonTap"
+        >
+          <image wx:if="{{buttons[2].icon}}" class="pt-gallery__img" src="{{buttons[2].icon}}" mode="aspectFill"/>
+        </view>
+      </view>
+    </view>
+
+    <!-- 降级兜底：后台 buttons 不足 3 个时，保持原横排按钮 -->
+    <view wx:elif="{{buttons.length}}" class="pt-section">
+      <view class="pt-btns">
+        <block wx:for="{{buttons}}" wx:key="id">
+          <view
+            class="pt-btn"
+            hover-class="pt-btn--hover"
+            data-index="{{index}}"
+            bindtap="onButtonTap"
+          >
+            <image wx:if="{{item.icon}}" class="pt-btn__img" src="{{item.icon}}" mode="aspectFit"/>
+            <text class="pt-btn__text">{{item.text || ''}}</text>
+          </view>
+        </block>
+      </view>
+    </view>
+  </block>
+</view>

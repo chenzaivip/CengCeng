@@ -1,0 +1,94 @@
+<view class="scene-page page-wrap">
+  <nav-bar title="现场"></nav-bar>
+  <!-- 空态 -->
+  <empty-state
+    wx:if="{{loaded && ongoing.length === 0 && upcoming.length === 0}}"
+    icon="📸"
+    title="还没有现场活动进展"
+    desc="进行中的饭局和即将开始的活动，都会第一时间出现在这里～"
+    action-text="刷新看看"
+    bind:action="onRetry"
+  ></empty-state>
+
+  <block wx:else>
+    <!-- 进行中 -->
+    <view wx:if="{{ongoing.length}}" class="section-title">🔥 正在进行中</view>
+    <view
+      wx:for="{{ongoing}}"
+      wx:key="id"
+      class="feed-card card"
+      data-id="{{item.activityId}}"
+      bindtap="onTapFeed"
+      hover-class="feed-card--hover"
+    >
+      <view class="feed-card__bar feed-card__bar--ongoing">
+        <text class="feed-card__dot feed-card__dot--ongoing"></text>
+        <text>进行中</text>
+        <text class="feed-card__type">{{item.type === 'classic' ? '经典盲盒局' : '主题盲盒局'}}</text>
+      </view>
+      <view class="feed-card__body">
+        <view class="feed-card__cover">
+          <text class="feed-card__emoji">{{item.cover}}</text>
+        </view>
+        <view class="feed-card__main">
+          <view class="feed-card__title ellipsis-2">{{item.title}}</view>
+          <view class="feed-card__meta">🕒 {{item.startTimeText}}</view>
+          <view class="feed-card__meta ellipsis">📍 {{item.location}}</view>
+        </view>
+      </view>
+      <view class="feed-card__text">{{item.text}}</view>
+      <view class="feed-card__foot">
+        <view class="feed-card__audience">
+          <member-avatar
+            wx:for="{{item.audience}}"
+            wx:for-item="person"
+            wx:key="nickname"
+            member="{{person}}"
+            size="{{48}}"
+          ></member-avatar>
+          <text class="feed-card__count">共 {{item.participants}} 人参与</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 即将开始 -->
+    <view wx:if="{{upcoming.length}}" class="section-title">⏰ 即将开始</view>
+    <view
+      wx:for="{{upcoming}}"
+      wx:key="id"
+      class="feed-card card"
+      data-id="{{item.activityId}}"
+      bindtap="onTapFeed"
+      hover-class="feed-card--hover"
+    >
+      <view class="feed-card__bar feed-card__bar--upcoming">
+        <text class="feed-card__dot feed-card__dot--upcoming"></text>
+        <text>即将开始</text>
+        <text class="feed-card__type">{{item.type === 'classic' ? '经典盲盒局' : '主题盲盒局'}}</text>
+      </view>
+      <view class="feed-card__body">
+        <view class="feed-card__cover feed-card__cover--up">
+          <text class="feed-card__emoji">{{item.cover}}</text>
+        </view>
+        <view class="feed-card__main">
+          <view class="feed-card__title ellipsis-2">{{item.title}}</view>
+          <view class="feed-card__meta">🕒 {{item.startTimeText}}</view>
+          <view class="feed-card__meta ellipsis">📍 {{item.location}}</view>
+        </view>
+      </view>
+      <view class="feed-card__text">{{item.text}}</view>
+      <view class="feed-card__foot">
+        <view class="feed-card__audience">
+          <member-avatar
+            wx:for="{{item.audience}}"
+            wx:for-item="person"
+            wx:key="nickname"
+            member="{{person}}"
+            size="{{48}}"
+          ></member-avatar>
+          <text class="feed-card__count">共 {{item.participants}} 人参与</text>
+        </view>
+      </view>
+    </view>
+  </block>
+</view>

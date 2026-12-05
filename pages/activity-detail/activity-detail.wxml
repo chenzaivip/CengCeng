@@ -1,0 +1,464 @@
+﻿<view class="detail-page {{activity.vip ? 'detail-page--vip' : ''}}">
+  <nav-bar title="{{navTitle}}"></nav-bar>
+  <!-- 加载失败 -->
+  <empty-state
+    wx:if="{{loadError}}"
+    image="/assets/brand/scene-load-error.png"
+    title="活动加载失败"
+    desc="这场活动暂时无法查看，可能已结束或下线，稍后再试试吧"
+    action-text="重新加载"
+    bind:action="onRetry"
+  ></empty-state>
+
+  <block wx:elif="{{activity}}">
+    <!-- ===== 活动头图区（同频限定局标签更多，加高并把 emoji 固定在上方避免被标签遮挡） ===== -->
+    <view class="hero {{activity.vip ? 'hero--vip' : ''}}">
+      <view class="hero__bg hero__bg--{{activity.type}}">
+        <text class="hero__emoji">{{activity.cover}}</text>
+      </view>
+      <view class="hero__content">
+        <view class="hero__tags">
+          <view class="hero__type">{{activity.type === 'classic' ? '经典盲盒局' : '主题盲盒局'}}</view>
+          <view wx:if="{{activity.vip}}" class="hero__vip">月卡专属</view>
+          <view wx:if="{{activity.studentOnly}}" class="hero__student">🎓 学生专属</view>
+          <view class="hero__status hero__status--{{heroStatusCode}}">{{heroStatusTextVal}}</view>
+          <fb-tag
+            wx:for="{{activity.themeTags}}"
+            wx:key="*this"
+            text="{{item}}"
+            type="accent"
+          ></fb-tag>
+        </view>
+        <view class="hero__title">{{activity.title}}</view>
+      </view>
+    </view>
+
+    <view class="detail-body">
+      <!-- ===== 我的订单卡（置顶，统一样式） =====
+           组队制活动（随遇盲盒局 / 同频限定局）组队中/组队失败时整卡不展示 -->
+      <view
+        wx:if="{{order && !(order.isTeamBased && (order.status === 'matching' || order.status === 'failed'))}}"
+        id="my-order"
+        class="card my-order-card"
+      >
+        <!-- 组队制活动 · 组队成功：删除订单号/状态/匹配状态/费用，仅保留小队信息 -->
+        <block wx:if="{{order.isTeamBased && order.status === 'grouped'}}">
+          <view wx:if="{{order.myTeamMembers.length}}" class="my-order-team my-order-team--only">
+            <view class="my-order-team__label">🎉 我的小队 · {{order.myTeamName}}（{{order.myTeamMembers.length}}人）</view>
+            <view wx:if="{{order.teamMasked}}" class="team-members__mask-tip">
+              🔒 小队成员头像及完整昵称将在饭局开始前 24 小时解锁
+            </view>
+            <view class="my-order-team__list">
+              <view wx:for="{{order.myTeamMembers}}" wx:key="id" class="team-member">
+                <member-avatar
+                  member="{{item}}"
+                  size="{{96}}"
+                  checkedIn="{{item.checkin && item.checkin.time}}"
+                  class="{{order.teamMasked ? 'team-member__avatar--masked' : ''}}"
+                ></member-avatar>
+                <view class="team-member__name">
+                  {{order.teamMasked ? item.displayName : item.nickname}}<text wx:if="{{item.isMe}}" class="team-member__me">（我）</text>
+                </view>
+              </view>
+            </view>
+          </view>
+        </block>
+
+        <!-- 组队制活动 · 进行中/已结束：仅保留签到与小队信息 -->
+        <block wx:elif="{{order.isTeamBased && (order.status === 'ongoing' || order.status === 'finished')}}">
+          <view wx:if="{{order.checkinTextVal}}" class="my-order-row my-order-row--last">
+            <text class="my-order-row__label">签到</text>
+            <text class="my-order-row__val my-order-row__val--ok">✅ {{order.checkinTextVal}}</text>
+          </view>
+          <view wx:if="{{order.myTeamMembers.length}}" class="my-order-team {{order.checkinTextVal ? '' : 'my-order-team--only'}}">
+            <view class="my-order-team__label">🎉 我的小队 · {{order.myTeamName}}（{{order.myTeamMembers.length}}人）</view>
+            <view class="my-order-team__list">
+              <view wx:for="{{order.myTeamMembers}}" wx:key="id" class="team-member">
+                <member-avatar member="{{item}}" size="{{96}}" checkedIn="{{item.checkin && item.checkin.time}}"></member-avatar>
+                <view class="team-member__name">
+                  {{item.nickname}}<text wx:if="{{item.isMe}}" class="team-member__me">（我）</text>
+                </view>
+              </view>
+            </view>
+          </view>
+        </block>
+
+        <!-- 其他状态：完整订单信息 -->
+        <block wx:else>
+          <view class="block-title">我的订单</view>
+          <view class="my-order-row">
+            <text class="my-order-row__label">订单号</text>
+            <text class="my-order-row__val">{{order.orderNo}}</text>
+          </view>
+          <view class="my-order-row">
+            <text class="my-order-row__label">状态</text>
+            <text class="my-order-row__val my-order-row__val--{{order.status}}">{{order.statusTextVal}}</text>
+          </view>
+          <view wx:if="{{order.isTeamBased}}" class="my-order-row">
+            <text class="my-order-row__label">匹配状态</text>
+            <text class="my-order-row__val">{{order.myStatusText}}</text>
+          </view>
+          <view class="my-order-row">
+            <text class="my-order-row__label">费用</text>
+            <text class="my-order-row__val">{{order.priceTypeTextVal}}</text>
+          </view>
+          <view wx:if="{{order.checkinTextVal}}" class="my-order-row my-order-row--last">
+            <text class="my-order-row__label">签到</text>
+            <text class="my-order-row__val my-order-row__val--ok">✅ {{order.checkinTextVal}}</text>
+          </view>
+          <!-- 我的小队（管理员分配后展示） -->
+          <view wx:if="{{order.myTeamMembers.length}}" class="my-order-team">
+            <view class="my-order-team__label">🎉 我的小队 · {{order.myTeamName}}（{{order.myTeamMembers.length}}人）</view>
+            <view wx:if="{{order.teamMasked}}" class="team-members__mask-tip">
+              🔒 小队成员头像及完整昵称将在饭局开始前 24 小时解锁
+            </view>
+            <view class="my-order-team__list">
+              <view wx:for="{{order.myTeamMembers}}" wx:key="id" class="team-member">
+                <member-avatar
+                  member="{{item}}"
+                  size="{{96}}"
+                  checkedIn="{{item.checkin && item.checkin.time}}"
+                  class="{{order.teamMasked ? 'team-member__avatar--masked' : ''}}"
+                ></member-avatar>
+                <view class="team-member__name">
+                  {{order.teamMasked ? item.displayName : item.nickname}}<text wx:if="{{item.isMe}}" class="team-member__me">（我）</text>
+                </view>
+              </view>
+            </view>
+          </view>
+        </block>
+      </view>
+
+      <!-- 组队失败：大哭吉祥物（盲盒局 / 同频限定局统一） -->
+      <view wx:if="{{order && order.status === 'failed'}}" class="result-ill result-ill--failed">
+        <image class="result-ill__img" src="/assets/brand/scene-team-fail.png" mode="aspectFit"></image>
+        <view class="result-ill__title">组队未成功</view>
+        <view class="result-ill__desc">报名费 ¥{{order.amount}} 已原路退还，下次一定能遇到同频的 TA～</view>
+      </view>
+      <view wx:elif="{{order && order.status === 'cancelled'}}" class="notice-banner notice-banner--cancel">
+        订单已取消 · {{order.cancelRuleText}}
+        <block wx:if="{{order.refundAmount > 0}}">，已退 ¥{{order.refundAmount}}</block>
+      </view>
+
+      <!-- 组队成功：加油吉祥物 -->
+      <view wx:if="{{order && order.status === 'grouped'}}" class="result-ill result-ill--success">
+        <image class="result-ill__img" src="/assets/brand/scene-team-success.png" mode="aspectFit"></image>
+        <view class="result-ill__title">组队成功！</view>
+        <view class="result-ill__desc">{{order.unlock.unlocked ? '地点已解锁，准备出发，准时赴约吧～' : '详细信息将在开场前 24 小时解锁，记得准时赴约哦～'}}</view>
+      </view>
+
+      <!-- ===== 组队中状态提示（仅订单确为 matching 时展示，与终态互斥） ===== -->
+      <view wx:if="{{order && order.status === 'matching'}}" class="pending-banner">
+        ⏳ 报名信息已提交，当前状态：<text class="pending-banner__tag">组队中</text>
+        <view class="pending-banner__sub">组队结果将通过站内消息通知，请耐心等待</view>
+      </view>
+
+      <!-- ===== 我提交的报名信息 =====
+           随遇盲盒局组队中/组队失败/组队成功/进行中/已结束状态下整体不展示 -->
+      <view
+        wx:if="{{mySignupInfo && !(activity.type === 'classic' && order && (order.status === 'grouped' || order.status === 'matching' || order.status === 'failed' || order.status === 'ongoing' || order.status === 'finished'))}}"
+        class="card my-signup-card"
+      >
+        <view class="block-title">我的报名信息</view>
+        <view class="my-signup-row">
+          <text class="my-signup-row__label">📍 可参与位置</text>
+          <text class="my-signup-row__val">{{mySignupInfo.locationText}}</text>
+        </view>
+        <view class="my-signup-row">
+          <text class="my-signup-row__label">💰 期望餐费</text>
+          <text class="my-signup-row__val">{{mySignupInfo.priceText}}</text>
+        </view>
+        <view class="my-signup-row {{mySignupInfo.hasRemark ? '' : 'my-signup-row--last'}}">
+          <text class="my-signup-row__label">🥢 忌口</text>
+          <text class="my-signup-row__val">{{mySignupInfo.dietText}}</text>
+        </view>
+        <view wx:if="{{mySignupInfo.hasRemark}}" class="my-signup-row my-signup-row--last">
+          <text class="my-signup-row__label">📝 备注</text>
+          <text class="my-signup-row__val">{{mySignupInfo.remarkText}}</text>
+        </view>
+      </view>
+
+      <!-- ===== 活动信息：时间 / 地点 / 接头暗号 / 费用 ===== -->
+      <view class="info-card card">
+        <view class="info-row">
+          <text class="info-row__ico">🕒</text>
+          <view class="info-row__main">
+            <text class="info-row__label">开场时间</text>
+            <text class="info-row__value">{{startTimeText}}</text>
+          </view>
+        </view>
+        <view class="info-row" bindtap="onOpenLocation">
+          <text class="info-row__ico">📍</text>
+          <view class="info-row__main">
+            <text class="info-row__label">{{isTeamBasedActivity ? '活动地点（组队成功后开场前24小时解锁）' : '活动地点'}}</text>
+            <text
+              wx:if="{{isTeamBasedActivity && order && (order.status === 'grouped' || order.status === 'finished') && order.unlock.unlocked}}"
+              class="info-row__value info-row__value--big"
+            >{{order.unlock.location}}</text>
+            <text
+              wx:elif="{{!isTeamBasedActivity}}"
+              class="info-row__value info-row__value--big"
+            >{{activity.location}}</text>
+            <text wx:else class="info-row__value">组队成功后解锁具体地址</text>
+          </view>
+        </view>
+        <!-- 接头暗号：组队制活动组队成功且已解锁、且小队配了暗号时，插在"活动地点"与"费用说明"之间 -->
+        <view
+          wx:if="{{order && order.isTeamBased && order.unlock.unlocked && order.unlock.teamCode}}"
+          class="info-row"
+        >
+          <text class="info-row__ico">🔑</text>
+          <view class="info-row__main">
+            <text class="info-row__label">接头暗号</text>
+            <text class="info-row__value info-row__value--code">{{order.unlock.teamCode}}</text>
+          </view>
+        </view>
+        <view class="info-row info-row--last">
+          <text class="info-row__ico">💰</text>
+          <view class="info-row__main">
+            <text class="info-row__label">费用说明</text>
+            <text class="info-row__value info-row__value--fee">{{feeTextVal}}</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- ===== 关键词 ===== -->
+      <view wx:if="{{activity.themeTags && activity.themeTags.length}}" class="vibe-card card">
+        <view class="block-title">关键词</view>
+        <view class="vibe-tags">
+          <fb-tag
+            wx:for="{{activity.themeTags}}"
+            wx:key="*this"
+            text="{{item}}"
+            type="theme"
+          ></fb-tag>
+        </view>
+      </view>
+
+      <!-- ===== 活动介绍 ===== -->
+      <view class="desc-card card">
+        <view class="block-title">活动介绍</view>
+        <view wx:if="{{activity.desc}}" class="desc-card__text">{{activity.desc}}</view>
+        <!-- 图文介绍配图 -->
+        <view wx:if="{{activity.descImages.length > 0}}" class="desc-card__imgs">
+          <image
+            wx:for="{{activity.descImages}}"
+            wx:key="*this"
+            class="desc-card__img"
+            src="{{item}}"
+            mode="widthFix"
+            data-index="{{index}}"
+            bindtap="onPreviewDescImage"
+          ></image>
+        </view>
+      </view>
+
+      <!-- ===== 专项问卷（主题盲盒局强制） ===== -->
+      <view wx:if="{{questionCount > 0}}" class="survey-card card">
+        <view class="survey-card__head">
+          <view class="block-title">报名专项问卷</view>
+          <view class="survey-card__progress">已完成 {{answeredCount}}/{{questionCount}}</view>
+        </view>
+
+        <block wx:for="{{activity.questions}}" wx:key="id" wx:for-item="question" wx:for-index="qIndex">
+          <view class="question">
+            <view class="question__label">
+              <text class="question__num">Q{{qIndex + 1}}</text>{{question.label}}
+            </view>
+            <view class="question__options">
+              <block wx:for="{{question.options}}" wx:key="*this" wx:for-item="option">
+                <view
+                  class="option {{answers[question.id] === option ? 'option--selected' : ''}}"
+                  data-qid="{{question.id}}"
+                  data-value="{{option}}"
+                  bindtap="onSelectAnswer"
+                >{{option}}</view>
+              </block>
+            </view>
+          </view>
+        </block>
+      </view>
+
+      <!-- ===== 我的订单后续内容（解锁信息 / 话题卡 / 问卷 / 规则） ===== -->
+      <block wx:if="{{order}}">
+        <!-- 分阶段解锁信息（组队制活动组队成功解锁后，集合地点 + 暗号已移至上方活动信息卡，此处仅对非组队制活动展示） -->
+        <view wx:if="{{!order.isTeamBased || !order.unlock.unlocked}}" id="order-arrange" class="card unlock-card">
+          <view
+            wx:if="{{!(!order.isTeamBased && order.unlock.unlocked)}}"
+            class="unlock-card__title"
+          >
+            <text class="unlock-card__lock">{{order.unlock.unlocked ? '🔓' : '🔒'}}</text>
+            {{order.unlock.unlocked ? '详细信息已解锁' : '详细信息未解锁'}}
+          </view>
+          <view wx:if="{{!order.unlock.unlocked}}" class="locked-box">
+            <image class="locked-box__img" src="/assets/brand/scene-no-message.png" mode="aspectFit"></image>
+            <view class="locked-box__text">{{order.unlock.countdownText}}</view>
+            <view class="locked-box__sub">地点、行程与集结指引将在解锁后显示，先听听歌耐心等待吧～</view>
+          </view>
+          <block wx:else>
+            <!-- 集合地点（仅非组队制活动，组队制活动已移至上方信息卡） -->
+            <view class="unlock-section">
+              <view class="unlock-section__label">📍 集合地点</view>
+              <view class="unlock-section__value">{{order.unlock.location}}</view>
+            </view>
+          </block>
+        </view>
+
+        <!-- 行前话题卡 -->
+        <!-- ===== 本局专属群（解锁后显示） ===== -->
+        <view wx:if="{{groupQrUnlocked}}" class="card qr-card" bindtap="onOpenGroupQr">
+          <view class="qr-card__head">
+            <text class="qr-card__title">📱 本局专属群</text>
+            <text class="qr-card__arrow">›</text>
+          </view>
+          <view class="qr-card__hint">点击查看二维码，进群认识同局的人</view>
+          <image class="qr-card__thumb" src="{{groupQr}}" mode="aspectFill"></image>
+        </view>
+
+        <view wx:if="{{order.topics && order.topics.length}}" class="card topic-card">
+          <view class="block-title topic-card__head">行前话题卡 · 引导不尴尬</view>
+          <block wx:for="{{order.topics}}" wx:key="*this">
+            <view class="topic-item">
+              <text class="topic-item__num">{{index + 1}}</text>{{item}}
+            </view>
+          </block>
+        </view>
+
+        <!-- 我的问卷答案 -->
+        <view wx:if="{{order.answers && order.answers.length}}" class="card answer-card">
+          <view class="block-title">我的报名问卷</view>
+          <block wx:for="{{order.answers}}" wx:key="questionId">
+            <view class="answer-item">
+              <view class="answer-item__question">{{item.question}}</view>
+              <view class="answer-item__answer">{{item.answer}}</view>
+            </view>
+          </block>
+        </view>
+
+        <!-- 退改规则（组队制活动展示组队相关条款） -->
+        <view class="card rule-card">
+          <view class="block-title">退改规则</view>
+          <view wx:if="{{order.isTeamBased}}" class="rule-line">· 组队中取消，报名费全额退还</view>
+          <view class="rule-line">· 开场 24 小时前取消，全额退还</view>
+          <view class="rule-line">· 开场前 24~2 小时取消，退还 20%，扣信誉 10 分</view>
+          <view class="rule-line">· 开场前 2 小时内取消，不予退款，扣信誉 10 分</view>
+          <view wx:if="{{order.isTeamBased}}" class="rule-line">· 组队失败，费用原路退还</view>
+        </view>
+      </block>
+    </view>
+
+    <!-- ===== 底部操作按钮 ===== -->
+    <view class="bottom-bar">
+      <block wx:if="{{isJoined}}">
+        <!-- 已取消：只保留已取消按钮 -->
+        <button
+          wx:if="{{order && order.status === 'cancelled'}}"
+          class="fb-btn fb-btn--block bottom-bar__btn bottom-bar__btn--muted"
+          disabled
+        >已取消</button>
+
+        <!-- 组队失败 -->
+        <button
+          wx:elif="{{order && order.status === 'failed'}}"
+          class="fb-btn fb-btn--block bottom-bar__btn bottom-bar__btn--muted"
+          disabled
+        >已报名，组队失败</button>
+
+        <!-- 已结束 -->
+        <button
+          wx:elif="{{order && order.status === 'finished'}}"
+          class="fb-btn fb-btn--block bottom-bar__btn bottom-bar__btn--muted"
+          disabled
+        >活动已结束</button>
+
+        <!-- 组队成功：操作行（取消报名 / 我要签到）+ 状态按钮 -->
+        <block wx:elif="{{order && (order.status === 'grouped' || order.status === 'ongoing')}}">
+          <view wx:if="{{checkin.hint}}" class="bottom-bar__hint">{{checkin.hint}}</view>
+          <view wx:if="{{checkin.canCancel || checkin.checkedIn || checkin.inWindow}}" class="bottom-bar__actions">
+            <button
+              wx:if="{{checkin.canCancel}}"
+              class="fb-btn fb-btn--warn bottom-bar__btn--half"
+              bindtap="onCancelOrder"
+            >取消报名</button>
+            <button
+              wx:if="{{checkin.checkedIn}}"
+              class="fb-btn bottom-bar__btn--half bottom-bar__btn--muted"
+              disabled
+            >已签到</button>
+            <button
+              wx:elif="{{checkin.inWindow}}"
+              class="fb-btn fb-btn--accent bottom-bar__btn--half"
+              bindtap="onCheckin"
+            >📍 我要签到</button>
+          </view>
+          <button class="fb-btn fb-btn--block bottom-bar__btn bottom-bar__btn--grouped" disabled>已报名，组队成功</button>
+        </block>
+
+        <!-- 订单尚未加载：不臆测为组队中，显示加载中，避免闪烁 -->
+        <block wx:elif="{{!order}}">
+          <button
+            class="fb-btn fb-btn--block bottom-bar__btn fb-btn--disabled"
+            disabled
+          >加载中…</button>
+        </block>
+
+        <!-- 组队中：取消报名 + 状态按钮 -->
+        <block wx:else>
+          <view wx:if="{{checkin.canCancel}}" class="bottom-bar__actions">
+            <button
+              class="fb-btn fb-btn--warn bottom-bar__btn--half"
+              bindtap="onCancelOrder"
+            >取消报名</button>
+          </view>
+          <button class="fb-btn fb-btn--block bottom-bar__btn bottom-bar__btn--matching" disabled>已报名，组队中</button>
+        </block>
+      </block>
+
+      <!-- 满员 -->
+      <button
+        wx:elif="{{activity.status === 'full'}}"
+        class="fb-btn fb-btn--block fb-btn--disabled bottom-bar__btn"
+        disabled
+      >名额已满</button>
+
+      <!-- 已截止 -->
+      <button
+        wx:elif="{{activity.status === 'closed'}}"
+        class="fb-btn fb-btn--block fb-btn--disabled bottom-bar__btn"
+        disabled
+      >报名已截止</button>
+
+      <!-- VIP 且无月卡，但有首次免费权益：优先让用户用掉首次免费 -->
+      <button
+        wx:elif="{{activity.vip && !hasMonthCard && hasFirstFree}}"
+        class="fb-btn fb-btn--accent fb-btn--block bottom-bar__btn"
+        loading="{{submitting}}"
+        bindtap="onSubmit"
+      >新用户首次报名免费</button>
+
+      <!-- VIP 且无月卡且无首次免费：必须开通月卡 -->
+      <button
+        wx:elif="{{activity.vip && !hasMonthCard}}"
+        class="fb-btn fb-btn--accent fb-btn--block bottom-bar__btn"
+        bindtap="onSubmit"
+      >开通 ¥29 月卡后报名</button>
+
+      <!-- 常规：提交报名（经典盲盒局 / 普通活动 / 主题盲盒局有月卡） -->
+      <button
+        wx:else
+        class="fb-btn fb-btn--accent fb-btn--block bottom-bar__btn"
+        loading="{{submitting}}"
+        bindtap="onSubmit"
+      >{{activity.type === 'classic' ? (hasFirstFree ? '新用户首次报名免费' : '我要参加') : (questionCount > 0 ? '填问卷并报名' : '立即报名')}}</button>
+    </view>
+  </block>
+</view>
+
+<!-- ===== 本局专属群二维码底部弹窗 ===== -->
+<view wx:if="{{showQrSheet}}" class="qr-sheet-mask" catchtap="onCloseQrSheet"></view>
+<view wx:if="{{showQrSheet}}" class="qr-sheet" catchtap="onStopTap">
+  <view class="qr-sheet__title">📱 本局专属群</view>
+  <view class="qr-sheet__sub">扫描下方二维码加入群聊，和同局伙伴提前认识</view>
+  <image class="qr-sheet__img" src="{{groupQr}}" mode="aspectFit" bindtap="onPreviewGroupQr"></image>
+  <view class="qr-sheet__btn" bindtap="onCloseQrSheet">我知道了</view>
+</view>

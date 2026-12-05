@@ -1,0 +1,299 @@
+/* pages/dining-pref/dining-pref.wxss —— 就餐偏好填写页 */
+.dp-page {
+  min-height: 100vh;
+  padding: 0 28rpx 180rpx;
+  box-sizing: border-box;
+  background:
+    linear-gradient(180deg,
+      #A8D2F8 0rpx,
+      #BBDFFE 120rpx,
+      #D9EBFD 205rpx,
+      #EDF4FA 268rpx,
+      rgba(252, 250, 245, 0) 340rpx),
+    #FCFAF5;
+}
+
+/* ---------- 区块 ---------- */
+.dp-section {
+  margin-bottom: 40rpx;
+}
+
+.dp-title {
+  font-size: 38rpx;
+  font-weight: 700;
+  color: #3D4A60;
+  line-height: 1.4;
+  margin-bottom: 28rpx;
+}
+
+/* ---------- 位置网格 ---------- */
+.opt-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.opt-box {
+  width: 320rpx;
+  height: 132rpx;
+  margin-bottom: 24rpx;
+  padding: 0 28rpx;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #FFFFFF;
+  border: 4rpx solid rgba(180,210,245,0.3);
+  border-radius: 24rpx;
+}
+
+.opt-box--on {
+  border-color: #5B9BFF;
+  background: #F0F6FF;
+}
+
+.opt-box--hover {
+  opacity: 0.85;
+}
+
+.opt-box__name {
+  font-size: 36rpx;
+  color: #3D4A60;
+  font-weight: 500;
+}
+
+/* ---------- 仿复选框 ---------- */
+.fake-check {
+  width: 44rpx;
+  height: 44rpx;
+  border: 3rpx solid #C5D2E4;
+  border-radius: 10rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+
+.fake-check--on {
+  background: linear-gradient(135deg, #7FC4FF, #5B9BFF);
+  border-color: #5B9BFF;
+}
+
+.fake-check__tick {
+  color: #FFFFFF;
+  font-size: 30rpx;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* ---------- 倾向排序 ---------- */
+.pref-tip {
+  font-size: 30rpx;
+  color: #7A88A0;
+  line-height: 1.6;
+}
+
+.pref-tip--sub {
+  color: #9AA8B8;
+  margin-bottom: 20rpx;
+}
+
+.pref-row {
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  padding: 28rpx 24rpx;
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.pref-chip {
+  background: #F5F9FF;
+  color: #7A88A0;
+  font-size: 32rpx;
+  border-radius: 18rpx;
+  padding: 18rpx 32rpx;
+  margin: 8rpx;
+}
+
+.pref-chip--on {
+  background: linear-gradient(135deg, #7FC4FF, #5B9BFF);
+  color: #FFFFFF;
+}
+
+.pref-ops {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 20rpx;
+}
+
+.pref-ops__btn {
+  font-size: 28rpx;
+  color: #7A88A0;
+  background: #FFFFFF;
+  border-radius: 30rpx;
+  padding: 12rpx 28rpx;
+  margin: 0 12rpx;
+}
+
+.pref-ops__btn--danger {
+  color: #E04A4A;
+}
+
+.pref-ops__btn--off {
+  opacity: 0.35;
+}
+
+/* ---------- 餐费 / 忌口 单行选项 ---------- */
+.opt-line {
+  background: #FFFFFF;
+  border: 4rpx solid rgba(180,210,245,0.3);
+  border-radius: 24rpx;
+  padding: 0 32rpx;
+  height: 128rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24rpx;
+}
+
+.opt-line--on {
+  border-color: #5B9BFF;
+  background: #F0F6FF;
+}
+
+.opt-line--hover {
+  opacity: 0.85;
+}
+
+.opt-line__name {
+  font-size: 36rpx;
+  color: #3D4A60;
+}
+
+/* ---------- 开关 ---------- */
+.dp-switch-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.dp-switch-row .dp-title {
+  margin-bottom: 0;
+}
+
+.dp-switch {
+  width: 100rpx;
+  height: 58rpx;
+  border-radius: 30rpx;
+  background: #D2DDED;
+  position: relative;
+  transition: background 0.2s;
+}
+
+.dp-switch--on {
+  background: linear-gradient(135deg, #7FC4FF, #5B9BFF);
+}
+
+.dp-switch__dot {
+  position: absolute;
+  top: 5rpx;
+  left: 5rpx;
+  width: 48rpx;
+  height: 48rpx;
+  border-radius: 50%;
+  background: #FFFFFF;
+  box-shadow: 0 2rpx 6rpx rgba(0, 0, 0, 0.15);
+  transition: left 0.2s;
+}
+
+.dp-switch--on .dp-switch__dot {
+  left: 47rpx;
+}
+
+/* ---------- 其他忌口输入 ---------- */
+.other-input {
+  width: 100%;
+  box-sizing: border-box;
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  padding: 28rpx 32rpx;
+  min-height: 140rpx;
+  font-size: 32rpx;
+  margin-bottom: 24rpx;
+}
+
+.other-input__ph {
+  color: #B5C0D0;
+}
+
+/* ---------- 备注（选填） ---------- */
+.dp-title__optional {
+  font-size: 26rpx;
+  font-weight: 400;
+  color: #A9B7C8;
+  margin-left: 8rpx;
+}
+
+.remark-input {
+  width: 100%;
+  box-sizing: border-box;
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  padding: 28rpx 32rpx;
+  min-height: 160rpx;
+  font-size: 30rpx;
+  color: #3D4A60;
+  margin-top: 20rpx;
+}
+
+.remark-input__ph {
+  color: #B5C0D0;
+  font-size: 28rpx;
+}
+
+/* ---------- 底部提交 ---------- */
+.dp-footer {
+  margin-top: 20rpx;
+  padding: 0 24rpx;
+}
+
+.dp-submit {
+  width: 100%;
+  height: 116rpx;
+  box-sizing: border-box;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  text-align: center;
+  border-radius: 58rpx;
+  font-size: 34rpx;
+  font-weight: 700;
+  background: #D5E0F0;
+  color: #FFFFFF;
+}
+
+.dp-submit--on {
+  background: linear-gradient(135deg, #7FC4FF, #5B9BFF);
+  color: #FFFFFF;
+  box-shadow: 0 12rpx 22rpx rgba(91, 155, 255, 0.32);
+}
+
+.dp-submit::after {
+  border: none;
+}
+
+/* ---------- 骨架加载 ---------- */
+.dp-loading {
+  padding: 24rpx 0;
+}
+
+.dp-loading__bone {
+  height: 200rpx;
+  border-radius: 24rpx;
+  background: rgba(255, 255, 255, 0.55);
+  margin-bottom: 28rpx;
+}

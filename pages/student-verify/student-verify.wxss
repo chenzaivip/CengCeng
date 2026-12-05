@@ -1,0 +1,227 @@
+/* pages/student-verify/student-verify.wxss —— 学生认证 */
+.sv-page {
+  min-height: 100vh;
+  background:
+    linear-gradient(180deg,
+      #A8D2F8 0rpx,
+      #BBDFFE 120rpx,
+      #D9EBFD 205rpx,
+      #EDF4FA 268rpx,
+      rgba(252, 250, 245, 0) 340rpx),
+    #FCFAF5;
+  padding: 0 48rpx 60rpx;
+  box-sizing: border-box;
+}
+
+.sv-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 160rpx;
+}
+
+.sv-mascot {
+  width: 280rpx;
+  height: 280rpx;
+}
+
+/* 审核中：吉祥物戴耳机耐心等待，带轻柔呼吸动效 */
+.sv-mascot--pending {
+  animation: sv-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes sv-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.55; transform: scale(0.94); }
+}
+
+/* 从盲盒报名入口进入的提示横幅 */
+.sv-gate-tip {
+  margin: 24rpx 24rpx 0;
+  padding: 18rpx 22rpx;
+  border-radius: 16rpx;
+  background: rgba(91, 155, 255, 0.14);
+  font-size: 24rpx;
+  color: #3E6FB8;
+  line-height: 1.55;
+}
+
+/* 拒绝结果横幅 */
+.sv-reject {
+  margin-top: 32rpx;
+  border-radius: 20rpx;
+  background: #FDECEC;
+  padding: 24rpx 28rpx;
+}
+
+.sv-reject__title {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #E04A4A;
+}
+
+.sv-reject__reason {
+  margin-top: 10rpx;
+  font-size: 25rpx;
+  color: #C0453E;
+  line-height: 40rpx;
+}
+
+.sv-reject__hint {
+  margin-top: 10rpx;
+  font-size: 23rpx;
+  color: #D9807A;
+}
+
+.sv-title {
+  margin-top: 36rpx;
+  font-size: 40rpx;
+  font-weight: 800;
+  color: #3D4A60;
+}
+
+.sv-desc {
+  margin-top: 18rpx;
+  font-size: 27rpx;
+  color: #7A88A0;
+}
+
+.sv-tip {
+  margin-top: 32rpx;
+  font-size: 23rpx;
+  color: #9AA8B8;
+  background: #FFFFFF;
+  border-radius: 28rpx;
+  padding: 16rpx 32rpx;
+  box-shadow: 0 8rpx 18rpx rgba(91, 155, 255, 0.10);
+}
+
+/* 认证步骤卡片 */
+.sv-card {
+  margin-top: 40rpx;
+  padding: 32rpx 32rpx 36rpx;
+}
+
+.sv-card__title {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #3D4A60;
+  margin-bottom: 24rpx;
+}
+
+.sv-step {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 20rpx;
+}
+
+.sv-step:last-child {
+  margin-bottom: 0;
+}
+
+.sv-step__no {
+  flex-shrink: 0;
+  width: 40rpx;
+  height: 40rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #7FC4FF, #5B9BFF);
+  color: #FFFFFF;
+  font-size: 22rpx;
+  font-weight: 700;
+  line-height: 40rpx;
+  text-align: center;
+  margin-right: 18rpx;
+}
+
+.sv-step__text {
+  font-size: 27rpx;
+  color: #5A6880;
+  line-height: 44rpx;
+  padding-top: 2rpx;
+}
+
+/* 上传区 */
+.sv-upload {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 280rpx;
+  border-radius: 24rpx;
+  border: 2rpx dashed #C5D4E8;
+  background: #F6F9FC;
+  margin-bottom: 32rpx;
+}
+
+.sv-upload--hover {
+  background: #EDF2F8;
+}
+
+.sv-upload__plus {
+  font-size: 56rpx;
+  color: #9AA8B8;
+  line-height: 1;
+}
+
+.sv-upload__text {
+  margin-top: 12rpx;
+  font-size: 28rpx;
+  color: #5A6880;
+  font-weight: 600;
+}
+
+.sv-upload__sub {
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  color: #9AA8B8;
+}
+
+/* 已选截图预览 */
+.sv-upload__preview-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 32rpx;
+}
+
+.sv-upload__preview {
+  width: 100%;
+  height: 360rpx;
+  border-radius: 24rpx;
+  background: #F6F9FC;
+  object-fit: contain;
+}
+
+.sv-upload__remove {
+  position: absolute;
+  top: -16rpx;
+  right: -16rpx;
+  width: 52rpx;
+  height: 52rpx;
+  border-radius: 50%;
+  background: #E74C3C;
+  color: #FFFFFF;
+  font-size: 32rpx;
+  line-height: 52rpx;
+  text-align: center;
+  box-shadow: 0 4rpx 12rpx rgba(231, 76, 60, 0.30);
+}
+
+.sv-upload__hint {
+  margin-top: 14rpx;
+  font-size: 22rpx;
+  color: #9AA8B8;
+}
+
+/* 提交按钮 */
+.sv-submit {
+  margin-top: 0;
+}
+
+.sv-privacy {
+  margin-top: 18rpx;
+  font-size: 22rpx;
+  color: #9AA8B8;
+  text-align: center;
+}

@@ -1,0 +1,19 @@
+<view
+  class="member-avatar {{genderClass}}"
+  style="width:{{size}}rpx;height:{{size}}rpx;"
+>
+  <image
+    wx:if="{{isImage}}"
+    class="member-avatar__img"
+    style="width:{{size}}rpx;height:{{size}}rpx;"
+    src="{{member.avatar}}"
+    mode="aspectFill"
+  />
+  <text
+    wx:else
+    class="member-avatar__text"
+    style="font-size:{{fontSize}}rpx;"
+  >{{display}}</text>
+  <!-- 签到标记：绝对定位在头像右下角，带白色描边的绿色圆形 -->
+  <view wx:if="{{checkedIn}}" class="member-avatar__badge" style="width:{{size * 0.36}}rpx;height:{{size * 0.36}}rpx;">✓</view>
+</view>

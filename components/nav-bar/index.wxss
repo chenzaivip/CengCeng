@@ -1,0 +1,49 @@
+/* components/nav-bar/index.wxss —— 全站统一导航（透明底，透出页面顶部浅蓝渐变） */
+.fb-nav {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.fb-nav__bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fb-nav__title {
+  text-align: center;
+  font-size: 38rpx;
+  font-weight: 800;
+  color: #FFFFFF;
+  letter-spacing: 2rpx;
+  text-shadow: 0 2rpx 8rpx rgba(90, 140, 200, 0.35);
+}
+
+/* 返回按钮：左侧可点区域 */
+.fb-nav__back {
+  position: absolute;
+  left: 20rpx;
+  top: 0;
+  height: 100%;
+  width: 64rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fb-nav__back--hover {
+  opacity: 0.6;
+}
+
+/* 白色左向箭头（CSS 绘制） */
+.fb-nav__chevron {
+  width: 20rpx;
+  height: 20rpx;
+  border-left: 5rpx solid #FFFFFF;
+  border-bottom: 5rpx solid #FFFFFF;
+  transform: rotate(45deg);
+  margin-left: 8rpx;
+  border-radius: 2rpx;
+}

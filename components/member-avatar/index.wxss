@@ -1,0 +1,55 @@
+/* components/member-avatar/index.wxss */
+.member-avatar {
+  position: relative;
+  flex-shrink: 0;
+  border-radius: 50%;
+  overflow: visible;
+  background: linear-gradient(135deg, #CFE3FF, #9FC8F5);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 4rpx solid #FFFFFF;
+  box-shadow: 0 4rpx 10rpx rgba(91, 155, 255, 0.18);
+  box-sizing: border-box;
+}
+
+/* 男生：蓝色圆圈 */
+.member-avatar--male {
+  border-color: #3A86FF;
+  box-shadow: 0 4rpx 10rpx rgba(58, 134, 255, 0.28);
+}
+
+/* 女生：粉色圆圈 */
+.member-avatar--female {
+  border-color: #FF6FA5;
+  box-shadow: 0 4rpx 10rpx rgba(91, 155, 255, 0.28);
+}
+
+.member-avatar__img {
+  display: block;
+  border-radius: 50%;
+}
+
+.member-avatar__text {
+  line-height: 1;
+}
+
+/* 签到标记：绿色圆形 + 白色描边 + 白色对勾，绝对定位在头像右下角 */
+.member-avatar__badge {
+  position: absolute;
+  right: -2rpx;
+  bottom: -2rpx;
+  background: linear-gradient(135deg, #4EC97F, #2EA463);
+  border-radius: 50%;
+  color: #FFFFFF;
+  font-size: 16rpx;
+  font-weight: 700;
+  line-height: 1;
+  text-align: center;
+  border: 3rpx solid #FFFFFF;
+  box-shadow: 0 2rpx 6rpx rgba(46, 164, 99, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}

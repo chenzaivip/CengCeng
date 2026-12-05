@@ -1,0 +1,202 @@
+<view class="am-page">
+  <nav-bar title="报名管理"></nav-bar>
+  <!-- 加载失败 -->
+  <empty-state
+    wx:if="{{loadError}}"
+    icon="🐦"
+    title="名单加载失败"
+    desc="海鸥叼着名单飞丢了，再试一次吧～"
+    action-text="重新加载"
+    bind:action="onRetry"
+  ></empty-state>
+
+  <block wx:elif="{{activity}}">
+    <!-- 活动概要条 -->
+    <view class="am-header card">
+      <view class="am-header__cover">{{activity.cover}}</view>
+      <view class="am-header__info">
+        <view class="am-header__title ellipsis">{{activity.title}}</view>
+        <view class="am-header__meta">
+          <text class="am-header__type">{{typeText}}</text>
+          <text class="am-header__status am-header__status--{{activity.status}}">{{statusTextVal}}</text>
+          <text class="am-header__count">{{activity.joinedCount}}/{{activity.maxCount}} 人</text>
+        </view>
+        <view class="am-header__screenstats">
+          <block wx:if="{{isTeamBased}}">
+            <text class="screenstat screenstat--pending">组队中 {{activity.pendingCount}}</text>
+            <text class="screenstat screenstat--selected">组队成功 {{activity.matchedCount}}</text>
+            <text class="screenstat screenstat--rejected">组队失败 {{activity.failedCount}}</text>
+          </block>
+          <block wx:else>
+            <text class="screenstat screenstat--pending">待筛选 {{activity.pendingCount}}</text>
+            <text class="screenstat screenstat--selected">已入选 {{activity.selectedCount}}</text>
+            <text class="screenstat screenstat--rejected">未入选 {{activity.rejectedCount}}</text>
+          </block>
+          <view class="am-header__message" data-id="{{activity.id}}" bindtap="onMessageActivity">群发消息</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 组队制活动：已组建的小队（概览卡片，点击跳二级管理页） -->
+    <view wx:if="{{isTeamBased && teams.length > 0}}" class="am-teams card">
+      <view class="am-teams__title">已组建小队（{{teams.length}}） · 点卡片进入完整管理</view>
+      <view
+        wx:for="{{teams}}"
+        wx:key="id"
+        wx:for-item="team"
+        class="team-item team-item--compact"
+        data-teamid="{{team.id}}"
+        bindtap="onOpenTeamManage"
+        hover-class="team-item--hover"
+      >
+        <view class="team-item__head">
+          <view class="team-item__name">{{team.name}} · {{team.count}} 人</view>
+          <view class="team-item__loc-tag {{team.latitude && team.longitude ? 'team-item__loc-tag--on' : 'team-item__loc-tag--off'}}">
+            {{team.latitude && team.longitude ? '已定位' : '未定位'}}
+          </view>
+        </view>
+        <view wx:if="{{team.address}}" class="team-item__meta-row">{{team.address}}</view>
+        <view wx:if="{{team.code}}" class="team-item__meta-row">暗号：{{team.code}}</view>
+        <!-- 小队成员头像横排预览 -->
+        <view class="team-item__avatars">
+          <view wx:for="{{team.members}}" wx:key="id" wx:for-item="m" class="team-item__avatar">
+            <member-avatar member="{{m}}" size="{{56}}"></member-avatar>
+          </view>
+        </view>
+        <view class="team-item__arrow">进入管理 ›</view>
+      </view>
+    </view>
+
+    <!-- 创建小队（极简版） -->
+    <view wx:if="{{isTeamBased}}" class="am-team-create card">
+      <view class="am-team-create__head">
+        <text class="am-team-create__title">组建小队</text>
+        <view class="am-team-create__btn" bindtap="onOpenTeamForm">＋ 创建小队</view>
+      </view>
+      <view class="am-team-create__tip">选择 2 名及以上「组队中」的成员组建小队，建议每队 5-6 人。创建后可进入小队卡片补全地址、暗号、地图定位。</view>
+
+      <view wx:if="{{showTeamForm}}" class="team-form team-form--simple">
+        <view class="team-form__row">
+          <text class="team-form__label">小队名称</text>
+          <input class="team-form__input" placeholder="如：用餐小分队（可稍后改）" value="{{teamName}}" bindinput="onTeamNameInput" />
+        </view>
+        <view class="team-form__row team-form__row--column">
+          <text class="team-form__label">选择成员（已选 {{selectedIds.length}} 人）</text>
+          <block wx:for="{{members}}" wx:key="id">
+            <view wx:if="{{item.isPending}}" class="team-form__member {{selectedIds.indexOf(item.id) > -1 ? 'team-form__member--on' : ''}}" data-id="{{item.id}}" bindtap="onToggleSelect">
+              <text class="team-form__check">{{selectedIds.indexOf(item.id) > -1 ? '☑' : '☐'}}</text>
+              <member-avatar member="{{item}}" size="{{56}}"></member-avatar>
+              <view class="team-form__info">
+                <text class="team-form__name">{{item.nickname}}</text>
+                <text class="team-form__phone">{{item.phone ? '📱 ' + item.phone : '微信用户'}}</text>
+              </view>
+            </view>
+          </block>
+          <view wx:if="{{!hasPendingMembers}}" class="team-form__empty">暂无组队中的成员</view>
+        </view>
+        <view class="team-form__actions">
+          <view class="team-form__btn team-form__btn--cancel" bindtap="onCloseTeamForm">取消</view>
+          <view class="team-form__btn team-form__btn--ok {{creating ? 'is-disabled' : ''}}" bindtap="onCreateTeam">{{creating ? '创建中…' : '创建小队'}}</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 成员为空 -->
+    <empty-state
+      wx:if="{{loaded && members.length === 0}}"
+      icon="📭"
+      title="还没有人报名"
+      desc="活动发布后，报名的成员会出现在这里"
+    ></empty-state>
+
+    <!-- 成员列表 -->
+    <view
+      wx:for="{{members}}"
+      wx:key="id"
+      class="member-card card {{item.banned ? 'member-card--banned' : ''}} {{item.isRejected ? 'member-card--rejected' : ''}}"
+    >
+      <view class="member-card__body" data-id="{{item.id}}" bindtap="onTapMember" hover-class="member-card__body--hover">
+        <view class="member-card__order">No.{{item.order}}</view>
+        <member-avatar member="{{item}}" size="{{92}}"></member-avatar>
+        <view class="member-card__info">
+          <view class="member-card__name-row">
+            <text class="member-card__name ellipsis">{{item.nickname}}</text>
+            <view class="screen-badge screen-badge--{{item.signupStatus}}">{{item.signupStatusText}}</view>
+            <view wx:if="{{item.role === 'admin' || item.role === 'super'}}" class="mini-badge mini-badge--admin">管理员</view>
+            <view wx:if="{{item.banned}}" class="mini-badge mini-badge--banned">已封禁</view>
+          </view>
+          <view class="member-card__account">{{item.accountText}}</view>
+          <view class="member-card__bio ellipsis-2">{{item.bio || '这个人很神秘，什么都没有留下～'}}</view>
+          <view class="member-card__tags ellipsis">偏好：{{item.tagText}}</view>
+          <view wx:if="{{item.hasSignupInfo}}" class="signup-detail">
+            <view class="signup-detail__row">
+              <text class="signup-detail__label">可参与位置</text>
+              <text class="signup-detail__val">{{item.signupInfo.locText}}</text>
+            </view>
+            <view class="signup-detail__row">
+              <text class="signup-detail__label">期望餐费</text>
+              <text class="signup-detail__val">{{item.signupInfo.priceText}}</text>
+            </view>
+            <view class="signup-detail__row {{item.signupInfo.hasRemark ? '' : 'signup-detail__row--last'}}">
+              <text class="signup-detail__label">忌口</text>
+              <text class="signup-detail__val">{{item.signupInfo.dietText}}</text>
+            </view>
+            <view wx:if="{{item.signupInfo.hasRemark}}" class="signup-detail__row signup-detail__row--last">
+              <text class="signup-detail__label">备注</text>
+              <text class="signup-detail__val">{{item.signupInfo.remarkText}}</text>
+            </view>
+          </view>
+          <view wx:if="{{item.hasCheckin}}" class="checkin-detail">
+            <view class="checkin-detail__row">
+              <text class="checkin-detail__label">签到时间</text>
+              <text class="checkin-detail__val">{{item.checkinText}}</text>
+              <text wx:if="{{item.checkinForced}}" class="checkin-detail__forced">⚠️ 强制签到</text>
+            </view>
+            <view class="checkin-detail__row checkin-detail__row--last">
+              <text class="checkin-detail__label">签到坐标</text>
+              <text class="checkin-detail__val">{{item.checkinLocText}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+      <view class="member-card__screen">
+        <block wx:if="{{isTeamBased}}">
+          <block wx:if="{{item.isPending}}">
+            <view class="screen-btn screen-btn--fail" data-id="{{item.id}}" bindtap="onFailMember">× 组队失败</view>
+          </block>
+          <block wx:elif="{{item.isMatched}}">
+            <view class="screen-btn screen-btn--pending" data-id="{{item.id}}" bindtap="onResetMember">↻ 重置待组队</view>
+            <text class="member-card__team-tag">🏷️ {{item.teamName}}</text>
+          </block>
+          <block wx:elif="{{item.isFailed}}">
+            <view class="screen-btn screen-btn--pending" data-id="{{item.id}}" bindtap="onResetMember">↻ 重置待组队</view>
+          </block>
+        </block>
+        <block wx:else>
+          <block wx:if="{{item.isPending}}">
+            <view class="screen-btn screen-btn--select" data-id="{{item.id}}" data-status="selected" bindtap="onScreen">✓ 入选</view>
+            <view class="screen-btn screen-btn--reject" data-id="{{item.id}}" data-status="rejected" bindtap="onScreen">× 未入选</view>
+          </block>
+          <block wx:elif="{{item.isSelected}}">
+            <view class="screen-btn screen-btn--reject" data-id="{{item.id}}" data-status="rejected" bindtap="onScreen">改为未入选</view>
+            <view class="screen-btn screen-btn--pending" data-id="{{item.id}}" data-status="pending" bindtap="onScreen">重置待筛选</view>
+          </block>
+          <block wx:elif="{{item.isRejected}}">
+            <view class="screen-btn screen-btn--select" data-id="{{item.id}}" data-status="selected" bindtap="onScreen">↻ 恢复入选</view>
+            <view class="screen-btn screen-btn--pending" data-id="{{item.id}}" data-status="pending" bindtap="onScreen">重置待筛选</view>
+          </block>
+        </block>
+      </view>
+      <view class="member-card__actions">
+        <view class="member-card__edit" data-id="{{item.id}}" bindtap="onTapMember">查看 / 修改资料</view>
+        <view class="member-card__remove" data-id="{{item.id}}" bindtap="onRemove">取消报名</view>
+        <block wx:if="{{item.hasCheckin}}">
+          <view class="member-card__checkin-btn member-card__checkin-btn--cancel" data-id="{{item.id}}" bindtap="onUncheckin">取消签到</view>
+        </block>
+        <block wx:else>
+          <view class="member-card__checkin-btn member-card__checkin-btn--ok" data-id="{{item.id}}" bindtap="onManualCheckin">手动签到</view>
+        </block>
+      </view>
+    </view>
+  </block>
+</view>

@@ -1,0 +1,230 @@
+/* pages/admin-users/admin-users.wxss */
+.au-page {
+  min-height: 100vh;
+  box-sizing: border-box;
+  background:
+    linear-gradient(180deg,
+      #A8D2F8 0rpx,
+      #BBDFFE 120rpx,
+      #D9EBFD 205rpx,
+      #EDF4FA 268rpx,
+      rgba(252, 250, 245, 0) 340rpx),
+    #FCFAF5;
+  padding: 0 28rpx 60rpx;
+}
+
+/* ===== 顶部搜索框 ===== */
+.au-search {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  padding: 16rpx 20rpx;
+  margin-bottom: 20rpx;
+}
+.au-search__ico {
+  width: 40rpx;
+  height: 40rpx;
+  line-height: 40rpx;
+  text-align: center;
+  font-size: 22rpx;
+  font-weight: 700;
+  color: #FFFFFF;
+  background: #5B9BFF;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.au-search__input {
+  flex: 1;
+  height: 60rpx;
+  font-size: 26rpx;
+  color: #1E2A3A;
+}
+.au-search__ph { color: #B5BFCB; }
+.au-search__clear {
+  width: 36rpx;
+  height: 36rpx;
+  line-height: 34rpx;
+  text-align: center;
+  border-radius: 50%;
+  background: #E0EAF5;
+  color: #6B7280;
+  font-size: 24rpx;
+  flex-shrink: 0;
+}
+.au-search__hint {
+  font-size: 22rpx;
+  color: #9AA8B8;
+  flex-shrink: 0;
+}
+
+
+/* ===== 面板头部 ===== */
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4rpx 8rpx 20rpx;
+}
+.panel-head__count {
+  font-size: 25rpx;
+  color: #7A88A0;
+}
+
+/* ===== 通用小徽章 ===== */
+.badge {
+  display: inline-block;
+  height: 38rpx;
+  line-height: 38rpx;
+  padding: 0 16rpx;
+  border-radius: 20rpx;
+  font-size: 21rpx;
+  font-weight: 600;
+  margin-right: 12rpx;
+}
+.badge--user {
+  background: #E8F1FF;
+  color: #5B9BFF;
+}
+.badge--admin {
+  background: linear-gradient(135deg, #7FC4FF, #5B9BFF);
+  color: #FFFFFF;
+}
+.badge--banned {
+  background: #FDECEC;
+  color: #E04A4A;
+}
+
+/* ===== 用户管理卡片 ===== */
+.user-manage {
+  margin-bottom: 24rpx;
+}
+.user-manage--banned {
+  opacity: 0.85;
+  background: #F7FAFF;
+}
+.user-manage__top {
+  display: flex;
+}
+.user-manage__info {
+  flex: 1;
+  min-width: 0;
+  margin-left: 24rpx;
+}
+.user-manage__name-row {
+  display: flex;
+  align-items: center;
+}
+.user-manage__name {
+  max-width: 240rpx;
+  font-size: 31rpx;
+  font-weight: 700;
+  color: #3D4A60;
+}
+.user-manage__account {
+  margin-top: 8rpx;
+  font-size: 23rpx;
+  color: #9AA8B8;
+}
+.user-manage__bio {
+  margin-top: 8rpx;
+  font-size: 24rpx;
+  color: #7A88A0;
+  line-height: 1.5;
+}
+
+.user-manage__tags {
+  margin-top: 8rpx;
+  font-size: 23rpx;
+  color: #5B9BFF;
+}
+
+.user-manage__actions {
+  display: flex;
+  align-items: center;
+  margin-top: 20rpx;
+  padding-top: 20rpx;
+  border-top: 2rpx solid rgba(180,210,245,0.3);
+}
+
+/* 操作按钮三等分自适应，保证 2~3 个按钮时文字始终同一行 */
+.user-manage__actions .act-btn {
+  flex: 1;
+  min-width: 0;
+  height: 64rpx;
+  line-height: 64rpx;
+  margin-left: 16rpx;
+  padding: 0 12rpx;
+  font-size: 24rpx;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+.user-manage__actions .act-btn:first-child {
+  margin-left: 0;
+}
+
+.user-manage__protected {
+  flex-shrink: 0;
+  margin-left: 20rpx;
+  font-size: 22rpx;
+  color: #B5C0D0;
+}
+
+/* ===== 按钮 ===== */
+.act-btn {
+  height: 64rpx;
+  line-height: 64rpx;
+  padding: 0 40rpx;
+  border-radius: 40rpx;
+  font-size: 26rpx;
+  font-weight: 600;
+  margin-left: 20rpx;
+}
+.act-btn--edit {
+  background: #F0F6FF;
+  color: #5B9BFF;
+}
+.act-btn--message {
+  background: #F0F6FF;
+  color: #5B9BFF;
+}
+.act-btn--ban {
+  background: #FDECEC;
+  color: #E04A4A;
+}
+.act-btn--restore {
+  background: #E9F8EE;
+  color: #2EA463;
+}
+
+/* ===== 自画像问卷状态 ===== */
+.portrait-ok {
+  color: #2EA463;
+}
+.portrait-todo {
+  color: #5B9BFF;
+  font-weight: 600;
+}
+
+/* ===== 注册来源标记（管理员可见） ===== */
+.user-manage__source {
+  margin-top: 6rpx;
+  font-size: 23rpx;
+  color: #4A90D9;
+  background: #F0F6FF;
+  padding: 6rpx 14rpx;
+  border-radius: 8rpx;
+  display: inline-block;
+}
+
+/* ===== 管理员备注 ===== */
+.user-manage__note {
+  margin-top: 8rpx;
+  padding: 12rpx 16rpx;
+  font-size: 23rpx;
+  line-height: 1.5;
+  color: #7A88A0;
+  background: #F5F9FF;
+  border-radius: 12rpx;
+}

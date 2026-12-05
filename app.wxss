@@ -1,0 +1,204 @@
+/* app.wxss —— 全局样式与设计令牌（Design Tokens） */
+/* 主题：浅天蓝→淡奶白渐变 + 毛玻璃霓虹卡片风格，与首页/消息页一致 */
+
+page {
+  /* ===== 颜色令牌 ===== */
+  --color-primary: #5B9BFF;        /* 主色：天蓝 */
+  --color-primary-light: #7FC4FF;  /* 辅助色：浅蓝 */
+  --color-bg: #E8F3FF;             /* 全局背景 */
+  --color-accent: #FF8C69;         /* 强调色：珊瑚橙粉 */
+  --color-accent-light: #DDEBFF;   /* 强调浅底 */
+  --color-card: rgba(255,255,255,0.7); /* 卡片底色（毛玻璃） */
+  --color-text: #3D4A60;           /* 主文字色 */
+  --color-text-sub: #7A88A0;       /* 次要文字 */
+  --color-text-light: #9AA8B8;     /* 弱化文字 */
+  --color-border: rgba(255,255,255,0.7); /* 描边色 */
+
+  /* ===== 圆角令牌 ===== */
+  --radius-card: 24rpx;
+  --radius-btn: 48rpx;
+  --radius-sm: 12rpx;
+
+  /* ===== 间距令牌 ===== */
+  --space-xs: 12rpx;
+  --space-sm: 20rpx;
+  --space-md: 32rpx;
+  --space-lg: 48rpx;
+
+  /* ===== 字号令牌 ===== */
+  --font-xs: 22rpx;
+  --font-sm: 26rpx;
+  --font-md: 28rpx;
+  --font-lg: 32rpx;
+  --font-xl: 38rpx;
+  --font-xxl: 46rpx;
+
+  background: #FCFAF5;
+  color: var(--color-text);
+  font-size: var(--font-md);
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+
+/* ===== 全站统一页面外壳：顶部浅蓝 5 段渐隐 → 奶油白（与首页/消息页/我的页一致） ===== */
+.page-shell {
+  position: relative;
+  min-height: 100vh;
+  box-sizing: border-box;
+  background:
+    linear-gradient(180deg,
+      #A8D2F8 0rpx,
+      #BBDFFE 120rpx,
+      #D9EBFD 205rpx,
+      #EDF4FA 268rpx,
+      rgba(252, 250, 245, 0) 340rpx),
+    #FCFAF5;
+}
+
+/* ===== 公共布局 ===== */
+.page-wrap {
+  padding: 24rpx 28rpx;
+  box-sizing: border-box;
+}
+
+.card {
+  background: var(--color-card);
+  backdrop-filter: blur(18rpx);
+  -webkit-backdrop-filter: blur(18rpx);
+  border-radius: var(--radius-card);
+  border: 2rpx solid rgba(255, 255, 255, 0.7);
+  box-shadow:
+    0 0 0 1rpx rgba(255, 255, 255, 0.4),
+    0 0 22rpx rgba(150, 200, 255, 0.35),
+    0 10rpx 24rpx rgba(80, 130, 180, 0.12);
+  padding: 28rpx;
+  box-sizing: border-box;
+}
+
+.card + .card {
+  margin-top: 24rpx;
+}
+
+/* ===== 文字辅助类 ===== */
+.text-sub {
+  color: var(--color-text-sub);
+  font-size: var(--font-sm);
+}
+
+.text-light {
+  color: var(--color-text-light);
+  font-size: var(--font-xs);
+}
+
+.ellipsis {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.ellipsis-2 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+/* ===== 按钮 ===== */
+.fb-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 88rpx;
+  border-radius: var(--radius-btn);
+  font-size: 32rpx;
+  font-weight: 600;
+  border: none;
+  padding: 0;
+  line-height: 1;
+}
+
+.fb-btn::after {
+  border: none;
+}
+
+.fb-btn--primary {
+  background: linear-gradient(135deg, #7FC4FF 0%, #5B9BFF 100%);
+  color: #FFFFFF;
+  box-shadow: 0 0 18rpx rgba(91, 155, 255, 0.45), 0 10rpx 20rpx rgba(91, 155, 255, 0.25);
+}
+
+.fb-btn--accent {
+  background: linear-gradient(135deg, #7FC4FF 0%, #6B8FFF 100%);
+  color: #FFFFFF;
+  box-shadow: 0 0 18rpx rgba(91, 155, 255, 0.45), 0 10rpx 20rpx rgba(91, 135, 255, 0.25);
+}
+
+/* 警示按钮（禁止报名等危险操作） */
+.fb-btn--warn {
+  background: #FDECEC;
+  color: #E04A4A;
+  box-shadow: 0 8rpx 18rpx rgba(224, 74, 74, 0.16);
+}
+
+.fb-btn--plain {
+  background: rgba(255, 255, 255, 0.6);
+  color: var(--color-primary);
+  border: 2rpx solid rgba(255, 255, 255, 0.8);
+}
+
+.fb-btn--disabled {
+  background: #D8E2F0 !important;
+  color: #FFFFFF !important;
+  box-shadow: none !important;
+}
+
+.fb-btn--block {
+  width: 100%;
+}
+
+/* ===== 进度条 ===== */
+.progress {
+  height: 14rpx;
+  border-radius: 14rpx;
+  background: rgba(180, 210, 245, 0.4);
+  overflow: hidden;
+}
+
+.progress__inner {
+  height: 100%;
+  border-radius: 14rpx;
+  background: linear-gradient(90deg, #7FC4FF, #5B9BFF);
+  transition: width 0.3s ease;
+}
+
+.progress__inner--full {
+  background: linear-gradient(90deg, #7FC4FF, #5B9BFF);
+}
+
+/* ===== 分区标题 ===== */
+.section-title {
+  display: flex;
+  align-items: center;
+  font-size: var(--font-lg);
+  font-weight: 700;
+  margin: 32rpx 4rpx 20rpx;
+  color: var(--color-text);
+}
+
+.section-title::before {
+  content: '';
+  display: inline-block;
+  width: 10rpx;
+  height: 32rpx;
+  border-radius: 6rpx;
+  background: linear-gradient(180deg, #7FC4FF, #5B9BFF);
+  margin-right: 16rpx;
+  box-shadow: 0 0 10rpx rgba(91, 155, 255, 0.5);
+}
+
+/* 列表底部状态 */
+.list-footer {
+  text-align: center;
+  color: var(--color-text-light);
+  font-size: var(--font-xs);
+  padding: 28rpx 0 40rpx;
+}

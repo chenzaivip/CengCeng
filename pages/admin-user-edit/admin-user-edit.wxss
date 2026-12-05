@@ -1,0 +1,464 @@
+/* pages/admin-user-edit/admin-user-edit.wxss */
+.ue-page {
+  min-height: 100vh;
+  box-sizing: border-box;
+  background:
+    linear-gradient(180deg,
+      #A8D2F8 0rpx,
+      #BBDFFE 120rpx,
+      #D9EBFD 205rpx,
+      #EDF4FA 268rpx,
+      rgba(252, 250, 245, 0) 340rpx),
+    #FCFAF5;
+  padding: 0 28rpx 200rpx;
+}
+
+.ue-card {
+  margin-bottom: 24rpx;
+}
+
+.ue-title {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #3D4A60;
+  margin-bottom: 12rpx;
+}
+
+/* ===== 只读账号信息 ===== */
+.ue-info-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22rpx 0;
+  border-bottom: 2rpx solid rgba(180,210,245,0.3);
+}
+
+.ue-info-row--last {
+  border-bottom: none;
+}
+
+.ue-info-row__label {
+  font-size: 26rpx;
+  color: #7A88A0;
+  flex-shrink: 0;
+}
+
+.ue-info-row__value {
+  font-size: 26rpx;
+  color: #3D4A60;
+  font-weight: 600;
+  text-align: right;
+  word-break: break-all;
+  margin-left: 24rpx;
+}
+
+.ue-info-row__value--todo {
+  color: #5B9BFF;
+}
+
+.ue-badges {
+  display: flex;
+}
+
+.ue-badge {
+  font-size: 21rpx;
+  font-weight: 600;
+  border-radius: 18rpx;
+  padding: 4rpx 16rpx;
+  margin-left: 12rpx;
+}
+
+.ue-badge--user {
+  background: #E8F1FF;
+  color: #5B9BFF;
+}
+
+.ue-badge--admin {
+  background: linear-gradient(135deg, #7FC4FF, #5B9BFF);
+  color: #FFFFFF;
+}
+
+.ue-badge--banned {
+  background: #FDECEC;
+  color: #E04A4A;
+}
+
+/* ===== 注册来源展示（管理员可见） ===== */
+.ue-source-box {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  flex: 1;
+  min-width: 0;
+}
+.ue-source-label {
+  font-size: 26rpx;
+  color: #2A2D34;
+  font-weight: 500;
+}
+.ue-source-code {
+  font-size: 21rpx;
+  color: #4A90D9;
+  font-family: Menlo, Consolas, monospace;
+  margin-top: 2rpx;
+}
+.ue-source-time {
+  font-size: 21rpx;
+  color: #8A8F98;
+  margin-top: 2rpx;
+}
+
+/* ===== 表单 ===== */
+.ue-row {
+  display: flex;
+  align-items: center;
+  padding: 22rpx 0;
+  border-bottom: 2rpx solid rgba(180,210,245,0.3);
+}
+
+.ue-row:last-child {
+  border-bottom: none;
+}
+
+.ue-row--column {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.ue-label {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #3D4A60;
+}
+
+.ue-label__hint {
+  font-size: 22rpx;
+  font-weight: 400;
+  color: #9AA8B8;
+}
+
+.ue-row--column .ue-label {
+  margin-bottom: 16rpx;
+}
+
+.ue-required {
+  color: #5B9BFF;
+  margin-left: 6rpx;
+}
+
+.ue-input {
+  height: 84rpx;
+  background: #F5F9FF;
+  border: 2rpx solid #E4EDF8;
+  border-radius: 18rpx;
+  padding: 0 24rpx;
+  font-size: 27rpx;
+  color: #3D4A60;
+  box-sizing: border-box;
+}
+
+.ue-ph {
+  color: #B5C0D0;
+}
+
+.ue-textarea {
+  width: 100%;
+  min-height: 96rpx;
+  background: #F5F9FF;
+  border: 2rpx solid #E4EDF8;
+  border-radius: 18rpx;
+  padding: 20rpx 24rpx;
+  font-size: 27rpx;
+  color: #3D4A60;
+  line-height: 1.6;
+  box-sizing: border-box;
+}
+
+/* 头像 */
+.ue-avatar-line {
+  display: flex;
+  align-items: center;
+  margin-bottom: 18rpx;
+}
+
+.ue-avatar-pickbtn {
+  margin-left: 28rpx;
+  padding: 12rpx 36rpx;
+  border-radius: 40rpx;
+  background: #F0F6FF;
+  color: #5B9BFF;
+  font-size: 25rpx;
+  font-weight: 600;
+}
+
+.ue-avatar-options {
+  white-space: nowrap;
+}
+
+.ue-avatar-opt {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  font-size: 40rpx;
+  background: #F5F9FF;
+  border: 2rpx solid #E4EDF8;
+  margin-right: 14rpx;
+  box-sizing: border-box;
+}
+
+.ue-avatar-opt--active {
+  background: #F0F6FF;
+  border-color: #5B9BFF;
+  box-shadow: 0 6rpx 14rpx rgba(91, 155, 255, 0.25);
+}
+
+/* 标签 */
+.ue-preset {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.ue-tagpick {
+  padding: 10rpx 28rpx;
+  margin: 0 16rpx 16rpx 0;
+  border-radius: 36rpx;
+  font-size: 24rpx;
+  color: #4A5A72;
+  background: #F5F9FF;
+  border: 2rpx solid #DFE8F5;
+}
+
+.ue-tagpick--active {
+  background: linear-gradient(135deg, #7FC4FF, #5B9BFF);
+  border-color: transparent;
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+.ue-selected {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.ue-tagsel {
+  display: inline-flex;
+  align-items: center;
+  padding: 8rpx 20rpx;
+  margin: 0 14rpx 14rpx 0;
+  border-radius: 32rpx;
+  background: #F0F6FF;
+  color: #5B9BFF;
+  font-size: 23rpx;
+}
+
+.ue-tagsel__close {
+  margin-left: 10rpx;
+  font-size: 28rpx;
+  line-height: 1;
+}
+
+.ue-tagadd {
+  display: inline-flex;
+  align-items: center;
+  padding: 8rpx 22rpx;
+  margin-bottom: 14rpx;
+  border-radius: 32rpx;
+  border: 2rpx dashed #A8C8EC;
+  color: #5B9BFF;
+  font-size: 23rpx;
+}
+
+.ue-tagadd__plus {
+  font-size: 28rpx;
+  margin-right: 8rpx;
+  line-height: 1;
+}
+
+/* 底部操作 */
+.ue-footer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  padding: 18rpx 36rpx calc(18rpx + env(safe-area-inset-bottom));
+  background: rgba(240, 246, 255, 0.96);
+  box-shadow: 0 -6rpx 20rpx rgba(91, 155, 255, 0.10);
+}
+
+.ue-footer .fb-btn {
+  flex: 1;
+  height: 88rpx;
+  line-height: 1;
+  font-size: 28rpx;
+  padding: 0 16rpx;
+}
+
+.ue-footer__save {
+  margin-left: 20rpx;
+}
+
+.ue-footer__save--full {
+  flex: none;
+  width: 100%;
+  margin-left: 0;
+}
+
+/* ===== 信誉分 / 会员管理 ===== */
+.ue-credit-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16rpx 0 24rpx;
+}
+.ue-credit-label {
+  font-size: 27rpx;
+  color: #7A88A0;
+}
+.ue-credit-score {
+  font-size: 44rpx;
+  font-weight: 800;
+  color: #7A88A0;
+}
+.ue-credit-score--on {
+  color: #5B9BFF;
+}
+
+.ue-input--short {
+  flex: 1;
+  margin: 0 16rpx;
+}
+.ue-mini-btn {
+  flex-shrink: 0;
+  padding: 12rpx 28rpx;
+  border-radius: 24rpx;
+  background: linear-gradient(135deg, #7FC4FF, #5B9BFF);
+  color: #fff;
+  font-size: 26rpx;
+  font-weight: 600;
+}
+.ue-mini-btn--block {
+  margin-top: 20rpx;
+  text-align: center;
+}
+.ue-mini-btn--danger {
+  background: linear-gradient(135deg, #FF8A8A, #E74C3C);
+}
+
+.ue-vip-types {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 12rpx;
+}
+.ue-vip-chip {
+  padding: 12rpx 28rpx;
+  margin: 0 12rpx 12rpx 0;
+  border-radius: 24rpx;
+  background: rgba(255,255,255,0.5);
+  color: #7A88A0;
+  font-size: 26rpx;
+}
+.ue-vip-chip--active {
+  background: linear-gradient(135deg, #7FC4FF, #5B9BFF);
+  color: #fff;
+}
+
+.ue-picker {
+  flex: 1;
+  margin-right: 16rpx;
+  padding: 16rpx 20rpx;
+  background: #F5F9FF;
+  border-radius: 12rpx;
+  font-size: 27rpx;
+  color: #3D4A60;
+  text-align: center;
+}
+
+.ue-divider {
+  height: 2rpx;
+  background: rgba(180,210,245,0.3);
+  margin: 28rpx 0;
+}
+
+/* ===== 自画像问卷详情（只读） ===== */
+.ue-portrait-row {
+  padding: 16rpx 0;
+  border-bottom: 2rpx dashed rgba(180,210,245,0.3);
+}
+.ue-portrait-row:last-child {
+  border-bottom: none;
+}
+.ue-portrait-row__q {
+  display: flex;
+  align-items: center;
+}
+.ue-portrait-row__no {
+  min-width: 36rpx;
+  height: 36rpx;
+  line-height: 36rpx;
+  text-align: center;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #7FC4FF, #5B9BFF);
+  color: #FFFFFF;
+  font-size: 20rpx;
+  font-weight: 700;
+  margin-right: 12rpx;
+  flex-shrink: 0;
+}
+.ue-portrait-row__title {
+  font-size: 26rpx;
+  font-weight: 700;
+  color: #3D4A60;
+}
+.ue-portrait-row__a {
+  margin-top: 8rpx;
+  padding-left: 48rpx;
+  font-size: 25rpx;
+  color: #7A88A0;
+  line-height: 1.5;
+}
+
+/* ===== 学生认证管理 ===== */
+.ue-cert-score--approved {
+  color: #34C759;
+}
+.ue-cert-score--pending {
+  color: #F5A623;
+}
+.ue-cert-score--rejected {
+  color: #E74C3C;
+}
+.ue-cert-score--none {
+  color: #7A88A0;
+}
+.ue-cert-img-wrap {
+  margin-top: 20rpx;
+}
+.ue-cert-img {
+  width: 100%;
+  height: 360rpx;
+  border-radius: 16rpx;
+  background: #F5F8FD;
+  border: 2rpx solid rgba(180, 210, 245, 0.4);
+}
+.ue-cert-img-tip {
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  color: #9AA8BE;
+  text-align: center;
+}
+.ue-cert-reason {
+  margin-top: 16rpx;
+  padding: 16rpx 20rpx;
+  border-radius: 12rpx;
+  background: #FFF1F0;
+  color: #D06060;
+  font-size: 24rpx;
+  line-height: 1.5;
+}
+.ue-cert-actions {
+  margin-top: 24rpx;
+}

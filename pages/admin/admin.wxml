@@ -1,0 +1,80 @@
+<view class="admin-page">
+  <nav-bar title="管理员后台"></nav-bar>
+  <!-- 无权限时仅展示提示（页面会自动返回） -->
+  <empty-state
+    wx:if="{{!isAdmin}}"
+    icon="🔒"
+    title="无管理员权限"
+    desc="该页面仅对管理员开放，正在返回首页…"
+  ></empty-state>
+
+  <block wx:else>
+    <!-- 一级入口：活动管理 / 用户管理 -->
+    <view class="admin-section">
+      <view class="admin-section__item" bindtap="onActivities">
+        <view class="admin-section__icon">🎫</view>
+        <view class="admin-section__body">
+          <view class="admin-section__title">活动管理</view>
+          <view class="admin-section__desc">创建 / 修改 / 删除活动，查看报名情况</view>
+        </view>
+        <view class="admin-section__arrow">›</view>
+      </view>
+      <view class="admin-section__item" bindtap="onUsers">
+        <view class="admin-section__icon">👤</view>
+        <view class="admin-section__body">
+          <view class="admin-section__title">用户管理</view>
+          <view class="admin-section__desc">查看用户资料，封禁 / 恢复报名资格</view>
+        </view>
+        <view class="admin-section__arrow">›</view>
+      </view>
+    </view>
+
+    <!-- 快捷工具入口 -->
+    <view class="admin-quick">
+      <view class="admin-quick__item" bindtap="onVipCards">
+        <view class="admin-quick__icon">🎟️</view>
+        <view class="admin-quick__text">卡密管理</view>
+      </view>
+      <view class="admin-quick__item" bindtap="onBanners">
+        <view class="admin-quick__icon">🖼️</view>
+        <view class="admin-quick__text">Banner 管理</view>
+      </view>
+      <view class="admin-quick__item" bindtap="onPintuan">
+        <view class="admin-quick__icon">🧩</view>
+        <view class="admin-quick__text">拼团板块</view>
+      </view>
+      <view class="admin-quick__item" bindtap="onShareConfigs">
+        <view class="admin-quick__icon">📤</view>
+        <view class="admin-quick__text">分享配置</view>
+      </view>
+      <view class="admin-quick__item" bindtap="onSourceCodes">
+        <view class="admin-quick__icon">🔗</view>
+        <view class="admin-quick__text">来源码管理</view>
+      </view>
+      <view class="admin-quick__item" bindtap="onPayments">
+        <view class="admin-quick__icon">💰</view>
+        <view class="admin-quick__text">付费管理</view>
+      </view>
+      <!-- 操作日志：仅审计员可见（超级管理员 / 受保护特殊账号） -->
+      <view wx:if="{{canAudit}}" class="admin-quick__item" bindtap="onAuditLogs">
+        <view class="admin-quick__icon">📋</view>
+        <view class="admin-quick__text">操作日志</view>
+      </view>
+      <!-- 数据清理中心：仅超级管理员 / 审计员可见 -->
+      <view wx:if="{{isSuper || canAudit}}" class="admin-quick__item" bindtap="onOrphanCleanup">
+        <view class="admin-quick__icon">🧹</view>
+        <view class="admin-quick__text">数据清理</view>
+      </view>
+      <view class="admin-quick__item" bindtap="onStudentCerts">
+        <view class="admin-quick__icon">🎓</view>
+        <view class="admin-quick__text">学生认证</view>
+        <view wx:if="{{pendingCertCount > 0}}" class="admin-quick__badge">{{pendingCertCount}}</view>
+      </view>
+      <!-- 账号管理：仅超级管理员可见 -->
+      <view wx:if="{{isSuper}}" class="admin-quick__item" bindtap="onAdminAccounts">
+        <view class="admin-quick__icon">👑</view>
+        <view class="admin-quick__text">账号管理</view>
+      </view>
+    </view>
+  </block>
+</view>

@@ -1,0 +1,117 @@
+<view class="am-msg-page">
+  <nav-bar title="发送站内消息"></nav-bar>
+  <!-- 加载失败 -->
+  <empty-state
+    wx:if="{{loadError}}"
+    icon="📭"
+    title="接收人信息加载失败"
+    desc="目标用户或活动可能已被删除，再试一次吧～"
+    action-text="重新加载"
+    bind:action="onRetry"
+  ></empty-state>
+
+  <block wx:elif="{{loaded}}">
+    <!-- ===== 接收人卡片 ===== -->
+    <view class="receiver-card card">
+      <view class="receiver-card__label">发送给</view>
+
+      <!-- 单个用户 -->
+      <view wx:if="{{target === 'user'}}" class="receiver-user">
+        <member-avatar member="{{receiver}}" size="{{88}}"></member-avatar>
+        <view class="receiver-user__info">
+          <view class="receiver-user__name ellipsis">{{receiver.nickname}}</view>
+          <view class="receiver-user__account">{{receiver.accountText}}</view>
+        </view>
+        <view class="receiver-card__count">1 人</view>
+      </view>
+
+      <!-- 小队内群发 -->
+      <view wx:elif="{{target === 'team'}}" class="receiver-activity">
+        <view class="receiver-activity__cover receiver-activity__cover--team">队</view>
+        <view class="receiver-activity__info">
+          <view class="receiver-activity__title ellipsis">小队「{{team.name}}」</view>
+          <view class="receiver-activity__names ellipsis">{{recipientNames}}</view>
+        </view>
+        <view class="receiver-card__count">{{recipientCount}} 人</view>
+      </view>
+
+      <!-- 某活动全部报名用户 -->
+      <view wx:else class="receiver-activity">
+        <view class="receiver-activity__cover">{{activity.cover}}</view>
+        <view class="receiver-activity__info">
+          <view class="receiver-activity__title ellipsis">{{activity.title}}</view>
+          <view class="receiver-activity__names ellipsis">{{recipientNames}}</view>
+        </view>
+        <view class="receiver-card__count">{{recipientCount}} 人</view>
+      </view>
+    </view>
+
+    <!-- ===== 消息表单 ===== -->
+    <view class="form-card card">
+      <!-- 消息类型 -->
+      <view class="m-field">
+        <text class="m-field__label">消息类型</text>
+        <view class="type-group">
+          <view
+            wx:for="{{typeOptions}}"
+            wx:key="value"
+            class="type-option {{item.active ? 'type-option--active' : ''}}"
+            data-value="{{item.value}}"
+            bindtap="onSelectType"
+          >{{item.label}}</view>
+        </view>
+      </view>
+
+      <!-- 标题 -->
+      <view class="m-field">
+        <text class="m-field__label">标题</text>
+        <input
+          class="m-field__input"
+          maxlength="{{titleMax}}"
+          placeholder="一句话说明消息主题，如：活动时间调整"
+          placeholder-class="m-field__ph"
+          value="{{title}}"
+          bindinput="onTitleInput"
+        />
+      </view>
+
+      <!-- 内容 -->
+      <view class="m-field">
+        <text class="m-field__label">内容</text>
+        <textarea
+          class="m-field__textarea"
+          maxlength="{{descMax}}"
+          placeholder="请输入要发送的消息内容，用户将在消息中心收到提醒…"
+          placeholder-class="m-field__ph"
+          value="{{desc}}"
+          bindinput="onDescInput"
+          auto-height
+        ></textarea>
+        <view class="m-field__counter">{{desc.length}}/{{descMax}}</view>
+      </view>
+
+      <!-- 图片（可选，最多 3 张） -->
+      <view class="m-field">
+        <text class="m-field__label">配图 <text class="m-field__hint">（可选，最多 3 张）</text></text>
+        <view class="image-grid">
+          <view wx:for="{{images}}" wx:key="*this" class="image-grid__item">
+            <image src="{{item}}" mode="aspectFill" class="image-grid__img"></image>
+            <view class="image-grid__del" data-index="{{index}}" bindtap="onRemoveImage">×</view>
+          </view>
+          <view wx:if="{{images.length < 3}}" class="image-grid__add" bindtap="onChooseImage">
+            <view class="image-grid__plus">+</view>
+            <view class="image-grid__add-text">添加图片</view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 发送按钮 -->
+    <button
+      class="fb-btn fb-btn--accent fb-btn--block submit-btn"
+      loading="{{sending}}"
+      bindtap="onSend"
+    >📨 发送站内消息</button>
+    <view class="submit-tip">发送后不可撤回，对方登录后即可在「消息」页查看</view>
+  </block>
+</view>

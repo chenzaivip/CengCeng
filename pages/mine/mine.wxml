@@ -1,0 +1,161 @@
+<view class="mine-page">
+  <!-- 自定义导航头部：蓝色渐变底 + 居中白色"我的" -->
+  <view
+    class="nav"
+    style="padding-top: {{statusBarHeight}}px; height: {{navBarHeight + statusBarHeight}}px;"
+  >
+    <view class="nav__title" style="height: {{navBarHeight}}px; line-height: {{navBarHeight}}px;">我的</view>
+  </view>
+
+  <!-- ===== 顶部个人信息区 ===== -->
+  <view class="profile-header">
+    <!-- 已登录 -->
+    <block wx:if="{{isLogin}}">
+      <view class="profile-header__top">
+        <member-avatar class="profile-header__avatar" member="{{user}}" size="{{128}}"></member-avatar>
+        <view class="profile-header__info">
+          <view class="profile-header__name-row">
+            <view class="profile-header__name">{{user.nickname || '未命名食客'}}</view>
+            <view class="profile-header__stu {{user.studentCertStatus === 'approved' ? '' : user.studentCertStatus === 'pending' ? 'profile-header__stu--pending' : 'profile-header__stu--off'}}" catchtap="goStudentVerify">🎓 {{user.studentCertStatus === 'approved' ? '学生已认证' : user.studentCertStatus === 'pending' ? '认证中' : '学生认证'}}</view>
+          </view>
+          <view class="profile-header__bio">{{user.bio || '这个人很神秘，什么都没有留下～'}}</view>
+        </view>
+        <view
+          wx:if="{{showVipEntry}}"
+          class="profile-header__vip {{hasMonthCard ? 'profile-header__vip--on' : 'profile-header__vip--off'}}"
+          bindtap="onTapVip"
+        >VIP</view>
+      </view>
+      <view class="profile-header__tags">
+        <block wx:if="{{user.tags && user.tags.length}}">
+          <fb-tag wx:for="{{user.tags}}" wx:key="*this" text="{{item}}" type="interest"></fb-tag>
+        </block>
+        <view wx:elif="{{!user.portraitDone}}" class="profile-header__no-tag" bindtap="goPortrait">还没有完成自画像问卷，点此填写</view>
+        <view wx:else class="profile-header__no-tag">自画像问卷已完成 ✓</view>
+      </view>
+    </block>
+
+    <!-- 未登录：登录引导 -->
+    <view wx:else class="login-guide" bindtap="goLogin" hover-class="login-guide--hover">
+      <view class="login-guide__avatar">
+        <image class="login-guide__avatar-img" src="/assets/brand/scene-welcome.png" mode="aspectFit"></image>
+      </view>
+      <view class="login-guide__text">
+        <view class="login-guide__title">登录 / 注册</view>
+        <view class="login-guide__desc">登录后查看我的活动、报名约饭</view>
+      </view>
+      <view class="login-guide__arrow">›</view>
+    </view>
+  </view>
+
+  <!-- ===== 信誉与权益状态 ===== -->
+  <view wx:if="{{isLogin}}" class="rights">
+    <view class="rights__item">
+      <view class="rights__value">{{user.creditScore}}</view>
+      <view class="rights__label">信誉分</view>
+    </view>
+    <view class="rights__divider"></view>
+    <view class="rights__item">
+      <view class="rights__value rights__value--card {{hasMonthCard ? '' : 'rights__value--off'}}">
+        {{hasMonthCard ? '生效中' : '未开通'}}
+      </view>
+      <view class="rights__label">月卡{{hasMonthCard ? (' · ' + cardExpireText) : ''}}</view>
+    </view>
+    <view class="rights__divider"></view>
+    <view class="rights__item">
+      <view class="rights__value {{user.freeUsed ? 'rights__value--off' : ''}}">
+        {{user.freeUsed ? '已使用' : '未使用'}}
+      </view>
+      <view class="rights__label">首次免费权益</view>
+    </view>
+  </view>
+
+  <!-- ===== 功能入口 ===== -->
+  <view class="menu card">
+    <!-- 管理员后台入口：仅管理员可见，进入时后台页会再次实时鉴权 -->
+    <view
+      wx:if="{{isLogin && isAdmin}}"
+      class="menu__item menu__item--admin"
+      data-action="admin"
+      bindtap="onMenuTap"
+      hover-class="menu__item--hover"
+    >
+      <text class="menu__ico">🛠️</text>
+      <text class="menu__name menu__name--admin">管理员后台</text>
+      <text class="menu__arrow">›</text>
+    </view>
+    <view class="menu__item" data-action="edit" bindtap="onMenuTap" hover-class="menu__item--hover">
+      <text class="menu__ico">📝</text>
+      <text class="menu__name">编辑资料</text>
+      <text class="menu__arrow">›</text>
+    </view>
+    <view class="menu__item" data-action="joined" bindtap="onMenuTap" hover-class="menu__item--hover">
+      <text class="menu__ico">🍽️</text>
+      <text class="menu__name">饭局记录</text>
+      <text class="menu__arrow">›</text>
+    </view>
+    <!-- 我发起的活动：仅管理员可见 -->
+    <view
+      wx:if="{{isAdmin}}"
+      class="menu__item"
+      data-action="created"
+      bindtap="onMenuTap"
+      hover-class="menu__item--hover"
+    >
+      <text class="menu__ico">🎫</text>
+      <text class="menu__name">我发起的活动</text>
+      <text class="menu__arrow">›</text>
+    </view>
+    <view class="menu__item menu__item--last" data-action="help" bindtap="onMenuTap" hover-class="menu__item--hover">
+      <text class="menu__ico">❓</text>
+      <text class="menu__name">帮助与服务</text>
+      <text class="menu__arrow">›</text>
+    </view>
+  </view>
+
+  <!-- ===== 活动记录（复用活动卡片组件） ===== -->
+  <block wx:if="{{isLogin}}">
+    <view class="record-tabs">
+      <view
+        class="record-tabs__item {{recordTab === 'joined' ? 'record-tabs__item--active' : ''}}"
+        data-tab="joined"
+        bindtap="onSwitchRecord"
+      >当前饭局</view>
+      <view
+        wx:if="{{isAdmin}}"
+        class="record-tabs__item {{recordTab === 'created' ? 'record-tabs__item--active' : ''}}"
+        data-tab="created"
+        bindtap="onSwitchRecord"
+      >我发起的</view>
+    </view>
+
+    <!-- 我参与的 -->
+    <view wx:if="{{recordTab === 'joined'}}" class="record-list">
+      <block wx:for="{{joined.list}}" wx:key="id">
+        <activity-card activity="{{item}}" hide-progress="{{true}}" data-id="{{item.id}}" bind:tap="onCardTap"></activity-card>
+      </block>
+      <empty-state
+        wx:if="{{joined.loaded && joined.list.length === 0}}"
+        image="/assets/brand/scene-no-activity.png"
+        title="还没有参与过活动"
+        desc="去首页挑个饭局，报名第一波活动吧～"
+      ></empty-state>
+    </view>
+
+    <!-- 我发起的（仅管理员） -->
+    <view wx:else class="record-list">
+      <block wx:for="{{created.list}}" wx:key="id">
+        <activity-card activity="{{item}}" hide-progress="{{true}}" data-id="{{item.id}}" bind:tap="onCardTap"></activity-card>
+      </block>
+      <empty-state
+        wx:if="{{created.loaded && created.list.length === 0}}"
+        icon="👑"
+        title="还没有发起过活动"
+        desc="发起一个饭局，你就是本局局长！"
+      ></empty-state>
+    </view>
+
+    <!-- 退出登录（演示切换账号用） -->
+    <view class="logout" bindtap="onLogout">退出登录</view>
+  </block>
+</view>

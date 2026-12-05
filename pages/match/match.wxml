@@ -1,0 +1,57 @@
+<view class="match-page">
+  <nav-bar title="智能匹配"></nav-bar>
+  <!-- 未登录引导 -->
+  <view wx:if="{{!loading && buddies.length === 0}}" class="login-guide card">
+    <view class="login-guide__icon">🧭</view>
+    <view class="login-guide__title">登录后开启活动匹配</view>
+    <view class="login-guide__desc">完善饮食偏好，为你推荐适合的活动</view>
+    <button class="fb-btn fb-btn--accent login-guide__btn" bindtap="onGoLogin">去登录</button>
+  </view>
+
+  <block wx:else>
+    <!-- ===== 活动报名者推荐 ===== -->
+    <view class="match-head">
+      <view>
+        <view class="match-head__title">为你推荐的活动报名者</view>
+        <view class="match-head__sub">基于你的饮食偏好与参与习惯</view>
+      </view>
+      <view class="change-btn" hover-class="change-btn--hover" bindtap="onChangeBatch">
+        <text class="change-btn__icon">🔄</text>换一批
+      </view>
+    </view>
+
+    <view class="buddy-grid">
+      <block wx:for="{{buddies}}" wx:key="id">
+        <view class="buddy-card card">
+          <view class="buddy-card__top">
+            <member-avatar member="{{item}}" size="{{96}}"></member-avatar>
+            <view class="buddy-card__match">
+              <view class="buddy-card__percent">{{item.matchPercent}}%</view>
+              <view class="buddy-card__match-label">偏好契合度</view>
+            </view>
+          </view>
+          <view class="buddy-card__name">{{item.nickname}}</view>
+          <view class="buddy-card__tags">
+            <block wx:if="{{item.sharedTags && item.sharedTags.length}}">
+              <text
+                wx:for="{{item.sharedTags}}"
+                wx:for-item="tag"
+                wx:key="*this"
+                class="buddy-tag buddy-tag--shared"
+              >{{tag}}</text>
+            </block>
+            <text wx:else class="buddy-tag buddy-tag--plain">偏好相近</text>
+          </view>
+        </view>
+      </block>
+    </view>
+
+    <!-- ===== 活动推荐 ===== -->
+    <view class="section-title">主题活动推荐</view>
+    <view class="act-list">
+      <block wx:for="{{activities}}" wx:key="id">
+        <activity-card activity="{{item}}" data-id="{{item.id}}" bind:tap="onCardTap"></activity-card>
+      </block>
+    </view>
+  </block>
+</view>

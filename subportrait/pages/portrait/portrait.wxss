@@ -1,0 +1,227 @@
+/* pages/portrait/portrait.wxss —— 自画像问卷（17 题 / 4 页） */
+.portrait {
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 0 32rpx 200rpx;
+  background:
+    linear-gradient(180deg,
+      #A8D2F8 0rpx,
+      #BBDFFE 120rpx,
+      #D9EBFD 205rpx,
+      #EDF4FA 268rpx,
+      rgba(252, 250, 245, 0) 340rpx),
+    #FCFAF5;
+}
+
+/* ===== 顶部标题与进度 ===== */
+.portrait__head {
+  margin-bottom: 28rpx;
+}
+.portrait__title {
+  font-size: 44rpx;
+  font-weight: 900;
+  color: #3D4A60;
+  letter-spacing: 2rpx;
+}
+.portrait__sub {
+  margin-top: 10rpx;
+  font-size: 24rpx;
+  color: #7A88A0;
+}
+.portrait__progress {
+  display: flex;
+  align-items: center;
+  margin-top: 20rpx;
+}
+.portrait__progress-bar {
+  flex: 1;
+  height: 12rpx;
+  border-radius: 8rpx;
+  background: rgba(255, 255, 255, 0.55);
+  overflow: hidden;
+}
+.portrait__progress-inner {
+  height: 100%;
+  border-radius: 8rpx;
+  background: linear-gradient(90deg, #7FC4FF, #5B9BFF);
+  transition: width 0.25s ease;
+}
+.portrait__progress-text {
+  margin-left: 18rpx;
+  font-size: 24rpx;
+  font-weight: 700;
+  color: #5B9BFF;
+}
+
+/* ===== 题目卡片 ===== */
+.q-card {
+  background: #FFFFFF;
+  border-radius: 28rpx;
+  padding: 28rpx 26rpx 30rpx;
+  margin-bottom: 24rpx;
+  box-shadow: 0 10rpx 22rpx rgba(91, 155, 255, 0.10);
+}
+.q-card__head {
+  display: flex;
+  align-items: center;
+}
+.q-card__no {
+  min-width: 40rpx;
+  height: 40rpx;
+  line-height: 40rpx;
+  text-align: center;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #7FC4FF, #5B9BFF);
+  color: #FFFFFF;
+  font-size: 22rpx;
+  font-weight: 700;
+  margin-right: 14rpx;
+  flex-shrink: 0;
+}
+.q-card__title {
+  font-size: 30rpx;
+  font-weight: 800;
+  color: #3D4A60;
+}
+.q-card__multi {
+  margin-left: auto;
+  font-size: 20rpx;
+  font-weight: 600;
+  color: #5B9BFF;
+  background: #F0F6FF;
+  border-radius: 18rpx;
+  padding: 4rpx 16rpx;
+  flex-shrink: 0;
+}
+.q-card__tip {
+  margin-top: 10rpx;
+  font-size: 22rpx;
+  color: #9AA8B8;
+}
+
+/* ===== MBTI 16 型人格网格（每行 2 个，共 8 行） ===== */
+.q-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  margin-top: 20rpx;
+}
+.q-mbti-grid {
+  box-sizing: border-box;
+  width: 48.5%;
+  border-radius: 18rpx;
+  border: 2rpx solid rgba(180,210,245,0.3);
+  background: #F5F9FF;
+  padding: 16rpx 16rpx 14rpx;
+  margin-bottom: 16rpx;
+}
+.q-mbti-grid__code {
+  display: inline-block;
+  font-size: 30rpx;
+  font-weight: 900;
+  color: #5B9BFF;
+}
+.q-mbti-grid__name {
+  display: inline-block;
+  margin-left: 8rpx;
+  font-size: 22rpx;
+  font-weight: 600;
+  color: #7A88A0;
+}
+.q-mbti-grid__desc {
+  margin-top: 6rpx;
+  font-size: 20rpx;
+  color: #7888A0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.q-mbti-grid--on {
+  border-color: #5B9BFF;
+  background: linear-gradient(160deg, #CFE3FF, #9FC8F5);
+  box-shadow: 0 8rpx 16rpx rgba(91, 155, 255, 0.22);
+}
+.q-mbti-grid--on .q-mbti-grid__code {
+  color: #4A8FE8;
+}
+
+/* ===== 标签选项（单选 / 多选） ===== */
+.q-tags {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 20rpx;
+}
+.q-tag {
+  font-size: 24rpx;
+  color: #4A5A72;
+  background: #F5F9FF;
+  border: 2rpx solid #DFE8F5;
+  border-radius: 32rpx;
+  padding: 12rpx 26rpx;
+  margin: 0 16rpx 16rpx 0;
+}
+.q-tag--on {
+  color: #FFFFFF;
+  background: linear-gradient(135deg, #7FC4FF, #5B9BFF);
+  border-color: transparent;
+  box-shadow: 0 6rpx 12rpx rgba(91, 155, 255, 0.25);
+}
+
+/* ===== 文本题 ===== */
+.q-textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 150rpx;
+  margin-top: 20rpx;
+  padding: 20rpx 22rpx;
+  font-size: 26rpx;
+  color: #3D4A60;
+  background: #F5F9FF;
+  border: 2rpx solid #DFE8F5;
+  border-radius: 18rpx;
+}
+
+/* ===== 底部操作（固定） ===== */
+.portrait__footer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  padding: 20rpx 32rpx calc(20rpx + env(safe-area-inset-bottom));
+  background: linear-gradient(180deg, rgba(240, 246, 255, 0), #F0F6FF 40%);
+  z-index: 10;
+}
+.portrait__prev {
+  flex: 1;
+  height: 92rpx;
+  line-height: 92rpx;
+  text-align: center;
+  border-radius: 46rpx;
+  background: #FFFFFF;
+  border: 2rpx solid #C3D8F0;
+  color: #5B9BFF;
+  font-size: 30rpx;
+  font-weight: 700;
+  margin-right: 20rpx;
+}
+.portrait__next {
+  flex: 1;
+  height: 92rpx;
+  line-height: 92rpx;
+  text-align: center;
+  border-radius: 46rpx;
+  background: linear-gradient(135deg, #7FC4FF, #5B9BFF);
+  color: #FFFFFF;
+  font-size: 32rpx;
+  font-weight: 800;
+  letter-spacing: 4rpx;
+  box-shadow: 0 12rpx 22rpx rgba(91, 155, 255, 0.32);
+}
+.portrait__next--half {
+  flex: 2;
+}
+.portrait__next--disabled {
+  background: linear-gradient(135deg, #C3D8F0, #A8C8EC);
+  box-shadow: none;
+}

@@ -1,0 +1,184 @@
+<view class="publish-page">
+  <nav-bar title="发布活动"></nav-bar>
+  <view class="form-tip card">📣 填写活动信息，邀请报名者一起开局吧</view>
+
+  <!-- ===== 基本信息 ===== -->
+  <view class="card form-card">
+    <view class="form-item">
+      <view class="form-item__label">活动标题<text class="form-item__required">*</text></view>
+      <input
+        class="form-input"
+        placeholder="如：周末牛油火锅局，就差你这双筷子"
+        maxlength="30"
+        value="{{form.title}}"
+        data-field="title"
+        bindinput="onInput"
+      />
+    </view>
+
+    <view class="form-item">
+      <view class="form-item__label">活动类别<text class="form-item__required">*</text></view>
+      <view class="chip-group">
+        <block wx:for="{{categories}}" wx:key="*this">
+          <view
+            class="pick-chip {{form.category === item ? 'pick-chip--active' : ''}}"
+            data-value="{{item}}"
+            bindtap="onSelectCategory"
+          >{{item}}</view>
+        </block>
+      </view>
+    </view>
+
+    <view class="form-item form-item--inline">
+      <view class="form-item__block form-item__block--time">
+        <view class="form-item__label">日期<text class="form-item__required">*</text></view>
+        <picker mode="date" value="{{form.date}}" start="{{form.date}}" bindchange="onDateChange">
+          <view class="form-picker">{{form.date}}</view>
+        </picker>
+      </view>
+      <view class="form-item__block form-item__block--time">
+        <view class="form-item__label">时间<text class="form-item__required">*</text></view>
+        <picker mode="time" value="{{form.time}}" bindchange="onTimeChange">
+          <view class="form-picker">{{form.time}}</view>
+        </picker>
+      </view>
+    </view>
+
+    <view class="form-item">
+      <view class="form-item__label">活动地点<text class="form-item__required">*</text></view>
+      <input
+        class="form-input"
+        placeholder="如：天河区 · 牛大佬老火锅（体育西店）"
+        maxlength="40"
+        value="{{form.location}}"
+        data-field="location"
+        bindinput="onInput"
+      />
+    </view>
+
+    <view class="form-item form-item--inline">
+      <view class="form-item__block form-item__block--count">
+        <view class="form-item__label">最小成团</view>
+        <input
+          class="form-input form-input--num"
+          type="number"
+          value="{{form.minCount}}"
+          data-field="minCount"
+          bindinput="onInput"
+        />
+      </view>
+      <view class="form-item__block form-item__block--count">
+        <view class="form-item__label">人数上限</view>
+        <input
+          class="form-input form-input--num"
+          type="number"
+          value="{{form.maxCount}}"
+          data-field="maxCount"
+          bindinput="onInput"
+        />
+      </view>
+    </view>
+
+    <view class="form-item">
+      <view class="form-item__label">氛围标签</view>
+      <input
+        class="form-input"
+        placeholder="用逗号分隔，如：轻松, 不尴尬, 探店"
+        maxlength="30"
+        value="{{form.themeTagsText}}"
+        data-field="themeTagsText"
+        bindinput="onInput"
+      />
+    </view>
+  </view>
+
+  <!-- ===== 费用设置 ===== -->
+  <view class="card form-card">
+    <view class="form-item">
+      <view class="form-item__label">费用方式</view>
+      <view class="chip-group">
+        <block wx:for="{{feeTypes}}" wx:key="value">
+          <view
+            class="pick-chip {{form.feeType === item.value ? 'pick-chip--active' : ''}}"
+            data-value="{{item.value}}"
+            bindtap="onSelectFee"
+          >{{item.label}}</view>
+        </block>
+      </view>
+    </view>
+    <view wx:if="{{form.feeType !== 'free'}}" class="form-item form-item--last">
+      <view class="form-item__label">{{form.feeType === 'aa' ? '预估人均（元）' : '固定人均（元）'}}</view>
+      <input
+        class="form-input form-input--num"
+        type="digit"
+        placeholder="如：68"
+        value="{{form.feeAmount}}"
+        data-field="feeAmount"
+        bindinput="onInput"
+      />
+    </view>
+  </view>
+
+  <!-- ===== 活动介绍 ===== -->
+  <view class="card form-card">
+    <view class="form-item form-item--last">
+      <view class="form-item__label">活动介绍</view>
+      <textarea
+        class="form-textarea"
+        placeholder="介绍一下活动安排与氛围，让报名者放心参与～"
+        maxlength="200"
+        value="{{form.desc}}"
+        data-field="desc"
+        bindinput="onInput"
+      ></textarea>
+    </view>
+  </view>
+
+  <!-- ===== 可选报名问卷 ===== -->
+  <view class="card form-card">
+    <view class="survey-title">报名问卷（选填，最多 2 题）</view>
+    <view class="form-item">
+      <input
+        class="form-input"
+        placeholder="问题 1，如：你的性格特质偏向？"
+        maxlength="30"
+        value="{{form.q1Label}}"
+        data-field="q1Label"
+        bindinput="onInput"
+      />
+      <input
+        class="form-input form-input--sub"
+        placeholder="选项用逗号分隔，如：E人,I人,看情况"
+        maxlength="50"
+        value="{{form.q1Options}}"
+        data-field="q1Options"
+        bindinput="onInput"
+      />
+    </view>
+    <view class="form-item form-item--last">
+      <input
+        class="form-input"
+        placeholder="问题 2（选填）"
+        maxlength="30"
+        value="{{form.q2Label}}"
+        data-field="q2Label"
+        bindinput="onInput"
+      />
+      <input
+        class="form-input form-input--sub"
+        placeholder="选项用逗号分隔"
+        maxlength="50"
+        value="{{form.q2Options}}"
+        data-field="q2Options"
+        bindinput="onInput"
+      />
+    </view>
+  </view>
+
+  <!-- ===== 发布按钮 ===== -->
+  <button
+    class="fb-btn fb-btn--accent fb-btn--block publish-btn"
+    loading="{{submitting}}"
+    bindtap="onPublish"
+  >发布活动</button>
+</view>

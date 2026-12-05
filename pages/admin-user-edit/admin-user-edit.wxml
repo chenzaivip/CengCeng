@@ -1,0 +1,317 @@
+<view class="ue-page">
+  <nav-bar title="用户资料"></nav-bar>
+  <block wx:if="{{loaded}}">
+    <!-- ===== 账号只读信息 ===== -->
+    <view class="ue-card card">
+      <view class="ue-title">账号信息</view>
+      <view class="ue-info-row">
+        <text class="ue-info-row__label">用户 ID</text>
+        <text class="ue-info-row__value">{{userId}}</text>
+      </view>
+      <view class="ue-info-row">
+        <text class="ue-info-row__label">注册方式</text>
+        <text class="ue-info-row__value">{{registerType}}</text>
+      </view>
+      <view class="ue-info-row">
+        <text class="ue-info-row__label">账号角色</text>
+        <view class="ue-badges">
+          <view class="ue-badge ue-badge--{{roleBadge}}">{{roleText}}</view>
+          <view wx:if="{{banned}}" class="ue-badge ue-badge--banned">已禁止报名</view>
+        </view>
+      </view>
+      <view class="ue-info-row">
+        <text class="ue-info-row__label">自画像问卷</text>
+        <text class="ue-info-row__value {{portraitDone ? '' : 'ue-info-row__value--todo'}}">{{portraitText}}</text>
+      </view>
+      <view wx:if="{{sourceLabel}}" class="ue-info-row">
+        <text class="ue-info-row__label">注册来源</text>
+        <view class="ue-source-box">
+          <text class="ue-source-label">{{sourceLabel}}</text>
+          <text wx:if="{{sourceCode}}" class="ue-source-code">code: {{sourceCode}}</text>
+          <text wx:if="{{sourceRegisteredAt}}" class="ue-source-time">{{sourceRegisteredAt}} 注册</text>
+        </view>
+      </view>
+      <view class="ue-info-row">
+        <text class="ue-info-row__label">社交心愿</text>
+        <text class="ue-info-row__value {{wishDone ? '' : 'ue-info-row__value--todo'}}">{{wishText}}</text>
+      </view>
+      <view class="ue-info-row">
+        <text class="ue-info-row__label">性别</text>
+        <text class="ue-info-row__value">{{genderText}}</text>
+      </view>
+      <view class="ue-info-row ue-info-row--last">
+        <text class="ue-info-row__label">登录密码</text>
+        <text class="ue-info-row__value">{{hasPassword ? '已设置' : '未设置'}}</text>
+      </view>
+    </view>
+
+    <!-- ===== 自画像问卷详情（只读，仅管理员可见） ===== -->
+    <view wx:if="{{portraitRows.length > 0}}" class="ue-card card">
+      <view class="ue-title">自画像问卷详情</view>
+      <block wx:for="{{portraitRows}}" wx:key="no">
+        <view class="ue-portrait-row">
+          <view class="ue-portrait-row__q">
+            <text class="ue-portrait-row__no">{{item.no}}</text>
+            <text class="ue-portrait-row__title">{{item.title}}</text>
+          </view>
+          <view class="ue-portrait-row__a">{{item.answerText}}</view>
+        </view>
+      </block>
+    </view>
+
+    <!-- ===== 社交心愿详情（只读，仅管理员可见） ===== -->
+    <view wx:if="{{wishDone}}" class="ue-card card">
+      <view class="ue-title">社交心愿详情</view>
+      <view class="ue-portrait-row">
+        <view class="ue-portrait-row__q">
+          <text class="ue-portrait-row__no">Q1</text>
+          <text class="ue-portrait-row__title">社交能量倾向</text>
+        </view>
+        <view class="ue-portrait-row__a">{{wishEnergyText || '未选择'}}</view>
+      </view>
+      <view class="ue-portrait-row">
+        <view class="ue-portrait-row__q">
+          <text class="ue-portrait-row__no">Q2</text>
+          <text class="ue-portrait-row__title">最核心的目的（可多选）</text>
+        </view>
+        <view class="ue-portrait-row__a">{{wishPurposesText || '未选择'}}</view>
+      </view>
+    </view>
+
+    <!-- ===== 可编辑资料 ===== -->
+    <view class="ue-card card">
+      <view class="ue-title">资料编辑</view>
+
+      <!-- 头像：emoji 选择 + 相册图片 -->
+      <view class="ue-row ue-row--column">
+        <text class="ue-label">头像</text>
+        <view class="ue-avatar-line">
+          <member-avatar member="{{ {avatar: avatar, nickname: nickname, gender: gender} }}" size="{{108}}"></member-avatar>
+          <view class="ue-avatar-pickbtn" bindtap="onChooseImage">从相册选择</view>
+        </view>
+        <scroll-view class="ue-avatar-options" scroll-x enhanced show-scrollbar="{{false}}">
+          <view
+            wx:for="{{avatarOptions}}"
+            wx:key="*this"
+            class="ue-avatar-opt {{avatar === item ? 'ue-avatar-opt--active' : ''}}"
+            data-avatar="{{item}}"
+            bindtap="onAvatarTap"
+          >{{item}}</view>
+        </scroll-view>
+      </view>
+
+      <!-- 昵称 -->
+      <view class="ue-row ue-row--column">
+        <text class="ue-label">昵称<text class="ue-required">*</text></text>
+        <input
+          class="ue-input"
+          placeholder="请填写昵称"
+          placeholder-class="ue-ph"
+          maxlength="16"
+          value="{{nickname}}"
+          bindinput="onNicknameInput"
+        />
+      </view>
+
+      <!-- 手机号 -->
+      <view class="ue-row ue-row--column">
+        <text class="ue-label">手机号</text>
+        <input
+          class="ue-input"
+          type="number"
+          maxlength="11"
+          placeholder="手机号注册账号必填"
+          placeholder-class="ue-ph"
+          value="{{phone}}"
+          bindinput="onPhoneInput"
+        />
+      </view>
+
+      <!-- 重置密码 -->
+      <view class="ue-row ue-row--column">
+        <text class="ue-label">重置密码</text>
+        <input
+          class="ue-input"
+          password
+          placeholder="留空则不修改，填写后将作为新密码（至少 6 位）"
+          placeholder-class="ue-ph"
+          maxlength="20"
+          value="{{password}}"
+          bindinput="onPasswordInput"
+        />
+      </view>
+
+      <!-- 个人简介 -->
+      <view class="ue-row ue-row--column">
+        <text class="ue-label">个人简介</text>
+        <textarea
+          class="ue-textarea"
+          placeholder="介绍一下这位报名者～"
+          placeholder-class="ue-ph"
+          maxlength="60"
+          value="{{bio}}"
+          bindinput="onBioInput"
+          auto-height
+        ></textarea>
+      </view>
+
+      <!-- 管理员备注（仅管理员可见） -->
+      <view class="ue-row ue-row--column">
+        <text class="ue-label">管理员备注<text class="ue-label__hint">（仅管理员可见）</text></text>
+        <textarea
+          class="ue-textarea"
+          placeholder="添加仅管理员可见的备注，如：多次爽约、特殊照顾等"
+          placeholder-class="ue-ph"
+          maxlength="100"
+          value="{{adminNote}}"
+          bindinput="onNoteInput"
+          auto-height
+        ></textarea>
+      </view>
+
+      <!-- 饮食偏好 -->
+      <view class="ue-row ue-row--column">
+        <text class="ue-label">饮食偏好</text>
+        <view class="ue-preset">
+          <view
+            wx:for="{{presetTags}}"
+            wx:key="name"
+            class="ue-tagpick {{item.active ? 'ue-tagpick--active' : ''}}"
+            data-tag="{{item.name}}"
+            bindtap="onToggleTag"
+          >{{item.name}}</view>
+        </view>
+        <view class="ue-selected">
+          <view
+            wx:for="{{selectedTags}}"
+            wx:key="*this"
+            class="ue-tagsel"
+            data-tag="{{item}}"
+            bindtap="onRemoveTag"
+          >
+            <text>{{item}}</text>
+            <text class="ue-tagsel__close">×</text>
+          </view>
+          <view wx:if="{{selectedTags.length < 8}}" class="ue-tagadd" bindtap="onAddCustomTag">
+            <text class="ue-tagadd__plus">+</text>
+            <text>自定义</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- ===== 信誉分管理 ===== -->
+    <view class="ue-card card">
+      <view class="ue-title">信誉分管理</view>
+      <view class="ue-credit-head">
+        <text class="ue-credit-label">当前信誉分</text>
+        <text class="ue-credit-score">{{creditScore}}</text>
+      </view>
+      <view class="ue-row">
+        <text class="ue-label">设置为</text>
+        <input class="ue-input ue-input--short" type="number" value="{{creditInput}}" bindinput="onCreditInput" />
+        <view class="ue-mini-btn" bindtap="onSetCredit">保存</view>
+      </view>
+      <view class="ue-row">
+        <text class="ue-label">调整（正加负减）</text>
+        <input class="ue-input ue-input--short" type="number" value="{{creditDelta}}" placeholder="如 10 或 -5" bindinput="onCreditDeltaInput" />
+        <view class="ue-mini-btn" bindtap="onAdjustCredit">调整</view>
+      </view>
+    </view>
+
+    <!-- ===== 会员管理 ===== -->
+    <view class="ue-card card">
+      <view class="ue-title">会员管理</view>
+      <view class="ue-credit-head">
+        <text class="ue-credit-label">当前会员状态</text>
+        <text class="ue-credit-score {{vipPermanent || monthCardExpireAt > 0 ? 'ue-credit-score--on' : ''}}">{{vipExpireText}}</text>
+      </view>
+
+      <view class="ue-row ue-row--column">
+        <text class="ue-label">赠送会员时长</text>
+        <view class="ue-vip-types">
+          <view
+            wx:for="{{vipTypes}}"
+            wx:key="key"
+            class="ue-vip-chip {{vipType === item.key ? 'ue-vip-chip--active' : ''}}"
+            data-key="{{item.key}}"
+            bindtap="onVipTypeTap"
+          >{{item.label}}</view>
+        </view>
+        <view wx:if="{{vipType !== 'permanent'}}" class="ue-row" style="margin-top:16rpx;">
+          <text class="ue-label">自定义天数（可选）</text>
+          <input class="ue-input ue-input--short" type="number" value="{{vipCustomDays}}" placeholder="留空用默认" bindinput="onVipDaysInput" />
+        </view>
+        <view class="ue-mini-btn ue-mini-btn--block" bindtap="onGiftVip">赠送会员</view>
+      </view>
+
+      <view class="ue-divider"></view>
+
+      <view class="ue-row ue-row--column">
+        <text class="ue-label">修改到期时间</text>
+        <view class="ue-row" style="margin-top:8rpx;">
+          <picker mode="date" value="{{vipExpireDate}}" bindchange="onVipExpireDateChange">
+            <view class="ue-picker">{{vipExpireDate}}</view>
+          </picker>
+          <picker mode="time" value="{{vipExpireTime}}" bindchange="onVipExpireTimeChange">
+            <view class="ue-picker">{{vipExpireTime}}</view>
+          </picker>
+        </view>
+        <view class="ue-mini-btn ue-mini-btn--block" bindtap="onSetVipExpire">设为到期时间</view>
+      </view>
+
+      <view class="ue-divider"></view>
+      <view class="ue-mini-btn ue-mini-btn--danger ue-mini-btn--block" bindtap="onCancelVip">取消会员资格</view>
+    </view>
+
+    <!-- ===== 学生认证管理：管理员可随时激活 / 取消，也可为未提交的用户直接认证 ===== -->
+    <view class="ue-card card">
+      <view class="ue-title">学生认证管理</view>
+      <view class="ue-credit-head">
+        <text class="ue-credit-label">当前认证状态</text>
+        <text class="ue-credit-score ue-cert-score ue-cert-score--{{studentCertStatus || 'none'}}">{{studentCertStatusText}}</text>
+      </view>
+
+      <!-- 学信网截图（未上传时不展示） -->
+      <view wx:if="{{studentCertImage}}" class="ue-cert-img-wrap" bindtap="onPreviewCertImage">
+        <image class="ue-cert-img" src="{{studentCertImage}}" mode="aspectFit"></image>
+        <view class="ue-cert-img-tip">点击查看大图</view>
+      </view>
+
+      <!-- 拒绝原因 -->
+      <view wx:if="{{studentCertStatus === 'rejected' && studentCertRejectReason}}" class="ue-cert-reason">
+        拒绝原因：{{studentCertRejectReason}}
+      </view>
+
+      <!-- 操作：已通过可取消；其他状态（含未提交申请）均可直接通过 -->
+      <view class="ue-cert-actions">
+        <button
+          wx:if="{{studentCertStatus === 'approved'}}"
+          class="fb-btn fb-btn--warn"
+          loading="{{certSaving}}"
+          bindtap="onCancelCert"
+        >取消学生认证</button>
+        <button
+          wx:else
+          class="fb-btn fb-btn--primary"
+          loading="{{certSaving}}"
+          bindtap="onApproveCert"
+        >{{studentCertStatus === 'pending' ? '通过学生认证' : '直接通过学生认证'}}</button>
+      </view>
+    </view>
+
+    <!-- 底部操作（管理员账号受保护，不显示封禁按钮） -->
+    <view class="ue-footer">
+      <button
+        wx:if="{{canBan}}"
+        class="fb-btn {{banned ? 'fb-btn--primary' : 'fb-btn--warn'}}"
+        bindtap="onToggleBan"
+      >{{banned ? '恢复报名资格' : '禁止该用户报名'}}</button>
+      <button
+        class="fb-btn fb-btn--accent ue-footer__save {{canBan ? '' : 'ue-footer__save--full'}}"
+        loading="{{saving}}"
+        bindtap="onSave"
+      >保存修改</button>
+    </view>
+  </block>
+</view>

@@ -1,0 +1,35 @@
+<view class="zone-page">
+  <nav-bar title="主题盲盒局"></nav-bar>
+
+  <!-- ===== 分类筛选 ===== -->
+  <scroll-view class="cate-scroll" scroll-x enable-flex>
+    <block wx:for="{{categories}}" wx:key="*this">
+      <view
+        class="cate-chip {{activeCategory === item ? 'cate-chip--active' : ''}}"
+        data-category="{{item}}"
+        bindtap="onSelectCategory"
+      >{{item}}</view>
+    </block>
+  </scroll-view>
+
+  <!-- ===== 活动列表 ===== -->
+  <view class="zone-list">
+    <block wx:for="{{showList}}" wx:key="id">
+      <activity-card
+        activity="{{item}}"
+        data-id="{{item.id}}"
+        hide-host
+        hide-location
+        simple-progress
+        bind:tap="onCardTap"
+      ></activity-card>
+    </block>
+
+    <empty-state
+      wx:if="{{!loading && showList.length === 0}}"
+      image="/assets/brand/scene-no-blindbox.png"
+      title="该分类暂时没有活动"
+      desc="换个分类看看，或蹲守新局上线～"
+    ></empty-state>
+  </view>
+</view>

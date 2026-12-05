@@ -1,0 +1,232 @@
+/* components/activity-card/index.wxss */
+.act-card {
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  padding: 28rpx;
+  box-shadow: 0 10rpx 22rpx rgba(91, 155, 255, 0.10);
+  box-sizing: border-box;
+  transition: transform 0.15s ease;
+}
+
+.act-card--hover {
+  transform: scale(0.985);
+  box-shadow: 0 4rpx 12rpx rgba(91, 155, 255, 0.18);
+}
+
+.act-card + .act-card {
+  margin-top: 24rpx;
+}
+
+/* 我的报名状态条 */
+.act-card__mine {
+  margin-bottom: 14rpx;
+  padding: 10rpx 20rpx;
+  border-radius: 16rpx;
+  font-size: 23rpx;
+  font-weight: 600;
+}
+
+.act-card__mine--pending {
+  background: #F0F6FF;
+  color: #4A7BC4;
+}
+
+.act-card__mine--selected {
+  background: #E9F8EE;
+  color: #2EA463;
+}
+
+.act-card__mine--rejected {
+  background: #F3EFE2;
+  color: #9AA8B8;
+}
+
+.act-card__mine--failed {
+  background: #FCEDED;
+  color: #D06060;
+}
+
+/* 顶部类型与状态 */
+.act-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16rpx;
+}
+
+.act-card__head-left {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.act-card__vip {
+  margin-left: 12rpx;
+  height: 40rpx;
+  line-height: 40rpx;
+  padding: 0 16rpx;
+  border-radius: 20rpx;
+  font-size: 20rpx;
+  font-weight: 700;
+  color: #B8860B;
+  background: linear-gradient(135deg, #FFF3D0, #FFE3A3);
+}
+.act-card__student {
+  margin-left: 12rpx;
+  height: 40rpx;
+  line-height: 40rpx;
+  padding: 0 16rpx;
+  border-radius: 20rpx;
+  font-size: 20rpx;
+  font-weight: 700;
+  color: #B25A1A;
+  background: linear-gradient(135deg, #FFE5C7, #FFC599);
+}
+
+.act-card__type {
+  height: 40rpx;
+  line-height: 40rpx;
+  padding: 0 18rpx;
+  border-radius: 20rpx;
+  font-size: 22rpx;
+  font-weight: 600;
+}
+
+.act-card__type--classic {
+  background: #E8F1FF;
+  color: #5080C8;
+}
+
+.act-card__type--theme {
+  background: #F0F6FF;
+  color: #5B9BFF;
+}
+
+.act-card__status {
+  font-size: 22rpx;
+  font-weight: 600;
+  padding: 4rpx 16rpx;
+  border-radius: 20rpx;
+}
+
+.act-card__status--open {
+  color: #FFFFFF;
+  background: linear-gradient(135deg, #7FC4FF, #5B9BFF);
+}
+
+.act-card__status--full {
+  color: #9AA8B8;
+  background: #F3EFE2;
+}
+
+.act-card__status--closed {
+  color: #8FA0B8;
+  background: #F3EFE2;
+}
+
+/* 标题与标签 */
+.act-card__title {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #3D2F00;
+  line-height: 1.45;
+}
+
+.act-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 14rpx;
+}
+
+.act-card__tags .fb-tag {
+  margin: 0 12rpx 8rpx 0;
+}
+
+/* 信息行 */
+.act-card__info {
+  margin-top: 16rpx;
+}
+
+.act-card__row {
+  display: flex;
+  align-items: center;
+  margin-top: 10rpx;
+}
+
+.act-card__ico {
+  font-size: 26rpx;
+  margin-right: 12rpx;
+}
+
+.act-card__row-text {
+  flex: 1;
+  font-size: 26rpx;
+  color: #9AA8B8;
+}
+
+/* 底部进度 */
+.act-card__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 22rpx;
+}
+
+.act-card__progress {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+}
+
+.act-card__bar {
+  width: 200rpx;
+  height: 14rpx;
+  border-radius: 14rpx;
+  background: #F0F6FF;
+  overflow: hidden;
+  margin-right: 14rpx;
+}
+
+.act-card__bar-inner {
+  height: 100%;
+  border-radius: 14rpx;
+  background: linear-gradient(90deg, #7FC4FF, #5B9BFF);
+  transition: width 0.3s ease;
+}
+
+.act-card__bar-inner--full {
+  background: linear-gradient(90deg, #7FC4FF, #5B9BFF);
+}
+
+.act-card__count {
+  font-size: 24rpx;
+  color: #9AA8B8;
+}
+
+.act-card__count--simple {
+  font-size: 24rpx;
+  font-weight: 600;
+  color: #5B9BFF;
+}
+
+.act-card__host {
+  max-width: 300rpx;
+  font-size: 22rpx;
+  color: #8FA0B8;
+  text-align: right;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+.act-card__host-ava {
+  margin-right: 6rpx;
+}
+.act-card__host-img {
+  width: 32rpx;
+  height: 32rpx;
+  border-radius: 50%;
+  margin-right: 8rpx;
+  background: #F0F6FF;
+  flex-shrink: 0;
+}

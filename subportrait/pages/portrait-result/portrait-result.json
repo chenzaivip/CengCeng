@@ -1,0 +1,7 @@
+{
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "我的自画像",
+  "backgroundColor": "#FCFAF5",
+  "backgroundTextStyle": "dark",
+  "usingComponents": {}
+}

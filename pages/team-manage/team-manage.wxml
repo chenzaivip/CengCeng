@@ -1,0 +1,123 @@
+<view class="tm-root">
+  <nav-bar title="小队管理" showBack="{{true}}"></nav-bar>
+
+  <view wx:if="{{loading}}" class="tm-loading">加载中…</view>
+
+  <block wx:else>
+    <view class="tm-scroll">
+      <view class="tm-activity-title">活动：{{activityTitle}}</view>
+
+      <!-- ===== 小队信息卡 ===== -->
+      <view class="card">
+        <view class="tm-card__head">
+          <text class="tm-card__title">小队信息</text>
+        </view>
+
+        <view class="tm-field">
+          <text class="tm-field__label">小队名称</text>
+          <input class="tm-field__input" placeholder="如：用餐小分队" value="{{name}}" bindinput="onNameInput" maxlength="20" />
+        </view>
+
+        <view class="tm-field">
+          <text class="tm-field__label">对外展示地址</text>
+          <input class="tm-field__input" placeholder="如：天河区 · 牛大佬火锅（体育西店）" placeholder-class="tm-ph" value="{{address}}" bindinput="onAddressInput" maxlength="40" />
+          <view wx:if="{{locPicked}}" class="tm-field__hint tm-field__hint--on">已选地图定位</view>
+          <view wx:else class="tm-field__hint tm-field__hint--warn">未选地图定位，用户点地址无法打开导航</view>
+        </view>
+
+        <view class="tm-field">
+          <text class="tm-field__label">接头暗号</text>
+          <input class="tm-field__input" placeholder="如：今天你带饭盒了吗？" placeholder-class="tm-ph" value="{{code}}" bindinput="onCodeInput" maxlength="20" />
+        </view>
+
+        <view class="tm-field tm-field--row">
+          <text class="tm-field__label">地图定位</text>
+          <view class="tm-choose-btn" bindtap="onChooseLocation">{{locPicked ? '重新选点' : '打开地图选点'}}</view>
+        </view>
+      </view>
+
+      <!-- ===== 本小队专属群二维码（每个小队独立） ===== -->
+      <view class="card">
+        <view class="tm-card__head">
+          <text class="tm-card__title">📱 本局专属群</text>
+          <text class="tm-card__sub">活动开始前 24h 自动解锁给报名成员</text>
+        </view>
+        <view class="tm-qr-wrap">
+          <block wx:if="{{groupQr}}">
+            <image class="tm-qr-img" src="{{groupQr}}" mode="aspectFit" bindtap="onPreviewGroupQr"></image>
+            <view class="tm-qr-actions">
+              <view class="tm-qr-btn tm-qr-btn--reupload" bindtap="onChooseGroupQr">重新上传</view>
+              <view class="tm-qr-btn tm-qr-btn--remove" catchtap="onRemoveGroupQr">移除</view>
+            </view>
+          </block>
+          <block wx:else>
+            <view class="tm-qr-add" bindtap="onChooseGroupQr">
+              <text class="tm-qr-add-icon">＋</text>
+              <text class="tm-qr-add-text">{{uploadingQr ? '上传中…' : '上传群二维码图片'}}</text>
+            </view>
+          </block>
+        </view>
+      </view>
+
+      <!-- ===== 成员列表卡 ===== -->
+      <view class="card">
+        <view class="tm-card__head">
+          <text class="tm-card__title">小队成员（{{members.length}} 人）</text>
+          <view wx:if="{{unassignedMembers.length > 0}}" class="tm-add-btn" bindtap="onOpenAddMember">＋ 加人</view>
+        </view>
+
+        <view wx:if="{{members.length === 0}}" class="tm-empty">暂无成员</view>
+
+        <view wx:else class="tm-member-list">
+          <view wx:for="{{members}}" wx:key="id" wx:for-item="m" class="tm-member">
+            <member-avatar member="{{m}}" size="{{88}}"></member-avatar>
+            <view class="tm-member__main">
+              <text class="tm-member__nick">{{m.nickname}}</text>
+              <view wx:if="{{m.fullPhone}}" class="tm-member__phone-row">
+                <text class="tm-member__phone">{{m.displayPhone || m.maskedPhone}}</text>
+                <view class="tm-member__eye" data-id="{{m.id}}" bindtap="onTogglePhone">{{revealedPhones[m.id] ? '隐藏' : '查看'}}</view>
+              </view>
+              <text wx:else class="tm-member__phone tm-member__phone--empty">暂无联系方式</text>
+            </view>
+            <view class="tm-member__remove" data-user-id="{{m.id}}" data-nickname="{{m.nickname}}" catchtap="onRemoveMember">移出</view>
+          </view>
+        </view>
+      </view>
+
+      <view class="tm-bottom-space"></view>
+    </view>
+
+    <!-- ===== 底部固定栏 ===== -->
+    <view class="tm-footer">
+      <view class="tm-btn tm-btn--danger" bindtap="onDisband">解散小队</view>
+      <view class="tm-btn tm-btn--message" bindtap="onMessageTeam">小队消息</view>
+      <view class="tm-btn tm-btn--primary {{saving ? 'is-disabled' : ''}}" bindtap="onSave">{{saving ? '保存中…' : '保存修改'}}</view>
+    </view>
+
+    <!-- ===== 加成员弹层 ===== -->
+    <view wx:if="{{showAddMember}}" class="tm-modal">
+      <view class="tm-modal__mask" bindtap="onCloseAddMember"></view>
+      <view class="tm-modal__panel">
+        <view class="tm-modal__title">添加成员到小队</view>
+        <scroll-view class="tm-modal__list" scroll-y="{{true}}">
+          <view
+            wx:for="{{unassignedMembers}}"
+            wx:key="id"
+            wx:for-item="m"
+            class="tm-modal__row {{selectedMemberId === m.id ? 'tm-modal__row--active' : ''}}"
+            data-id="{{m.id}}"
+            bindtap="onSelectAddMember"
+          >
+            <member-avatar member="{{m}}" size="{{56}}"></member-avatar>
+            <text class="tm-modal__nick">{{m.nickname}}</text>
+            <text wx:if="{{selectedMemberId === m.id}}" class="tm-modal__check">已选</text>
+          </view>
+        </scroll-view>
+        <view class="tm-modal__actions">
+          <view class="tm-modal__btn tm-modal__btn--cancel" bindtap="onCloseAddMember">取消</view>
+          <view class="tm-modal__btn tm-modal__btn--ok {{!selectedMemberId ? 'is-disabled' : ''}}" bindtap="onConfirmAddMember">加入</view>
+        </view>
+      </view>
+    </view>
+  </block>
+</view>

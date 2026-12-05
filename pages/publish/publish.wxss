@@ -1,0 +1,148 @@
+/* pages/publish/publish.wxss —— 发布活动 */
+.publish-page {
+  padding: 0 28rpx 60rpx;
+  min-height: 100vh;
+  box-sizing: border-box;
+  background:
+    linear-gradient(180deg,
+      #A8D2F8 0rpx,
+      #BBDFFE 120rpx,
+      #D9EBFD 205rpx,
+      #EDF4FA 268rpx,
+      rgba(252, 250, 245, 0) 340rpx),
+    #FCFAF5;
+}
+
+.form-tip {
+  font-size: 26rpx;
+  color: #7A88A0;
+  padding: 22rpx 26rpx;
+}
+
+.form-card {
+  margin-top: 24rpx;
+  padding: 8rpx 26rpx;
+}
+
+/* ===== 表单项 ===== */
+.form-item {
+  padding: 22rpx 0;
+  border-bottom: 2rpx solid rgba(180,210,245,0.3);
+}
+
+.form-item--last {
+  border-bottom: none;
+}
+
+.form-item--inline {
+  display: flex;
+  justify-content: space-between;
+}
+
+.form-item__block {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-item__block--time {
+  width: 47%;
+}
+
+.form-item__block--count {
+  width: 45%;
+}
+
+.form-item__label {
+  font-size: 27rpx;
+  font-weight: 600;
+  color: #3D4A60;
+  margin-bottom: 14rpx;
+}
+
+.form-item__required {
+  color: #5B9BFF;
+  margin-left: 6rpx;
+}
+
+.form-input {
+  height: 72rpx;
+  background: rgba(255,255,255,0.55);
+  border-radius: 16rpx;
+  padding: 0 20rpx;
+  font-size: 26rpx;
+  color: #3D4A60;
+  box-sizing: border-box;
+}
+
+.form-input--num {
+  width: 200rpx;
+  text-align: center;
+}
+
+.form-input--sub {
+  margin-top: 12rpx;
+  background: #F5EFE0;
+  font-size: 24rpx;
+}
+
+.form-picker {
+  height: 72rpx;
+  line-height: 72rpx;
+  background: rgba(255,255,255,0.55);
+  border-radius: 16rpx;
+  padding: 0 20rpx;
+  font-size: 26rpx;
+  color: #3D4A60;
+}
+
+.form-textarea {
+  width: 100%;
+  height: 180rpx;
+  background: rgba(255,255,255,0.55);
+  border-radius: 16rpx;
+  padding: 18rpx 20rpx;
+  font-size: 26rpx;
+  color: #3D4A60;
+  box-sizing: border-box;
+}
+
+/* ===== 选择芯片 ===== */
+.chip-group {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.pick-chip {
+  padding: 12rpx 28rpx;
+  border-radius: 32rpx;
+  background: #F5F9FF;
+  color: #7A88A0;
+  font-size: 25rpx;
+  font-weight: 600;
+  margin: 0 14rpx 12rpx 0;
+}
+
+.pick-chip--active {
+  background: linear-gradient(135deg, #7FC4FF, #5B9BFF);
+  color: #FFFFFF;
+}
+
+/* ===== 问卷 ===== */
+.survey-title {
+  padding: 22rpx 0 6rpx;
+  font-size: 27rpx;
+  font-weight: 700;
+  color: #3D4A60;
+}
+
+/* ===== 发布按钮 ===== */
+.publish-btn {
+  margin-top: 40rpx;
+  height: 96rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  padding: 0;
+  font-size: 34rpx;
+}

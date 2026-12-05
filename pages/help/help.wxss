@@ -1,0 +1,68 @@
+/* pages/help/help.wxss —— 帮助与服务（严格对齐 mine 页 menu 列表视觉） */
+page {
+  background: #FCFAF5;
+}
+
+.help {
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 20rpx 28rpx 120rpx;
+  background:
+    linear-gradient(180deg,
+      #A8D2F8 0rpx,
+      #BBDFFE 120rpx,
+      #D9EBFD 205rpx,
+      #EDF4FA 268rpx,
+      rgba(252, 250, 245, 0) 340rpx),
+    #FCFAF5;
+}
+
+/* ===== 卡片容器（和 mine 页 menu 外层一致） ===== */
+.menu {
+  margin-top: 0;
+  padding: 8rpx 0;
+}
+
+/* ===== 行（和 mine 页 menu__item 命名 / 间距 / 颜色完全一致） ===== */
+.menu__item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 28rpx 24rpx;
+  border-bottom: 2rpx solid #E0EAF5;
+  background: transparent;
+}
+.menu__item:last-child,
+.menu__item--last {
+  border-bottom: none;
+}
+.menu__item--hover,
+.menu__item:active {
+  background: #EDF4FC;
+}
+
+.menu__ico {
+  margin-right: 20rpx;
+  width: 48rpx;
+  height: 48rpx;
+  font-size: 36rpx;
+  line-height: 48rpx;
+  text-align: center;
+  flex-shrink: 0;
+}
+.menu__name {
+  flex: 1;
+  font-size: 30rpx;
+  color: #3D4A60;
+}
+.menu__arrow {
+  font-size: 36rpx;
+  color: #9AA8B8;
+}
+
+.footer {
+  margin-top: 48rpx;
+  text-align: center;
+  font-size: 22rpx;
+  color: #B8C3D1;
+}

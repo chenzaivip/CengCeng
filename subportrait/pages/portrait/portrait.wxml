@@ -1,0 +1,80 @@
+<view class="portrait">
+  <nav-bar title="自画像问卷"></nav-bar>
+  <!-- 顶部标题与进度 -->
+  <view class="portrait__head">
+    <view class="portrait__title">自画像问卷</view>
+    <view class="portrait__sub">完成后将生成你的自画像，并用于匹配同频搭子</view>
+    <view class="portrait__progress">
+      <view class="portrait__progress-bar">
+        <view class="portrait__progress-inner" style="width: {{(step + 1) * 100 / totalPages}}%"></view>
+      </view>
+      <text class="portrait__progress-text">{{stepText}}</text>
+    </view>
+  </view>
+
+  <!-- 当前页题目 -->
+  <view wx:for="{{questions}}" wx:key="key" class="q-card">
+    <view class="q-card__head">
+      <text class="q-card__no">{{item.no}}</text>
+      <text class="q-card__title">{{item.title}}</text>
+      <text wx:if="{{item.isMulti}}" class="q-card__multi">多选</text>
+    </view>
+    <view wx:if="{{item.tip}}" class="q-card__tip">{{item.tip}}</view>
+
+    <!-- MBTI 16 型人格网格 -->
+    <view wx:if="{{item.layout === 'grid'}}" class="q-grid">
+      <view
+        wx:for="{{item.options}}"
+        wx:for-item="opt"
+        wx:key="label"
+        class="q-mbti-grid {{opt.active ? 'q-mbti-grid--on' : ''}}"
+        data-key="{{item.key}}"
+        data-label="{{opt.label}}"
+        bindtap="onSingleTap"
+      >
+        <view class="q-mbti-grid__code">{{opt.label}}</view>
+        <view class="q-mbti-grid__name">{{opt.name}}</view>
+        <view class="q-mbti-grid__desc">{{opt.desc}}</view>
+      </view>
+    </view>
+
+    <!-- 标签选项（单选 / 多选） -->
+    <view wx:elif="{{item.type !== 'text'}}" class="q-tags">
+      <view
+        wx:for="{{item.options}}"
+        wx:for-item="opt"
+        wx:key="label"
+        class="q-tag {{opt.active ? 'q-tag--on' : ''}}"
+        data-key="{{item.key}}"
+        data-label="{{opt.label}}"
+        bindtap="{{item.isMulti ? 'onMultiTap' : 'onSingleTap'}}"
+      >{{opt.label}}</view>
+    </view>
+
+    <!-- 文本题 -->
+    <textarea
+      wx:else
+      class="q-textarea"
+      placeholder="{{item.placeholder}}"
+      value="{{item.textValue}}"
+      data-key="{{item.key}}"
+      bindinput="onTextInput"
+      maxlength="100"
+    />
+  </view>
+
+  <!-- 底部操作 -->
+  <view class="portrait__footer">
+    <view wx:if="{{step > 0}}" class="portrait__prev" bindtap="onPrev">上一步</view>
+    <view
+      wx:if="{{!isLastPage}}"
+      class="portrait__next {{step > 0 ? 'portrait__next--half' : ''}}"
+      bindtap="onNext"
+    >下一步</view>
+    <view
+      wx:else
+      class="portrait__next portrait__next--half {{submitting ? 'portrait__next--disabled' : ''}}"
+      bindtap="onSubmit"
+    >{{submitting ? '提交中…' : '完成问卷'}}</view>
+  </view>
+</view>

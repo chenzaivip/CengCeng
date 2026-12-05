@@ -1,0 +1,99 @@
+<view class="sc-page">
+  <nav-bar title="学生认证审核"></nav-bar>
+
+  <!-- 状态页签 -->
+  <view class="sc-tabs">
+    <view
+      class="sc-tabs__item {{status === 'pending' ? 'sc-tabs__item--pending' : ''}}"
+      data-status="pending"
+      bindtap="onSwitchStatus"
+    >待审核</view>
+    <view
+      class="sc-tabs__item {{status === 'approved' ? 'sc-tabs__item--approved' : ''}}"
+      data-status="approved"
+      bindtap="onSwitchStatus"
+    >已通过</view>
+    <view
+      class="sc-tabs__item {{status === 'rejected' ? 'sc-tabs__item--rejected' : ''}}"
+      data-status="rejected"
+      bindtap="onSwitchStatus"
+    >已拒绝</view>
+  </view>
+
+  <!-- 申请列表 -->
+  <block wx:if="{{list.length}}">
+    <view wx:for="{{list}}" wx:key="rowKey" class="sc-card card">
+      <!-- 用户信息 -->
+      <view class="sc-card__head">
+        <member-avatar member="{{item}}" size="{{80}}"></member-avatar>
+        <view class="sc-card__info">
+          <view class="sc-card__name">{{item.nickname}}</view>
+          <view class="sc-card__phone">📱 {{item.phone}}</view>
+          <view class="sc-card__time">提交于 {{item.submitTimeText}}</view>
+        </view>
+      </view>
+
+      <!-- 学信网截图（管理员直接认证、用户未上传时无截图） -->
+      <view wx:if="{{item.image}}" class="sc-card__img-wrap">
+        <image
+          class="sc-card__img"
+          src="{{item.image}}"
+          mode="aspectFit"
+          data-url="{{item.image}}"
+          bindtap="onPreviewImage"
+        ></image>
+        <view class="sc-card__img-tip">点击查看大图核对学籍信息</view>
+      </view>
+
+      <!-- 已拒绝原因 -->
+      <view wx:if="{{status === 'rejected'}}" class="sc-card__reason">
+        拒绝原因：{{item.rejectReason}}
+      </view>
+      <view wx:if="{{status === 'approved' && item.reviewTimeText}}" class="sc-card__approved">
+        ✓ 审核通过（{{item.reviewTimeText}}）
+      </view>
+
+      <!-- 审核操作（仅待审核展示） -->
+      <view wx:if="{{status === 'pending'}}" class="sc-card__actions">
+        <view
+          class="sc-btn sc-btn--reject"
+          data-id="{{item.id}}"
+          bindtap="onReject"
+        >拒绝</view>
+        <view
+          class="sc-btn sc-btn--approve"
+          data-id="{{item.id}}"
+          bindtap="onApprove"
+        >通过认证</view>
+      </view>
+
+      <!-- 已通过：管理员可随时取消认证 -->
+      <view wx:if="{{status === 'approved'}}" class="sc-card__actions">
+        <view
+          class="sc-btn sc-btn--reject"
+          data-id="{{item.id}}"
+          data-name="{{item.nickname}}"
+          bindtap="onCancelCert"
+        >取消认证</view>
+      </view>
+
+      <!-- 已拒绝：管理员可再次激活认证 -->
+      <view wx:if="{{status === 'rejected'}}" class="sc-card__actions">
+        <view
+          class="sc-btn sc-btn--approve"
+          data-id="{{item.id}}"
+          data-name="{{item.nickname}}"
+          bindtap="onActivateCert"
+        >再次激活认证</view>
+      </view>
+    </view>
+  </block>
+
+  <!-- 空态 -->
+  <empty-state
+    wx:if="{{!loading && list.length === 0}}"
+    icon="🎓"
+    title="{{status === 'pending' ? '暂无待审核申请' : status === 'approved' ? '暂无已通过记录' : '暂无已拒绝记录'}}"
+    desc="{{status === 'pending' ? '用户提交学信网截图后将在此展示' : ''}}"
+  ></empty-state>
+</view>

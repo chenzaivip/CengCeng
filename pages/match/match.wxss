@@ -1,0 +1,179 @@
+/* pages/match/match.wxss —— 智能匹配 */
+.match-page {
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 0 28rpx 48rpx;
+  background:
+    linear-gradient(180deg,
+      #A8D2F8 0rpx,
+      #BBDFFE 120rpx,
+      #D9EBFD 205rpx,
+      #EDF4FA 268rpx,
+      rgba(252, 250, 245, 0) 340rpx),
+    #FCFAF5;
+}
+
+/* ===== 未登录引导 ===== */
+.login-guide {
+  margin-top: 120rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 56rpx 40rpx;
+}
+
+.login-guide__icon {
+  font-size: 96rpx;
+}
+
+.login-guide__title {
+  margin-top: 24rpx;
+  font-size: 34rpx;
+  font-weight: 800;
+  color: #3D4A60;
+}
+
+.login-guide__desc {
+  margin-top: 12rpx;
+  font-size: 25rpx;
+  color: #7A88A0;
+  text-align: center;
+}
+
+.login-guide__btn {
+  margin-top: 36rpx;
+  width: 100%;
+}
+
+/* ===== 头部 ===== */
+.match-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.match-head__title {
+  font-size: 34rpx;
+  font-weight: 800;
+  color: #3D4A60;
+}
+
+.match-head__sub {
+  margin-top: 6rpx;
+  font-size: 23rpx;
+  color: #7A88A0;
+}
+
+.change-btn {
+  display: flex;
+  align-items: center;
+  background: #FFFFFF;
+  border: 2rpx solid #C3D8F0;
+  border-radius: 32rpx;
+  padding: 12rpx 22rpx;
+  font-size: 23rpx;
+  color: #5B9BFF;
+  font-weight: 600;
+  box-shadow: 0 4rpx 12rpx rgba(91, 155, 255, 0.10);
+}
+
+.change-btn--hover {
+  opacity: 0.7;
+}
+
+.change-btn__icon {
+  margin-right: 6rpx;
+}
+
+/* ===== 搭子卡片（2 列） ===== */
+.buddy-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  margin-top: 20rpx;
+}
+
+.buddy-card {
+  width: 326rpx;
+  padding: 24rpx;
+  box-sizing: border-box;
+  margin-bottom: 0;
+}
+
+/* card + card 默认有上边距，2 列布局下手动去掉 */
+.buddy-grid .card + .card {
+  margin-top: 0;
+}
+
+.buddy-card:nth-child(n + 3) {
+  margin-top: 24rpx;
+}
+
+.buddy-card__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.buddy-card__avatar {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 26rpx;
+  background: rgba(255,255,255,0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  font-size: 44rpx;
+}
+
+.buddy-card__match {
+  text-align: right;
+}
+
+.buddy-card__percent {
+  font-size: 34rpx;
+  font-weight: 800;
+  color: #5B9BFF;
+}
+
+.buddy-card__match-label {
+  font-size: 20rpx;
+  color: #9AA8B8;
+}
+
+.buddy-card__name {
+  margin-top: 16rpx;
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #3D4A60;
+}
+
+.buddy-card__tags {
+  margin-top: 12rpx;
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.buddy-tag {
+  font-size: 20rpx;
+  border-radius: 16rpx;
+  padding: 4rpx 14rpx;
+  margin: 4rpx 8rpx 0 0;
+}
+
+.buddy-tag--shared {
+  background: #F0F6FF;
+  color: #4F90E0;
+  font-weight: 600;
+}
+
+.buddy-tag--plain {
+  background: #F7F1E1;
+  color: #7A88A0;
+}
+
+/* ===== 活动推荐 ===== */
+.act-list {
+  margin-top: 4rpx;
+}

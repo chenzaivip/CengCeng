@@ -1,0 +1,78 @@
+<view class="sh-page">
+  <nav-bar title="页面分享配置"></nav-bar>
+
+  <view class="sh-head">
+    <view class="sh-head__title">📤 转发给朋友 / 分享到朋友圈</view>
+    <view class="sh-head__desc">共 4 个页面开放转发分享，点击条目可编辑分享标题和封面图。</view>
+  </view>
+
+  <view wx:if="{{!loaded}}" class="sh-loading">加载中…</view>
+
+  <view wx:else class="sh-list">
+    <view
+      class="sh-item card"
+      wx:for="{{list}}" wx:key="pageKey"
+      data-idx="{{index}}" bindtap="onEdit"
+    >
+      <image class="sh-item__cover" src="{{item.imageUrl}}" mode="aspectFill"></image>
+      <view class="sh-item__body">
+        <view class="sh-item__label">{{item.pageLabel}}</view>
+        <view class="sh-item__title ellipsis-2">{{item.title}}</view>
+      </view>
+      <view class="sh-item__action">编辑</view>
+    </view>
+  </view>
+
+  <!-- ===== 底部抽屉编辑弹窗 ===== -->
+  <view wx:if="{{showForm}}" class="sh-mask" catchtap="onCancel"></view>
+  <view wx:if="{{showForm}}" class="sh-modal" catchtap="onStopTap">
+    <view class="sh-modal__title">{{editingPageLabel}}</view>
+    <view class="sh-modal__sub">设置分享到微信时展示的标题和封面</view>
+
+    <!-- 分享标题 -->
+    <view class="sh-field">
+      <view class="sh-label">分享标题（最多 30 字）</view>
+      <input class="sh-input" value="{{title}}" bindinput="onTitleInput" maxlength="30" placeholder="蹭蹭 · 一起干饭" />
+      <view class="sh-tip">活动详情页可写「{title}」占位符，发布时自动替换为活动名称</view>
+    </view>
+
+    <!-- 封面图片：上传 + 预览 -->
+    <view class="sh-field">
+      <view class="sh-label">封面图片</view>
+
+      <!-- 已有图：展示预览 + 清除按钮 -->
+      <view wx:if="{{imageUrl}}" class="sh-image-wrap">
+        <image class="sh-image-preview" src="{{imageUrl}}" mode="aspectFill"></image>
+        <view class="sh-image-actions">
+          <view class="sh-image-btn" bindtap="onChooseImage">🖼️ 更换图片</view>
+          <view class="sh-image-btn sh-image-btn--ghost" bindtap="onClearImage">✕ 清除</view>
+          <view class="sh-image-btn sh-image-btn--ghost" bindtap="onResetImage">↺ 恢复默认</view>
+        </view>
+      </view>
+
+      <!-- 未设图：虚线选择框 -->
+      <view wx:else class="sh-image-picker" bindtap="onChooseImage">
+        <view class="sh-image-picker-ico">🖼️</view>
+        <view class="sh-image-picker-text">点击上传封面图片</view>
+        <view class="sh-image-picker-hint">支持相册 / 拍照，推荐 5:4 或 1:1</view>
+        <view class="sh-image-picker-reset" catchtap="onResetImage">或恢复默认封面</view>
+      </view>
+    </view>
+
+    <!-- 微信侧预览卡 -->
+    <view class="sh-cover-preview">
+      <image class="sh-cover-preview__img" src="{{imageUrl || defaultImage}}" mode="aspectFill"></image>
+      <view class="sh-cover-preview__hint">
+        <view class="sh-cover-preview__title">{{title || defaultTitle}}</view>
+        <view class="sh-cover-preview__sub">小程序转发卡片预览</view>
+      </view>
+    </view>
+
+    <view class="sh-modal__actions">
+      <view class="sh-modal__btn sh-modal__btn--cancel" bindtap="onCancel">取消</view>
+      <view class="sh-modal__btn sh-modal__btn--save {{saving ? 'sh-modal__btn--disabled' : ''}}" bindtap="onSave">
+        {{saving ? '保存中…' : '保存'}}
+      </view>
+    </view>
+  </view>
+</view>

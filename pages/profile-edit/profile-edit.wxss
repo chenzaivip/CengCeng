@@ -1,0 +1,264 @@
+/* pages/profile-edit/profile-edit.wxss */
+.edit-page {
+  padding: 0 28rpx 160rpx;
+  min-height: 100vh;
+  box-sizing: border-box;
+  background:
+    linear-gradient(180deg,
+      #A8D2F8 0rpx,
+      #BBDFFE 120rpx,
+      #D9EBFD 205rpx,
+      #EDF4FA 268rpx,
+      rgba(252, 250, 245, 0) 340rpx),
+    #FCFAF5;
+}
+
+/* ===== 头像 ===== */
+.avatar-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16rpx 0 36rpx;
+}
+
+.avatar-block__btn {
+  margin-top: 24rpx;
+  padding: 12rpx 44rpx;
+  border-radius: 40rpx;
+  background: linear-gradient(135deg, #7FC4FF, #5B9BFF);
+  color: #FFFFFF;
+  font-size: 26rpx;
+  font-weight: 600;
+  box-shadow: 0 12rpx 22rpx rgba(91, 155, 255, 0.32);
+}
+
+.avatar-block__tip {
+  margin-top: 14rpx;
+  font-size: 22rpx;
+  color: #9AA8B8;
+}
+
+/* ===== 表单卡片 ===== */
+.form-card {
+  padding: 8rpx 28rpx;
+}
+
+.form-row {
+  display: flex;
+  align-items: center;
+  padding: 28rpx 0;
+  border-bottom: 2rpx solid rgba(180,210,245,0.3);
+}
+
+.form-row:last-child {
+  border-bottom: none;
+}
+
+.form-row--column {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.form-row__label {
+  width: 170rpx;
+  flex-shrink: 0;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #3D4A60;
+}
+
+.form-row--column .form-row__label {
+  width: auto;
+  margin-bottom: 18rpx;
+}
+
+.form-row__required {
+  color: #5B9BFF;
+  margin-left: 6rpx;
+}
+
+.form-row__optional {
+  font-size: 22rpx;
+  color: #9AA8B8;
+  font-weight: 400;
+  margin-left: 6rpx;
+}
+
+.form-row__input {
+  flex: 1;
+  font-size: 28rpx;
+  color: #3D4A60;
+}
+
+.form-row__textarea {
+  width: 100%;
+  min-height: 96rpx;
+  font-size: 27rpx;
+  color: #3D4A60;
+  line-height: 1.6;
+  box-sizing: border-box;
+}
+
+.form-row__ph {
+  color: #B5C0D0;
+}
+
+/* ===== 账号信息（手机号仅展示 / 性别仅可修改一次） ===== */
+.account-row__main .form-row__label {
+  width: auto;
+  margin-bottom: 0;
+}
+
+.account-row__main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.account-row__hint {
+  margin-top: 12rpx;
+  font-size: 22rpx;
+  color: #9AA8B8;
+  line-height: 1.5;
+}
+
+.form-row__value {
+  flex: 1;
+  text-align: right;
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #5A6878;
+}
+
+/* 自画像问卷行：可点击 + 未完成态 */
+.form-row--tap {
+  border-radius: 16rpx;
+}
+.form-row--hover {
+  background: rgba(91, 155, 255, 0.08);
+}
+.form-row__value--todo {
+  color: #5B9BFF;
+  font-weight: 600;
+}
+
+.gender-pick {
+  display: flex;
+}
+
+.gender-opt {
+  padding: 10rpx 44rpx;
+  margin-left: 18rpx;
+  border-radius: 40rpx;
+  font-size: 25rpx;
+  color: #5B9BFF;
+  background: #F5F9FF;
+  border: 2rpx solid #C3D8F0;
+}
+
+.gender-opt--active {
+  background: linear-gradient(135deg, #7FC4FF, #5B9BFF);
+  border-color: transparent;
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+/* ===== 标签卡片 ===== */
+.tags-card__title {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #3D4A60;
+  margin: 24rpx 0;
+}
+
+.tags-card__title--sm {
+  font-size: 26rpx;
+  color: #5A6878;
+}
+
+.tags-card__preset {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.tag-pick {
+  padding: 12rpx 30rpx;
+  margin: 0 18rpx 18rpx 0;
+  border-radius: 40rpx;
+  font-size: 25rpx;
+  color: #5B9BFF;
+  background: #F5F9FF;
+  border: 2rpx solid #C3D8F0;
+}
+
+.tag-pick--active {
+  background: linear-gradient(135deg, #7FC4FF, #5B9BFF);
+  border-color: transparent;
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+.tags-card__divider {
+  height: 2rpx;
+  background: rgba(180,210,245,0.3);
+  margin: 8rpx 0 0;
+}
+
+.tags-card__selected {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  padding-bottom: 12rpx;
+}
+
+.tag-selected {
+  display: inline-flex;
+  align-items: center;
+  padding: 10rpx 20rpx;
+  margin: 0 16rpx 16rpx 0;
+  border-radius: 36rpx;
+  background: #F0F6FF;
+  color: #5B9BFF;
+  font-size: 24rpx;
+}
+
+.tag-selected__close {
+  margin-left: 10rpx;
+  font-size: 30rpx;
+  line-height: 1;
+}
+
+.tag-add {
+  display: inline-flex;
+  align-items: center;
+  padding: 10rpx 24rpx;
+  margin-bottom: 16rpx;
+  border-radius: 36rpx;
+  border: 2rpx dashed #7FB0E8;
+  color: #5B9BFF;
+  font-size: 24rpx;
+}
+
+.tag-add__plus {
+  font-size: 30rpx;
+  margin-right: 8rpx;
+  line-height: 1;
+}
+
+.tags-card__empty {
+  width: 100%;
+  font-size: 24rpx;
+  color: #9AA8B8;
+  padding: 4rpx 0 12rpx;
+}
+
+/* ===== 底部保存 ===== */
+.edit-page__footer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 20rpx 40rpx calc(20rpx + env(safe-area-inset-bottom));
+  background: rgba(240, 246, 255, 0.96);
+  box-shadow: 0 -6rpx 20rpx rgba(91, 155, 255, 0.12);
+}

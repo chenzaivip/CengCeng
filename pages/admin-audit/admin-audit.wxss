@@ -1,0 +1,189 @@
+.audit-page {
+  padding: 0 28rpx 48rpx;
+  min-height: 100vh;
+  box-sizing: border-box;
+  background:
+    linear-gradient(180deg,
+      #A8D2F8 0rpx,
+      #BBDFFE 120rpx,
+      #D9EBFD 205rpx,
+      #EDF4FA 268rpx,
+      rgba(252, 250, 245, 0) 340rpx),
+    #FCFAF5;
+}
+
+/* ===== 筛选栏（贴导航下方留呼吸空间） ===== */
+.audit-filter {
+  display: flex;
+  align-items: center;
+  padding: 16rpx 20rpx;
+  gap: 16rpx;
+  margin-top: 16rpx;
+}
+
+.audit-filter__group {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  padding: 12rpx 22rpx;
+  background: #EAF3FF;
+  border-radius: 36rpx;
+  font-size: 26rpx;
+  color: #3A72C8;
+  font-weight: 600;
+}
+
+.audit-filter__arrow {
+  margin-left: 8rpx;
+  font-size: 22rpx;
+  color: #6B8FC4;
+}
+
+.audit-filter__search {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  background: #F4F8FE;
+  border-radius: 36rpx;
+  padding: 0 24rpx;
+  height: 64rpx;
+}
+
+.audit-filter__input {
+  flex: 1;
+  font-size: 26rpx;
+  color: #3D4A60;
+}
+
+.audit-filter__ph {
+  color: #A9B7C8;
+}
+
+.audit-filter__clear {
+  width: 36rpx;
+  height: 36rpx;
+  line-height: 32rpx;
+  text-align: center;
+  border-radius: 50%;
+  background: #C7D4E4;
+  color: #FFFFFF;
+  font-size: 26rpx;
+  margin-left: 12rpx;
+}
+
+.audit-summary {
+  padding: 8rpx 12rpx 16rpx;
+  font-size: 24rpx;
+  color: #9AA8B8;
+}
+
+/* ===== 日志卡片 ===== */
+.log-card {
+  padding: 24rpx;
+  margin-bottom: 20rpx;
+}
+
+.log-card__head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12rpx;
+}
+
+.log-card__name {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #2F3B52;
+  max-width: 300rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.log-card__role {
+  font-size: 20rpx;
+  padding: 4rpx 14rpx;
+  border-radius: 20rpx;
+  line-height: 1.5;
+}
+
+.log-card__role--super {
+  background: #FFF1E3;
+  color: #E08A3C;
+}
+
+.log-card__role--admin {
+  background: #E8F1FF;
+  color: #3A72C8;
+}
+
+.log-card__role--user {
+  background: #EEF2F7;
+  color: #7A88A0;
+}
+
+.log-card__action {
+  margin-left: auto;
+  font-size: 22rpx;
+  font-weight: 600;
+  padding: 6rpx 18rpx;
+  border-radius: 24rpx;
+  background: #F0E9FF;
+  color: #7A5BD0;
+}
+
+.log-card__action--auth {
+  background: #E8F1FF;
+  color: #3A72C8;
+}
+
+.log-card__action--signup {
+  background: #E6F8EF;
+  color: #2BA466;
+}
+
+.log-card__action--profile {
+  background: #FFF6E5;
+  color: #D0922F;
+}
+
+.log-card__action--rights {
+  background: #FFECEF;
+  color: #D65A72;
+}
+
+.log-card__action--admin {
+  background: #FDEDE3;
+  color: #E07A47;
+}
+
+.log-card__phone {
+  margin-top: 12rpx;
+  font-size: 24rpx;
+  color: #7A88A0;
+}
+
+.log-card__detail {
+  margin-top: 10rpx;
+  font-size: 26rpx;
+  color: #4A5568;
+  line-height: 1.6;
+  background: #F6F9FD;
+  border-radius: 12rpx;
+  padding: 12rpx 18rpx;
+  word-break: break-all;
+}
+
+.log-card__meta {
+  margin-top: 10rpx;
+  font-size: 24rpx;
+  color: #8A98AC;
+  line-height: 1.5;
+}
+
+.audit-foot {
+  text-align: center;
+  color: #A9B7C8;
+  font-size: 24rpx;
+  padding: 24rpx 0 8rpx;
+}

@@ -1,0 +1,66 @@
+/* pages/agreement/agreement.wxss —— 用户协议（全站统一视觉） */
+page {
+  background: #FCFAF5;
+}
+
+.doc {
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 20rpx 28rpx 120rpx;
+  background:
+    linear-gradient(180deg,
+      #A8D2F8 0rpx,
+      #BBDFFE 120rpx,
+      #D9EBFD 205rpx,
+      #EDF4FA 268rpx,
+      rgba(252, 250, 245, 0) 340rpx),
+    #FCFAF5;
+}
+
+.doc__card {
+  background: #FFFFFF;
+  border-radius: 32rpx;
+  padding: 32rpx 32rpx 8rpx;
+}
+
+.doc__hero {
+  padding-bottom: 28rpx;
+  border-bottom: 2rpx solid #EEF2F7;
+  margin-bottom: 28rpx;
+}
+.doc__hero-ico {
+  font-size: 56rpx;
+}
+.doc__hero-title {
+  margin-top: 12rpx;
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #1A2B47;
+}
+.doc__hero-date {
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  color: #B8C3D1;
+}
+
+.doc__sec {
+  margin-bottom: 28rpx;
+}
+.doc__h {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #1A2B47;
+  margin-bottom: 10rpx;
+}
+.doc__p {
+  font-size: 26rpx;
+  line-height: 1.85;
+  color: #4A5568;
+}
+
+.doc__footer {
+  margin-top: 36rpx;
+  text-align: center;
+  font-size: 22rpx;
+  color: #B8C3D1;
+}

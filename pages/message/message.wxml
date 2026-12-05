@@ -1,0 +1,109 @@
+<!-- pages/message/message.wxml —— 消息中心（浅蓝→奶油白 + 扁平列表 + 饭盒角色） -->
+<view class="msg-page">
+  <!-- 自定义导航头部：蓝色渐变底 + 居中白色"消息" -->
+  <view
+    class="nav"
+    style="padding-top: {{statusBarHeight}}px; height: {{navBarHeight + statusBarHeight}}px;"
+  >
+    <view class="nav__title" style="height: {{navBarHeight}}px; line-height: {{navBarHeight}}px;">消息</view>
+  </view>
+
+  <!-- 筛选胶囊行：四个分类 + 一键已读（同行） -->
+  <view class="filter">
+    <view
+      wx:for="{{filterList}}"
+      wx:key="key"
+      class="filter__item {{activeType === item.key ? 'filter__item--active' : ''}}"
+      data-type="{{item.key}}"
+      bindtap="onFilter"
+    >{{item.name}}</view>
+    <!-- 一键已读：有消息时显示 -->
+    <view wx:if="{{list.length > 0}}" class="filter__readall" bindtap="onReadAll">一键已读</view>
+  </view>
+
+  <!-- 消息扁平列表 -->
+  <view class="msg-list">
+    <!-- 空态 -->
+    <empty-state
+      wx:if="{{loaded && list.length === 0}}"
+      image="/assets/brand/scene-no-message.png"
+      title="暂无相关消息"
+      desc="报名活动、组局进展都会第一时间通知你～"
+      action-text="刷新看看"
+      bind:action="onRetry"
+    ></empty-state>
+
+    <!-- 消息项（无卡片背景，点击查看详情+已读） -->
+    <view
+      wx:for="{{list}}"
+      wx:key="id"
+      class="msg-item"
+      data-id="{{item.id}}"
+      bindtap="onTapMessage"
+      bindlongpress="onLongPressMessage"
+    >
+      <!-- 左侧吉祥物形象（按消息分类固定，长按消息可删除） -->
+      <view class="msg-item__avatar">
+        <image class="msg-item__avatar-img" src="{{item.avatar}}" mode="aspectFit"></image>
+      </view>
+
+      <!-- 右侧内容 -->
+      <view class="msg-item__main">
+        <view class="msg-item__top">
+          <view class="msg-item__titleline">
+            <!-- 组局进展类消息带铃铛 -->
+            <text wx:if="{{item.type === 'group'}}" class="msg-item__bell">🔔</text>
+            <text class="msg-item__title">{{item.title}}</text>
+            <!-- 未读蓝点 -->
+            <view wx:if="{{!item.read}}" class="msg-item__dot"></view>
+          </view>
+          <text class="msg-item__time">{{item.timeText}}</text>
+        </view>
+        <text class="msg-item__desc">{{item.desc}}</text>
+        <!-- 管理员发来的图片消息 -->
+        <view wx:if="{{item.images && item.images.length}}" class="msg-item__imgs">
+          <image
+            wx:for="{{item.images}}"
+            wx:for-item="img"
+            wx:key="*this"
+            src="{{img}}"
+            mode="aspectFill"
+            class="msg-item__img"
+            data-src="{{img}}"
+            data-list="{{item.images}}"
+            bindtap="onPreviewImage"
+          ></image>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 星星装饰（随页面滚动） -->
+  <view class="deco deco--s1">✦</view>
+  <view class="deco deco--s2">✦</view>
+  <view class="deco deco--d1"></view>
+  <view class="deco deco--b1">✧</view>
+  <view class="deco deco--s3">✦</view>
+  <view class="deco deco--s4">✦</view>
+  <view class="deco deco--b2">✧</view>
+  <view class="deco deco--d2"></view>
+  <view class="deco deco--s5">✦</view>
+  <view class="deco deco--s6">✦</view>
+
+  <!-- 消息详情弹窗 -->
+  <view wx:if="{{popup.visible}}" class="popup-mask" bindtap="onClosePopup">
+    <view class="popup" catchtap="onStopTap">
+      <view class="popup__head">
+        <view class="popup__type">{{popup.typeName}}</view>
+        <view class="popup__actions">
+          <view class="popup__del" bindtap="onDeletePopup">删除</view>
+          <view class="popup__close" bindtap="onClosePopup">✕</view>
+        </view>
+      </view>
+      <view class="popup__title">{{popup.title}}</view>
+      <view class="popup__time">{{popup.timeText}}</view>
+      <view class="popup__content">{{popup.desc}}</view>
+      <view class="popup__btn" bindtap="onClosePopup">我知道了</view>
+    </view>
+  </view>
+</view>
