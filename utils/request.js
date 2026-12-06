@@ -18,7 +18,7 @@ const cloudConfig = require('./cloud-config');
 // - USE_MOCK=true 走本地 Mock 单机演示（USE_CLOUD 优先）
 const USE_CLOUD = !!cloudConfig.USE_CLOUD;
 const USE_MOCK = !USE_CLOUD;
-const BASE_URL = 'https://api.funbox.example.com'; // 自建后端域名占位
+const BASE_URL = 'https://api.cengceng.example.com'; // 自建后端域名占位
 const MOCK_DELAY = 300;                              // 模拟网络耗时（ms）
 
 // 与 mock/users.js 的登录态缓存键保持一致，云模式下登录成功后同步写入，

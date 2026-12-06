@@ -13,7 +13,7 @@
  *
  * 开发者工作流：
  *   1. 在微信开发者工具 CloudIDE 里把图片批量上传到云存储（建议统一路径：
- *      cloud://<ENV>/funtime/assets/<分类>/<文件名>.png）
+ *      cloud://<ENV>/cengceng/assets/<分类>/<文件名>.png）
  *   2. 把上传后的 cloud://xxx 路径贴到下面对应条目的 cloud 字段
  *   3. 从项目本地删除对应的 PNG 文件（主包瘦身）
  *   4. Ctrl+B 重新编译

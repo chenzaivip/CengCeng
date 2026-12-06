@@ -1,5 +1,5 @@
 {
-  "description": "蹭蹭 - 组局与活动组织小程序（Mock 本地演示版）",
+  "description": "蹭蹭 CengCeng - 组局与活动组织小程序（Mock 本地演示版）",
   "packOptions": {
     "ignore": [
       {
@@ -58,7 +58,7 @@
   "compileType": "miniprogram",
   "libVersion": "3.5.5",
   "appid": "wx2e92034075bc7522",
-  "projectname": "funtime",
+  "projectname": "ceng-ceng",
   "cloudfunctionRoot": "cloudfunctions/",
   "condition": {},
   "editorSetting": {
